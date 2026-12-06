@@ -1,0 +1,61 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.newsignlabs/newbrush",
+  "title": "newBrush",
+  "description": "Build pages, components and themes with the newBrush CSS framework; check and convert markup.",
+  "repository": {
+    "url": "https://github.com/newsignlabs/css-project",
+    "source": "github",
+    "subfolder": "packages/mcp"
+  },
+  "websiteUrl": "https://css-project-fyqaeqal.onslate.in/site/guides/ai-agents/",
+  "version": "0.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@newbrush/mcp",
+      "version": "0.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    },
+    {
+      "registryType": "oci",
+      "registryBaseUrl": "https://ghcr.io",
+      "identifier": "newsignlabs/newbrush-mcp",
+      "version": "0.0.0",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:8080/mcp",
+        "headers": [
+          {
+            "name": "Authorization",
+            "description": "Bearer <key>, when the server is started with NEWBRUSH_MCP_API_KEYS.",
+            "isRequired": false,
+            "isSecret": true
+          }
+        ]
+      },
+      "environmentVariables": [
+        {
+          "name": "NEWBRUSH_MCP_API_KEYS",
+          "description": "Comma-separated API keys clients must send. Unset: no authentication.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "NEWBRUSH_MCP_RATE_LIMIT",
+          "description": "Requests per minute per key or client (default 120, 0 = off).",
+          "isRequired": false
+        },
+        {
+          "name": "NEWBRUSH_MCP_CORS_ORIGINS",
+          "description": "Comma-separated allowed CORS origins (default *).",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}

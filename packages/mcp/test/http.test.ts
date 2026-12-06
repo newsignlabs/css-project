@@ -147,6 +147,7 @@ describe("REST mirror", () => {
       const res = await rest(app, name, args);
       expect(res.status, name).toBe(200);
       expect((await res.json()).result, name).toEqual(mcp.structuredContent);
+      expect(JSON.stringify(mcp.structuredContent), name).not.toContain("sourceMappingURL");
     }
   });
 
@@ -271,5 +272,32 @@ describe("HTTP middleware", () => {
     ]);
     const text = JSON.stringify(entries);
     for (const secret of ["private", "secret-key", "9.9.9.9"]) expect(text).not.toContain(secret);
+  });
+});
+
+describe("host options", () => {
+  it("reads options from the environment", async () => {
+    const { optionsFromEnv } = await import("../src/transports/http.ts");
+    expect(
+      optionsFromEnv({
+        NEWBRUSH_MCP_API_KEYS: " a, b ,",
+        NEWBRUSH_MCP_RATE_LIMIT: "0",
+        NEWBRUSH_MCP_CORS_ORIGINS: "https://x.example",
+      }),
+    ).toEqual({ apiKeys: ["a", "b"], rateLimit: 0, corsOrigins: ["https://x.example"] });
+    expect(optionsFromEnv({ NEWBRUSH_MCP_CORS_ORIGINS: "*", NEWBRUSH_MCP_RATE_LIMIT: "" })).toEqual(
+      {},
+    );
+  });
+
+  it("uses a custom session id generator", async () => {
+    let n = 0;
+    const app = createHttpApp({ sessionIdGenerator: () => `s1.${++n}` });
+    const { res } = await rpc(app, "initialize", {
+      protocolVersion: "2025-06-18",
+      capabilities: {},
+      clientInfo: { name: "t", version: "0" },
+    });
+    expect(res.headers.get("mcp-session-id")).toBe("s1.1");
   });
 });

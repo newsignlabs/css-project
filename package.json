@@ -16,6 +16,7 @@
     "format": "biome format --write .",
     "changeset": "changeset",
     "prepare": "husky",
+    "version-packages": "changeset version && pnpm --filter @newbrush/mcp sync-server-json",
     "site": "turbo run build --filter=@newbrush/docs && node apps/docs/scripts/publish-site.mjs"
   },
   "devDependencies": {

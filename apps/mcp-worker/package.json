@@ -1,0 +1,22 @@
+{
+  "name": "@newbrush/mcp-worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The newBrush MCP server on Cloudflare Workers.",
+  "scripts": {
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@newbrush/mcp": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^5.0.3",
+    "wrangler": "^4.171.0"
+  }
+}

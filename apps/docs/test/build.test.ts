@@ -61,6 +61,17 @@ describe("docs build", () => {
     expect(page("guides/bundlers")).toContain("@newbrush/postcss");
     expect(page("guides/theming")).toContain("nb theme create");
     expect(page("guides/from-other-frameworks")).toContain("prefix");
+    // specs/003 T035: the MCP setup page, with a config for each client.
+    const mcp = page("guides/ai-agents");
+    for (const text of [
+      "Claude Desktop",
+      "Claude Code",
+      "VS Code",
+      "Cursor",
+      "@newbrush/mcp",
+      "/v1/tools/",
+    ])
+      expect(mcp, text).toContain(text);
   });
 
   it("has the Styles section: overview grid, a page per style, custom styles (specs/004 T033, T035)", () => {

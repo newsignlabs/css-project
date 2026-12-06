@@ -1,0 +1,171 @@
+---
+title: AI agents (MCP)
+description: Connect Claude Desktop, Claude Code, VS Code or Cursor to the newBrush MCP server, so your AI agent builds pages, components and themes with newBrush.
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+
+The newBrush MCP server gives AI agents the framework as tools: they build whole pages, compose components, create
+brand themes and check their markup, all with real newBrush classes. Agents get the same accessible HTML and minimal
+CSS you would write by hand, instead of guessing class names.
+
+It speaks the [Model Context Protocol](https://modelcontextprotocol.io), so any MCP client can use it. It runs on your
+machine with `npx`, or as an HTTP server you host.
+
+## Connect your client
+
+Each client starts the server with `npx -y @newbrush/mcp`. You need Node.js 20 or later.
+
+<Tabs syncKey="mcp-client">
+  <TabItem label="Claude Desktop">
+    Open **Settings → Developer → Edit Config** and add the server to `claude_desktop_config.json`, then restart
+    Claude Desktop:
+
+    ```json
+    {
+      "mcpServers": {
+        "newbrush": { "command": "npx", "args": ["-y", "@newbrush/mcp"] }
+      }
+    }
+    ```
+  </TabItem>
+  <TabItem label="Claude Code">
+    Add it from the terminal:
+
+    ```sh
+    claude mcp add newbrush -- npx -y @newbrush/mcp
+    ```
+
+    Or share it with your team in `.mcp.json` at the project root:
+
+    ```json
+    {
+      "mcpServers": {
+        "newbrush": { "command": "npx", "args": ["-y", "@newbrush/mcp"] }
+      }
+    }
+    ```
+  </TabItem>
+  <TabItem label="VS Code">
+    Add `.vscode/mcp.json` to your project (or run **MCP: Add Server**), then start it from the file or the
+    Extensions view:
+
+    ```json
+    {
+      "servers": {
+        "newbrush": { "type": "stdio", "command": "npx", "args": ["-y", "@newbrush/mcp"] }
+      }
+    }
+    ```
+  </TabItem>
+  <TabItem label="Cursor">
+    Add `.cursor/mcp.json` to your project, or `~/.cursor/mcp.json` for every project:
+
+    ```json
+    {
+      "mcpServers": {
+        "newbrush": { "command": "npx", "args": ["-y", "@newbrush/mcp"] }
+      }
+    }
+    ```
+  </TabItem>
+</Tabs>
+
+Then ask for what you want, for example: *"Build a landing page for a coffee roaster with a hero, three features,
+pricing and an FAQ, in a warm brown theme."*
+
+## Tools
+
+| Tool | What it does |
+| --- | --- |
+| `build_page` | Builds a complete, accessible page from sections (hero, features, pricing, FAQ and more), with the CSS it needs. |
+| `compose_component` | Renders one component (button, card, modal, tabs…) with its variants and slots filled in. |
+| `create_theme` | Turns brand colours into a light, dark and high-contrast theme, checked for contrast. Returns a `themeId`. |
+| `generate_css` | Generates the CSS for a list of utility classes, optionally with a theme. |
+| `explain_class` | Explains what classes do, with the CSS and close matches for unknown names. |
+| `validate_markup` | Checks HTML for unknown classes, broken component anatomy, contrast and accessibility problems. |
+| `convert_markup` | Rewrites markup written for other utility and component frameworks into newBrush classes, listing what it could not map. |
+| `search` | Finds components, utilities, tokens, sections and styles from a description. |
+| `get_component` | Returns a component's anatomy, variants, accessibility notes and examples. |
+| `get_tokens` | Lists design tokens (colours, spacing, type, radius…) with their values. |
+
+Agents can also read `newbrush://` resources (components, sections, themes, styles, tokens and utilities), and the
+server offers prompts such as `design_landing_page`, `build_dashboard` and `restyle_with_brand`.
+
+## Run it over HTTP
+
+Run the server over HTTP to share it with a team or call it from your own code:
+
+```sh
+NEWBRUSH_MCP_API_KEYS=change-me npx -y @newbrush/mcp --transport http --port 3333
+```
+
+Or use the container image, which runs as a non-root user:
+
+```sh
+docker run -p 8080:8080 -e NEWBRUSH_MCP_API_KEYS=change-me ghcr.io/newsignlabs/newbrush-mcp
+```
+
+| Endpoint | Use |
+| --- | --- |
+| `/mcp` | MCP over Streamable HTTP, for MCP clients. |
+| `/v1/tools/{name}` | Every tool as a plain JSON API: POST the tool's arguments, get `{ "result": … }`. |
+| `/v1/manifest` | The newBrush manifest: components, utilities, tokens and themes. |
+| `/healthz` | A health check (no key needed). |
+
+Clients send the key as `Authorization: Bearer <key>` or `X-API-Key`. Each key (or client, without keys) gets 120
+requests a minute by default. The environment variables `NEWBRUSH_MCP_API_KEYS`, `NEWBRUSH_MCP_RATE_LIMIT` and
+`NEWBRUSH_MCP_CORS_ORIGINS` set the keys, the limit and the allowed origins.
+
+Point a client at the server's URL:
+
+<Tabs syncKey="mcp-client">
+  <TabItem label="Claude Code">
+    ```sh
+    claude mcp add --transport http newbrush https://mcp.example.com/mcp \
+      --header "Authorization: Bearer change-me"
+    ```
+  </TabItem>
+  <TabItem label="VS Code">
+    ```json
+    {
+      "inputs": [{ "id": "newbrush-key", "type": "promptString", "description": "newBrush MCP key", "password": true }],
+      "servers": {
+        "newbrush": {
+          "type": "http",
+          "url": "https://mcp.example.com/mcp",
+          "headers": { "Authorization": "Bearer ${input:newbrush-key}" }
+        }
+      }
+    }
+    ```
+  </TabItem>
+  <TabItem label="Cursor">
+    ```json
+    {
+      "mcpServers": {
+        "newbrush": {
+          "url": "https://mcp.example.com/mcp",
+          "headers": { "Authorization": "Bearer change-me" }
+        }
+      }
+    }
+    ```
+  </TabItem>
+</Tabs>
+
+Call a tool without an MCP client:
+
+```sh
+curl -X POST https://mcp.example.com/v1/tools/get_component \
+  -H "Authorization: Bearer change-me" -H "Content-Type: application/json" \
+  -d '{"name": "card"}'
+```
+
+A `themeId` from `create_theme` stays valid within an MCP session. Over the JSON API, also send the theme's
+`seeds` with its `themeId`: a server instance that has not seen the theme rebuilds its colours from them.
+
+## Privacy
+
+The server runs the framework locally: it makes no network requests of its own. Over HTTP it logs only the method,
+route, status, timing and tool name, never request bodies, keys or addresses.

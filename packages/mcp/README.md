@@ -40,7 +40,38 @@ curl -s localhost:3333/v1/tools/explain_class -H 'content-type: application/json
 - **CORS**: `NEWBRUSH_MCP_CORS_ORIGINS` (default `*`); `Mcp-Session-Id` is exposed to browsers.
 - Bodies are limited to 1 MB (413 `NB_INPUT_TOO_LARGE`). Logs carry method, route, status and duration only: no
   bodies, keys or addresses.
-- `@newbrush/mcp/http` exports `createHttpApp(options)`, a fetch handler (`app.fetch`) for any runtime.
+- `@newbrush/mcp/http` exports `createHttpApp(options)`, a fetch handler (`app.fetch`) for any runtime, and
+  `optionsFromEnv(env)`, which reads the variables above.
+
+## Docker
+
+```bash
+docker build -f packages/mcp/Dockerfile -t newbrush-mcp .        # from the repository root
+docker run -p 8080:8080 -e NEWBRUSH_MCP_API_KEYS=change-me newbrush-mcp
+```
+
+The image is distroless and runs as `nonroot`; it holds one file, the server bundled with its dependencies
+(`pnpm --filter @newbrush/mcp bundle`). It serves HTTP on port 8080 and reads the variables above. The release
+workflow (`.github/workflows/release-mcp.yml`) publishes it as `ghcr.io/newsignlabs/newbrush-mcp`.
+
+## Cloudflare Workers
+
+`apps/mcp-worker` runs the same app on Workers (`pnpm --filter @newbrush/mcp-worker dev`, then `deploy`). MCP sessions
+live in Durable Object shards (`MCP_SESSIONS`, `NEWBRUSH_MCP_SHARDS`, default 8): a session id starts with its shard
+(`s3.<uuid>`), so every request of a session reaches the shard holding its server and themes. The REST mirror, manifest
+and health check are served by the Worker itself; over REST, send a theme's `seeds` with its `themeId`, since another
+isolate may not have it. API keys are a secret (`wrangler secret put NEWBRUSH_MCP_API_KEYS`). Rate limits count per
+isolate or shard, so they are approximate. `.github/workflows/deploy-mcp.yml` deploys on pushes to main once
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are set.
+
+## MCP Registry
+
+`server.json` describes the server for the [MCP Registry](https://registry.modelcontextprotocol.io) as
+`io.github.newsignlabs/newbrush`, with the npm package (stdio) and the image (Streamable HTTP). `package.json` names it
+in `mcpName`, and the image carries it as the `io.modelcontextprotocol.server.name` label, which is how the registry
+checks ownership. A test validates it against the registry schema (vendored in
+`specs/003-mcp-css-tool/contracts/registry/`) and the package version; `pnpm version-packages` keeps the versions in
+step. The release workflow publishes it with `mcp-publisher` after the image, once the npm version exists.
 
 ## Tools
 
