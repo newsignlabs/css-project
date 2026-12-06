@@ -9,6 +9,8 @@ const require = createRequire(import.meta.url);
 const isText = (id: string) =>
   id === "newbrush/css" || (id.startsWith("newbrush/") && id.endsWith(".css"));
 const PREFIX = "\0nb-text:";
+/** As in tsup.config.ts: the source map comment of each stylesheet is dropped. */
+const SOURCE_MAP = /\n?\/\*# sourceMappingURL=[^*]*\*\/\s*$/;
 
 export default defineConfig({
   plugins: [
@@ -18,7 +20,7 @@ export default defineConfig({
       resolveId: (id) => (isText(id) ? `${PREFIX}${require.resolve(id)}.txt` : null),
       load: (id) =>
         id.startsWith(PREFIX)
-          ? `export default ${JSON.stringify(readFileSync(id.slice(PREFIX.length, -".txt".length), "utf8"))};`
+          ? `export default ${JSON.stringify(readFileSync(id.slice(PREFIX.length, -".txt".length), "utf8").replace(SOURCE_MAP, ""))};`
           : null,
     },
   ],

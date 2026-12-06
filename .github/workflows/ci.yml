@@ -42,6 +42,24 @@ jobs:
           path: packages/css/dist
           retention-days: 7
 
+  docker:
+    name: MCP server image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image (not pushed)
+        run: docker build -f packages/mcp/Dockerfile -t newbrush-mcp:ci .
+      - name: Run it and call the health check and a tool
+        run: |
+          docker run -d --name mcp -p 8080:8080 -e NEWBRUSH_MCP_API_KEYS=ci-key newbrush-mcp:ci
+          for i in $(seq 1 30); do curl -fsS localhost:8080/healthz && break; sleep 1; done
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST localhost:8080/v1/tools/get_component -d '{"name":"card"}')" = 401
+          curl -fsS -X POST localhost:8080/v1/tools/get_component -H 'Authorization: Bearer ci-key' \
+            -H 'content-type: application/json' -d '{"name":"card"}' | grep -q '"className":"nb-card"'
+          test "$(docker inspect -f '{{.Config.User}}' newbrush-mcp:ci)" = nonroot
+      - if: failure()
+        run: docker logs mcp
+
   visual:
     name: Visual + a11y (${{ matrix.browser }})
     # Pinned: Playwright 1.56 cannot install browsers on ubuntu-latest (26.04). Move with a Playwright upgrade.

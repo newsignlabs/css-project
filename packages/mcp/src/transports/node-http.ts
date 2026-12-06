@@ -1,13 +1,7 @@
 // Runs the HTTP app (transports/http.ts) on Node with @hono/node-server, configured from flags and environment.
 import { serve } from "@hono/node-server";
 import { getConnInfo } from "@hono/node-server/conninfo";
-import { createHttpApp } from "./http.ts";
-
-const list = (value: string | undefined) =>
-  value
-    ?.split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
+import { createHttpApp, optionsFromEnv } from "./http.ts";
 
 export async function serveHttp({
   port,
@@ -18,14 +12,8 @@ export async function serveHttp({
   host: string;
   env: Record<string, string | undefined>;
 }): Promise<void> {
-  const origins = list(env.NEWBRUSH_MCP_CORS_ORIGINS);
-  const limit = env.NEWBRUSH_MCP_RATE_LIMIT;
   const app = createHttpApp({
-    ...(list(env.NEWBRUSH_MCP_API_KEYS)?.length
-      ? { apiKeys: list(env.NEWBRUSH_MCP_API_KEYS) }
-      : {}),
-    ...(limit !== undefined && limit !== "" ? { rateLimit: Number(limit) } : {}),
-    ...(origins?.length && !origins.includes("*") ? { corsOrigins: origins } : {}),
+    ...optionsFromEnv(env),
     clientId: (c) => getConnInfo(c).remote.address ?? "anonymous",
     log: (e) =>
       process.stderr.write(

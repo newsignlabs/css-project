@@ -1,0 +1,19 @@
+# specs/003 T033 — deploy with `pnpm --filter @newbrush/mcp-worker deploy` (or the deploy-mcp workflow).
+# API keys are a secret: `wrangler secret put NEWBRUSH_MCP_API_KEYS` (comma-separated).
+name = "newbrush-mcp"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+send_metrics = false
+
+[vars]
+NEWBRUSH_MCP_RATE_LIMIT = "120"
+NEWBRUSH_MCP_SHARDS = "8"
+
+[[durable_objects.bindings]]
+name = "MCP_SESSIONS"
+class_name = "McpShard"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["McpShard"]

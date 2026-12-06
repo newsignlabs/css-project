@@ -1,0 +1,13 @@
+# Keep the Docker build context small: sources and the lockfile only.
+**/node_modules
+**/dist
+**/.turbo
+**/.astro
+**/.wrangler
+**/coverage
+**/playwright-report
+**/test-results
+site
+.git
+.env
+.env.*

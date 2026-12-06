@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "description": "newBrush MCP server: tools that let AI agents generate newBrush CSS and explain its classes.",
   "type": "module",
+  "mcpName": "io.github.newsignlabs/newbrush",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -44,7 +45,9 @@
     "build": "tsup",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
-    "schemas": "tsx scripts/export-schemas.ts"
+    "schemas": "tsx scripts/export-schemas.ts",
+    "sync-server-json": "tsx scripts/sync-server-json.ts",
+    "bundle": "esbuild dist/index.js --bundle --platform=node --target=node22 --format=esm --legal-comments=none --log-level=warning --outfile=standalone/index.mjs \"--banner:js=import{createRequire as __cr}from'node:module';const require=__cr(import.meta.url);\""
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",
@@ -60,6 +63,9 @@
   "devDependencies": {
     "@newbrush/schema": "workspace:*",
     "@types/culori": "^4.0.1",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "esbuild": "^0.28.2",
     "fast-check": "^4.10.2",
     "html-validate": "^11.22.1",
     "newbrush": "workspace:*",

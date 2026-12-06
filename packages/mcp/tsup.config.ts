@@ -1,4 +1,9 @@
+import { readdir, readFile, writeFile } from "node:fs/promises";
 import { defineConfig } from "tsup";
+
+/** A bundled stylesheet's source map link, as it appears inside a JS string or template literal. The maps are not shipped, so it goes. */
+const CSS_SOURCE_MAP =
+  /(?:\\n|\n)\/\*# sourceMappingURL=[\w.-]+\.css\.map \*\/(?:\\n|\n)?(?=['"`])/g;
 
 // The manifest and the newBrush stylesheets are bundled (JSON and CSS as text), so the server needs no files at run
 // time: the same build runs from npx, Docker or a Worker.
@@ -22,4 +27,13 @@ export default defineConfig({
   platform: "node",
   noExternal: ["newbrush"],
   loader: { ".css": "text" },
+  async onSuccess() {
+    for (const file of await readdir("dist", { recursive: true })) {
+      if (!file.endsWith(".js")) continue;
+      const path = `dist/${file}`;
+      const js = await readFile(path, "utf8");
+      const stripped = js.replace(CSS_SOURCE_MAP, "");
+      if (stripped !== js) await writeFile(path, stripped);
+    }
+  },
 });

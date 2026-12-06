@@ -41,8 +41,35 @@ export interface HttpOptions {
   clientId?: (c: Context) => string;
   /** Receives one content-free entry per request. */
   log?: (entry: LogEntry) => void;
+  /** New MCP session ids. Default crypto.randomUUID; a sharded host (the Worker) prefixes its shard. */
+  sessionIdGenerator?: () => string;
   /** Clock, for tests. */
   now?: () => number;
+}
+
+/** The environment variables a host reads (Node CLI, Docker, Worker). */
+export interface HttpEnv {
+  NEWBRUSH_MCP_API_KEYS?: string;
+  NEWBRUSH_MCP_RATE_LIMIT?: string;
+  NEWBRUSH_MCP_CORS_ORIGINS?: string;
+}
+
+const list = (value: string | undefined) =>
+  value
+    ?.split(",")
+    .map((s) => s.trim())
+    .filter(Boolean) ?? [];
+
+/** HttpOptions from NEWBRUSH_MCP_API_KEYS, NEWBRUSH_MCP_RATE_LIMIT and NEWBRUSH_MCP_CORS_ORIGINS. */
+export function optionsFromEnv(env: HttpEnv): HttpOptions {
+  const keys = list(env.NEWBRUSH_MCP_API_KEYS);
+  const origins = list(env.NEWBRUSH_MCP_CORS_ORIGINS);
+  const limit = env.NEWBRUSH_MCP_RATE_LIMIT?.trim();
+  return {
+    ...(keys.length ? { apiKeys: keys } : {}),
+    ...(limit ? { rateLimit: Number(limit) } : {}),
+    ...(origins.length && !origins.includes("*") ? { corsOrigins: origins } : {}),
+  };
 }
 
 interface Session {
@@ -85,6 +112,7 @@ export function createHttpApp(options: HttpOptions = {}): Hono {
     maxBodyBytes = 1024 * 1024,
     clientId = defaultClientId,
     log,
+    sessionIdGenerator = () => crypto.randomUUID(),
     now = Date.now,
   } = options;
   const app = new Hono();
@@ -225,7 +253,7 @@ export function createHttpApp(options: HttpOptions = {}): Hono {
     await sweep();
     const server = createServer();
     const transport = new WebStandardStreamableHTTPServerTransport({
-      sessionIdGenerator: () => crypto.randomUUID(),
+      sessionIdGenerator,
       enableJsonResponse: true,
       onsessioninitialized: (sid) => {
         sessions.set(sid, { transport, close: () => server.close(), last: now() });

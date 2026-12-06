@@ -173,6 +173,12 @@ Each prompt ships with the tools it uses: `restyle_with_brand` (create_theme →
 > 404 `NB_UNKNOWN_TOOL`), shares one theme store, and is tested for parity with every MCP tool. API keys
 > (`NEWBRUSH_MCP_API_KEYS`), per-key or per-client rate limit (`NB_RATE_LIMITED`, `Retry-After`), CORS and a 1 MB body
 > limit; logs are content-free. `GET /v1/tools` lists the tools.
+>
+> **Hosting (v0.x)**: the same app runs in Docker (`packages/mcp/Dockerfile`, port 8080, non-root, published to GHCR)
+> and on Cloudflare Workers (`apps/mcp-worker`): there MCP sessions live in Durable Object shards, and a session id is
+> `<shard>.<uuid>` (`s0`–`s255`) so requests route back to their shard; REST runs in the Worker. The registry entry is
+> `packages/mcp/server.json` (`io.github.newsignlabs/newbrush`; schema in `registry/`). OAuth is not implemented yet:
+> hosted deployments use API keys.
 
 ```text
 stdio:  npx -y @newbrush/mcp                          (default)
