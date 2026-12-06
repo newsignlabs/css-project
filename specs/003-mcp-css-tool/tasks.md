@@ -60,9 +60,9 @@
 
 ## Phase 7: User Story 7 – Preview & evals (P3)
 
-- [ ] T036 [US7] (FR-013) MCP Apps `ui://newbrush/preview` resource (sandboxed iframe of last build) when client supports it
-- [ ] T037 Eval harness `test/evals/`: 50 NL website requests → LLM client → `build_page`; measure first-call validity (SC-003), track over releases
-- [ ] T038 Latency benchmarks (SC-001) in CI
+- [x] T036 [US7] (FR-013) MCP Apps `ui://newbrush/preview` resource (sandboxed iframe of last build) when client supports it
+- [x] T037 Eval harness `test/evals/`: 50 NL website requests → LLM client → `build_page`; measure first-call validity (SC-003), track over releases — harness, offline tests and the gated workflow done; the first live baseline needs an `ANTHROPIC_API_KEY`
+- [x] T038 Latency benchmarks (SC-001) in CI (`pnpm --filter @newbrush/mcp bench`; cold start < 300 ms too)
 
 ## Dependencies
 

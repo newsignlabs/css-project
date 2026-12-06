@@ -151,6 +151,16 @@ Resource templates are listed via `resources/templates/list`; `{name}` completio
 **Implemented (v0.x)**: manifest, components, utilities, tokens, themes, styles. `sections` arrives with blueprints
 (Phase 4), `docs` with bundled docs pages.
 
+### MCP Apps preview (FR-013)
+
+> **Implemented (v0.x)**: `ui://newbrush/preview` (`text/html;profile=mcp-app`, `_meta.ui` `{ csp: { connectDomains: [],
+> resourceDomains: [] }, prefersBorder: true }`), linked from `build_page` and `compose_component` by
+> `_meta.ui.resourceUri` (and the deprecated `_meta["ui/resourceUri"]`). The view follows the MCP Apps protocol
+> 2026-01-26 (`ui/initialize` → `ui/notifications/initialized`; renders `ui/notifications/tool-result`; reports
+> `ui/notifications/size-changed`; follows `hostContext.theme`), and renders `structuredContent.html` (+ `css` for
+> fragments) in an `<iframe sandbox="">`. Tool results are identical with or without the client's
+> `io.modelcontextprotocol/ui` capability (tested).
+
 ## Prompts
 
 | Name | Arguments | Purpose |

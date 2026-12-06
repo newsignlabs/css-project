@@ -1,0 +1,59 @@
+# specs/003 T037 (SC-003) — the LLM eval set: 50 natural-language website requests, each driven by Claude through the
+# newBrush MCP tools; the score is the share whose first build_page call is valid (target ≥ 90 %). Needs the
+# ANTHROPIC_API_KEY secret; without it the job says so and does nothing. Results are uploaded and summarised.
+name: MCP evals
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Claude model id
+        default: claude-opus-5-5
+      effort:
+        description: Effort (low, medium, high, xhigh, max)
+        default: medium
+  schedule:
+    - cron: "17 4 * * 1" # Mondays
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    name: SC-003 eval set
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      NB_EVAL_MODEL: ${{ inputs.model || 'claude-opus-5-5' }}
+      NB_EVAL_EFFORT: ${{ inputs.effort || 'medium' }}
+    steps:
+      - name: Check for the API key
+        id: key
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::notice::ANTHROPIC_API_KEY is not set; skipping the evals."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.key.outputs.ok == 'true'
+      - uses: pnpm/action-setup@v4
+        if: steps.key.outputs.ok == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.key.outputs.ok == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - if: steps.key.outputs.ok == 'true'
+        run: pnpm install --frozen-lockfile --filter . --filter "@newbrush/mcp..."
+      - if: steps.key.outputs.ok == 'true'
+        run: pnpm turbo run build --filter "@newbrush/mcp^..."
+      - if: steps.key.outputs.ok == 'true'
+        run: pnpm --filter @newbrush/mcp eval
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.key.outputs.ok == 'true'
+        with:
+          name: mcp-evals
+          path: packages/mcp/test/evals/results/
+          retention-days: 90

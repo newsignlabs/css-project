@@ -109,6 +109,15 @@ sections and calls `build_page`; `build_dashboard` (`entities`, `metrics`) assem
 components, makes a brand theme with `create_theme`, checks the result with `validate_markup` and generates the CSS; `convert_from_tailwind` (`html`) runs `convert_markup`,
 resolves what it left out, validates and generates the CSS.
 
+## Live preview (MCP Apps)
+
+`build_page` and `compose_component` name `ui://newbrush/preview` in their `_meta.ui.resourceUri` (and the older
+`ui/resourceUri` key). A host that supports [MCP Apps](https://github.com/modelcontextprotocol/ext-apps) shows that view
+next to the result: it renders the page or component in a nested frame with an empty `sandbox` (no scripts, a unique
+origin, no network). The view is one self-contained file (`text/html;profile=mcp-app`, empty CSP domain lists) speaking
+the 2026-01-26 protocol: `ui/initialize`, then `ui/notifications/tool-result`, with the host theme and size changes.
+Tool results are the same with or without MCP Apps; clients without it ignore the `_meta`.
+
 ## Sections
 
 | Section | Variants |
@@ -166,4 +175,19 @@ generateCss({ html: '<div class="grid gap-6 md:grid-cols-3">…</div>' }).css;
 pnpm --filter @newbrush/mcp build
 pnpm --filter @newbrush/mcp test       # unit, fuzz (10k cases), schema drift, stdio end-to-end
 pnpm --filter @newbrush/mcp schemas    # rewrite the published JSON Schemas after changing src/schemas
+pnpm --filter @newbrush/mcp bench      # SC-001 latency over stdio: cold start and p50/p95 per tool (fails over target)
+pnpm --filter @newbrush/mcp eval       # SC-003 eval set against Claude (needs ANTHROPIC_API_KEY)
 ```
+
+**Latency (SC-001).** `scripts/bench-latency.ts` spawns the built server and times, as a client sees them: the cold
+start (median of 5), `generate_css` (200 calls), `build_page` (100 calls on a six-section landing page), plus
+`validate_markup` and `convert_markup`. Targets: p95 `generate_css` < 30 ms, `build_page` < 150 ms, cold start < 300 ms;
+CI runs it with a 1.5× margin (`NB_BENCH_FACTOR`) and posts the table to the job summary.
+
+**Evals (SC-003).** `test/evals/` holds 50 natural-language website requests. `run.ts` gives Claude every newBrush tool
+(plus `read_resource`) and scores each request's first `build_page` call: valid means no tool error and output that
+matches the schema. Target ≥ 90 %. Options: `NB_EVAL_MODEL` (default `claude-opus-5-5`), `NB_EVAL_EFFORT` (default
+`medium`), `NB_EVAL_ONLY` (ids), `NB_EVAL_MIN`. Each run writes `results/<date>-<model>.json` and appends to
+`results/history.jsonl`, so scores can be compared across releases. The harness itself is tested offline with a
+scripted model; `.github/workflows/evals.yml` runs the real set weekly or on demand once the `ANTHROPIC_API_KEY` secret
+is set.
