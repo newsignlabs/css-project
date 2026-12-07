@@ -1,0 +1,202 @@
+[
+  {
+    "id": "coffee-roaster",
+    "prompt": "Build a landing page for a small-batch coffee roaster: a hero, three features about sourcing, pricing for a subscription and an FAQ, in a warm brown theme."
+  },
+  {
+    "id": "saas-analytics",
+    "prompt": "Make a homepage for an analytics SaaS called Metricly with a hero, a logo cloud, a feature grid, pricing with three tiers and a call to action."
+  },
+  {
+    "id": "portfolio-photographer",
+    "prompt": "I'm a wedding photographer. I need a simple one-page site with a hero, a few testimonials and a contact form."
+  },
+  {
+    "id": "restaurant",
+    "prompt": "Create a page for an Italian restaurant, Trattoria Sole, with a welcome hero, a section about the menu highlights, an FAQ about bookings and a footer with opening hours."
+  },
+  {
+    "id": "dev-docs-home",
+    "prompt": "Landing page for an open-source CLI tool: hero with an install command, features, and a footer linking to GitHub."
+  },
+  {
+    "id": "event-conf",
+    "prompt": "A conference site for 'Frontend North 2027' in Leeds: hero with the date, stats (speakers, talks, attendees), FAQ and a ticket call to action."
+  },
+  {
+    "id": "dark-gaming",
+    "prompt": "Dark-mode landing page for an indie game studio with a bold hero and a feature grid. Neon vibe."
+  },
+  {
+    "id": "brand-green",
+    "prompt": "Use my brand colour #16a34a. Build a page for an eco cleaning-products shop with hero, features and testimonials."
+  },
+  {
+    "id": "pricing-only",
+    "prompt": "Just a pricing page for a note-taking app: Free, Pro at $8/month and Team at $15/user/month."
+  },
+  {
+    "id": "not-found",
+    "prompt": "Give me a friendly 404 page."
+  },
+  {
+    "id": "login",
+    "prompt": "I need a sign-in page for my dashboard app."
+  },
+  {
+    "id": "dashboard",
+    "prompt": "Build an admin dashboard shell with a sidebar and a table of recent orders."
+  },
+  {
+    "id": "blog",
+    "prompt": "A blog index page for a design studio, with a header, a list of recent posts and a footer."
+  },
+  {
+    "id": "nonprofit",
+    "prompt": "Homepage for an animal shelter nonprofit: hero asking people to adopt, stats about animals rehomed, a donation call to action."
+  },
+  {
+    "id": "fitness",
+    "prompt": "Landing page for a personal trainer in Manchester: hero, what I offer, client testimonials, pricing for packages, contact form."
+  },
+  {
+    "id": "startup-waitlist",
+    "prompt": "Simple waitlist page for an AI note app launching soon — hero with an email signup call to action and three features."
+  },
+  {
+    "id": "agency",
+    "prompt": "A web agency site: hero, services as a feature grid, a split section about our process, testimonials, footer."
+  },
+  {
+    "id": "bakery",
+    "prompt": "Page for a bakery called Crumb & Co with a cosy hero, our best sellers, FAQ about allergens and a footer."
+  },
+  {
+    "id": "app-download",
+    "prompt": "Mobile app landing page for a habit tracker with download buttons, features and stats."
+  },
+  {
+    "id": "hotel",
+    "prompt": "Boutique hotel page: hero, room features, guest testimonials, FAQ, contact."
+  },
+  {
+    "id": "course",
+    "prompt": "Online course sales page for 'Learn Watercolour in 30 Days': hero, what you'll learn, pricing, FAQ, CTA."
+  },
+  {
+    "id": "consulting",
+    "prompt": "Minimal page for a freelance data consultant: hero, services, contact form."
+  },
+  {
+    "id": "podcast",
+    "prompt": "Podcast homepage with hero, latest episodes as a list, and a subscribe call to action."
+  },
+  {
+    "id": "real-estate",
+    "prompt": "Estate agent landing page: hero with a search prompt, stats, testimonials and contact."
+  },
+  {
+    "id": "empty-state",
+    "prompt": "Make a page that shows an empty state for 'No projects yet' with a button to create one."
+  },
+  {
+    "id": "legal-firm",
+    "prompt": "Professional law firm website, serif and conservative: hero, practice areas, team testimonials, contact form, footer."
+  },
+  {
+    "id": "kids-club",
+    "prompt": "A bright, playful page for a kids' coding club with a hero, features, an FAQ for parents and a sign-up call to action."
+  },
+  {
+    "id": "music-band",
+    "prompt": "Band website for 'The Paper Lanterns': hero, tour stats, a newsletter CTA and footer with social links."
+  },
+  {
+    "id": "brand-purple-accent",
+    "prompt": "Brand colours: primary #7c3aed, accent #f59e0b. Build a SaaS landing page for a scheduling tool with hero, features, pricing and FAQ."
+  },
+  {
+    "id": "high-contrast",
+    "prompt": "Accessible, high-contrast page for a council recycling service with a hero, an FAQ and contact details."
+  },
+  {
+    "id": "store-launch",
+    "prompt": "Product launch page for a mechanical keyboard: hero, feature split, specs as stats, pricing, FAQ."
+  },
+  {
+    "id": "wedding",
+    "prompt": "Wedding website for Sam & Priya: hero with the date and venue, FAQ for guests, RSVP contact form."
+  },
+  {
+    "id": "clinic",
+    "prompt": "Dental clinic homepage: hero to book an appointment, services, testimonials, opening hours in the footer."
+  },
+  {
+    "id": "charity-run",
+    "prompt": "Event page for a 10k charity run with hero, stats on money raised, FAQ and registration CTA."
+  },
+  {
+    "id": "security-product",
+    "prompt": "Enterprise security software landing page, trustworthy and calm: hero, logo cloud, features, testimonial, CTA."
+  },
+  {
+    "id": "vague",
+    "prompt": "make me a website"
+  },
+  {
+    "id": "terse-pricing",
+    "prompt": "pricing table 3 plans"
+  },
+  {
+    "id": "long-brief",
+    "prompt": "We're Northwind Logistics, a freight company. We want a homepage that explains we move goods across Europe in 48 hours, shows numbers (12 depots, 300 trucks, 99.2% on-time), lists our services (road freight, warehousing, customs), has two customer quotes, answers common questions about tracking and insurance, and ends with a contact form."
+  },
+  {
+    "id": "minimal-style",
+    "prompt": "A very minimal personal homepage for a writer: just a hero and a footer."
+  },
+  {
+    "id": "glass-style",
+    "prompt": "A glassy, modern landing page for a weather app with a hero and features."
+  },
+  {
+    "id": "pixel-style",
+    "prompt": "Retro pixel-art style page for a game jam: hero, rules FAQ, and sign-up CTA."
+  },
+  {
+    "id": "contact-only",
+    "prompt": "Only a contact page with a form for a plumbing business."
+  },
+  {
+    "id": "newsletter",
+    "prompt": "Newsletter landing page with a hero, three reasons to subscribe and a sign-up CTA."
+  },
+  {
+    "id": "multi-lang-fr",
+    "prompt": "Crée une page d'accueil pour une boulangerie à Lyon avec une bannière, nos spécialités et une FAQ."
+  },
+  {
+    "id": "table-report",
+    "prompt": "A page showing a table of quarterly sales by region with a short intro."
+  },
+  {
+    "id": "teams",
+    "prompt": "About-us style page for a startup: hero, our values as features, team stats and careers CTA."
+  },
+  {
+    "id": "both-schemes",
+    "prompt": "Landing page for a meditation app that works in light and dark mode: hero, features, pricing."
+  },
+  {
+    "id": "job-board",
+    "prompt": "Homepage for a remote job board: hero with search CTA, stats, featured categories as features, FAQ."
+  },
+  {
+    "id": "library",
+    "prompt": "Public library page: hero, opening hours FAQ, events as a blog-style list, footer."
+  },
+  {
+    "id": "cta-heavy",
+    "prompt": "Sales page for a budgeting app with as many calls to action as makes sense: hero, features, testimonials, pricing, final CTA."
+  }
+]

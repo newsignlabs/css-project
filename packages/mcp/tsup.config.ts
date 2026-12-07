@@ -25,7 +25,17 @@ export default defineConfig({
   clean: true,
   target: "node20",
   platform: "node",
-  noExternal: ["newbrush"],
+  // Bundled too: the engine, tokens and the small libraries they use. Fewer files to resolve at start-up halves the
+  // cold start (scripts/bench-latency.ts); the SDK, zod and hono stay shared dependencies.
+  noExternal: [
+    "newbrush",
+    "@newbrush/engine",
+    "@newbrush/tokens",
+    "culori",
+    "parse5",
+    "entities",
+    "minisearch",
+  ],
   loader: { ".css": "text" },
   async onSuccess() {
     for (const file of await readdir("dist", { recursive: true })) {

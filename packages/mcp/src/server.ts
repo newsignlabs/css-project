@@ -2,6 +2,7 @@
 // Transport-free: connect it to stdio (transports/stdio.ts) or any other MCP transport.
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
+import { PREVIEW_TOOL_META, registerPreview } from "./apps/preview.ts";
 import { BLUEPRINT_NAMES } from "./blueprints/index.ts";
 import { buildPage } from "./lib/build-page.ts";
 import { composeComponent } from "./lib/compose-component.ts";
@@ -225,6 +226,7 @@ export function createServer(): McpServer {
       inputSchema: buildPageInput,
       outputSchema: buildPageOutput,
       annotations: { title: "Build a newBrush page", ...ANNOTATIONS },
+      _meta: PREVIEW_TOOL_META,
     },
     (args) =>
       run(
@@ -243,6 +245,7 @@ export function createServer(): McpServer {
       inputSchema: composeComponentInput,
       outputSchema: composeComponentOutput,
       annotations: { title: "Compose a newBrush component", ...ANNOTATIONS },
+      _meta: PREVIEW_TOOL_META,
     },
     (args) =>
       run(
@@ -322,6 +325,7 @@ export function createServer(): McpServer {
   );
 
   registerResources(server);
+  registerPreview(server);
   registerPrompts(server);
   return server;
 }

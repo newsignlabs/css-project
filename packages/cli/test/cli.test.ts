@@ -211,7 +211,7 @@ describe("nb build", () => {
     await waitFor(async () => (await read(f.dir, "w.css")).includes(".gap-12"));
     controller.abort();
     expect(await done).toBe(0);
-  });
+  }, 20_000); // two waits of up to 5 s each, plus process start-up on slow runners
 });
 
 describe("nb explain", () => {
