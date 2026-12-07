@@ -152,3 +152,6 @@ export function restoreStyle(
   void setStyle(saved, { ...options, transition: false, persist: false });
   return saved;
 }
+
+export type { ToastHandle, ToastOptions } from "./behaviours.ts";
+export { initAll, toast } from "./behaviours.ts";

@@ -1,7 +1,45 @@
 # @newbrush/js
 
-Optional behaviours for newBrush. Nothing in newBrush needs JavaScript (constitution §III): this only makes common
-interactions nicer. All of it is ~1 kB brotli, no dependencies.
+Optional behaviours for newBrush. Nothing in newBrush needs JavaScript (constitution §III): this only adds the
+keyboard models and ARIA that CSS cannot, and a few conveniences. Under 5 kB brotli, no dependencies.
+
+## Component behaviours
+
+```html
+<!-- Script tag: exposes window.newbrush and enhances the page when the DOM is ready. -->
+<script src="https://cdn.jsdelivr.net/npm/@newbrush/js/dist/newbrush.iife.js" defer></script>
+```
+
+```js
+// Bundlers: enhance the page yourself, and again after adding content.
+import { initAll, toast } from "@newbrush/js";
+initAll();            // the whole document
+initAll(container);   // only new content; elements already enhanced are skipped
+```
+
+| Component | Without JS | With `initAll()` |
+| --------- | ---------- | ---------------- |
+| `nb-tabs` | Radio group: arrows move between tabs | ARIA tabs: `tablist`/`tab`/`tabpanel`, one tab stop, ←/→ (flipped in RTL), Home/End |
+| `nb-menu[popover]` | Buttons and links in a popover | ARIA `menu`: focus moves in on open, ↑/↓, Home/End; inline menus stay navigation |
+| `nb-command` | Static list | Combobox: typing filters items and groups, ↑/↓ pick, Enter runs, empty state |
+| `<dialog>`, popovers | Opened by `command`/`popovertarget` | Focus returns to the opener on close; `data-nb-open="id"` opens, `data-nb-close` closes |
+| `nb-tooltip` | Shows on hover and focus | Esc hides it until focus or the pointer leaves (WCAG 1.4.13) |
+| `nb-alert`, `nb-chip`, `nb-toast` | — | `data-nb-dismiss` (or `.nb-toast__close`) removes it, after a cancellable `nb-dismiss` event |
+| Toolbars | — | `data-nb-roving="horizontal\|vertical\|both"`: one tab stop, arrows move |
+
+### Toasts
+
+```js
+const t = toast({ title: "Saved", body: "Your theme is live.", variant: "success" });
+toast({ title: "File deleted", action: { label: "Undo", onClick: restore } });
+t.dismiss();
+```
+
+Toasts go into the page's `.nb-toast-region` (created, labelled "Notifications", when missing). At most `max` (3)
+show at once; the rest wait and appear in order. Each dismisses itself after `duration` ms (5000; `0` keeps it),
+paused while hovered or focused. `variant: "danger"` uses `role="alert"`, the others `role="status"`.
+
+Everything is a no-op on a server: importing the package during SSR is safe.
 
 ## Design styles at runtime
 

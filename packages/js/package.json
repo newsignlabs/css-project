@@ -1,7 +1,7 @@
 {
   "name": "@newbrush/js",
   "version": "0.0.0",
-  "description": "Optional newBrush behaviours: switch design styles at runtime (setStyle/getStyle), with View Transitions and persistence.",
+  "description": "Optional newBrush behaviours: ARIA tabs, menus and command palette keyboard models, dialog focus return, toasts, dismissables, and runtime design styles.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -14,6 +14,7 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./iife": "./dist/newbrush.iife.js",
     "./package.json": "./package.json"
   },
   "types": "./dist/index.d.ts",
@@ -40,6 +41,12 @@
     {
       "name": "@newbrush/js (all behaviours, constitution §VI)",
       "path": "dist/index.js",
+      "limit": "6 kB",
+      "brotli": true
+    },
+    {
+      "name": "@newbrush/js IIFE (script tag)",
+      "path": "dist/newbrush.iife.js",
       "limit": "6 kB",
       "brotli": true
     }

@@ -171,8 +171,12 @@ Format: `[ID] [P?] [Story] Description` — `[P]` = parallelisable. Tests preced
   — packages/css/test/container-queries.test.ts: no viewport width queries in components (toast region allowed:
   fixed to the viewport); navbar, pagination, stepper, stat, description list and data table query their own
   named containers; everything else adapts intrinsically.
-- [ ] T094 [P] [US4] `@newbrush/js` tests first (`packages/js/test/`, Vitest + Playwright): ARIA tabs keyboard model, dialog focus return, toast queue ordering/live region, roving tabindex, dismissables, idempotent `initAll()`, SSR import safety — must fail before T075
-- [ ] T075 [US4] `@newbrush/js`: tabs (ARIA), dialog focus return, toast queue, roving tabindex, dismissables; IIFE + ESM builds
+- [x] T094 [P] [US4] `@newbrush/js` tests first (`packages/js/test/`, Vitest + Playwright): ARIA tabs keyboard model, dialog focus return, toast queue ordering/live region, roving tabindex, dismissables, idempotent `initAll()`, SSR import safety — must fail before T075
+  — packages/js/test/behaviours.test.ts + ssr.test.ts (18 failing before T075, all passing after) and
+  apps/visual-tests/specs/js-behaviours.spec.ts (real keyboard and axe after enhancement, all browsers).
+- [x] T075 [US4] `@newbrush/js`: tabs (ARIA), dialog focus return, toast queue, roving tabindex, dismissables; IIFE + ESM builds
+  — src/behaviours.ts: initAll() (idempotent, SSR no-op), toast(); menus become role=menu, the command palette a
+  combobox; dist/index.js (ESM) and dist/newbrush.iife.js (window.newbrush, auto-init). 4.6 kB / 3.8 kB brotli.
 
 ## Phase 7: User Story 5 – Effects & motion (P3) (M5)
 
