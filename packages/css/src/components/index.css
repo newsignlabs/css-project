@@ -32,3 +32,18 @@
 @import "./input-group/input-group.css";
 @import "./floating-label/floating-label.css";
 @import "./fieldset/fieldset.css";
+
+/* Catalogue v1.0 (T069–T071). */
+@import "./breadcrumb/breadcrumb.css";
+@import "./pagination/pagination.css";
+@import "./stepper/stepper.css";
+@import "./sidenav/sidenav.css";
+@import "./command/command.css";
+@import "./toast/toast.css";
+@import "./progress/progress.css";
+@import "./spinner/spinner.css";
+@import "./skeleton/skeleton.css";
+@import "./empty-state/empty-state.css";
+@import "./tooltip/tooltip.css";
+@import "./drawer/drawer.css";
+@import "./popover/popover.css";

@@ -1,0 +1,66 @@
+@layer nb.components {
+  /* A loading indicator. Turns while motion is allowed; pulses gently under reduced motion so it still shows activity. */
+  .nb-spinner {
+    --_size: 1.5em;
+
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    border: calc(var(--_size) / 8) solid color-mix(in oklch, currentcolor 20%, transparent);
+    border-block-start-color: currentcolor;
+    border-radius: var(--nb-radius-full);
+    color: var(--nb-color-accent);
+    vertical-align: middle;
+    animation: nb-spin 0.8s linear infinite;
+  }
+
+  .nb-spinner--sm {
+    --_size: 1em;
+  }
+
+  .nb-spinner--lg {
+    --_size: 2.5em;
+  }
+
+  .nb-spinner--current {
+    color: inherit;
+  }
+
+  /* The accessible text ("Loading…"), hidden visually. */
+  .nb-spinner__label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nb-spinner {
+      border-color: currentcolor;
+      animation: nb-spinner-pulse 1.6s ease-in-out infinite;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nb-spinner {
+      border-color: GrayText;
+      border-block-start-color: CanvasText;
+    }
+  }
+}
+
+@keyframes nb-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes nb-spinner-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}

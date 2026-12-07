@@ -1,0 +1,50 @@
+@layer nb.components {
+  /* Where the page sits in the site: an ordered list of links ending in the current page. */
+  .nb-breadcrumb__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nb-space-1);
+    margin: 0;
+    padding: 0;
+    color: var(--nb-color-text-muted);
+    font-size: var(--nb-font-size-sm);
+    list-style: none;
+  }
+
+  .nb-breadcrumb__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nb-space-1);
+    margin: 0;
+
+    & + &::before {
+      content: "/";
+      content: "/" / "";
+      color: var(--nb-color-text-subtle);
+    }
+
+    & > a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--nb-size-target);
+      color: inherit;
+      text-decoration-line: underline;
+      text-decoration-color: color-mix(in oklch, currentcolor 35%, transparent);
+      text-underline-offset: 0.2em;
+
+      @media (hover: hover) {
+        &:hover {
+          color: var(--nb-color-text);
+          text-decoration-color: currentcolor;
+        }
+      }
+    }
+
+    & > [aria-current]:not([aria-current="false"]) {
+      color: var(--nb-color-text);
+      font-weight: var(--nb-font-weight-medium);
+      text-decoration-line: none;
+    }
+  }
+}

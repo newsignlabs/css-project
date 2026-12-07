@@ -64,6 +64,10 @@
     {
       "target": "nb-file",
       "description": "Inset into the page like inputs"
+    },
+    {
+      "target": "nb-toast",
+      "description": "Extruded notification without a border"
     }
   ],
   "a11y": [

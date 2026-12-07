@@ -152,9 +152,15 @@ Format: `[ID] [P?] [Story] Description` — `[P]` = parallelisable. Tests preced
   signed off per design style in `packages/css/src/components/style-coverage.json` (specs/004 FR-009, enforced by
   `test/style-coverage.test.ts`); g-morph and n-morph got recipes for the menu, list group, boxed fieldset and file
   input. Visual CI is sharded 4 ways per browser.
-- [ ] T069 [P] [US4] Navigation: sidebar/nav rail, breadcrumb, pagination, stepper, menu/dropdown (popover + anchor) (menu ships with T067), command palette shell
-- [ ] T070 [P] [US4] Feedback: toast, progress bar/ring, spinner, skeleton, empty state, tooltip
-- [ ] T071 [P] [US4] Overlay: drawer/sheet, popover
+- [x] T069 [P] [US4] Navigation: sidebar/nav rail, breadcrumb, pagination, stepper, menu/dropdown (popover + anchor) (menu ships with T067), command palette shell
+  — nb-sidenav (+ --rail), nb-breadcrumb, nb-pagination (collapses in a narrow container), nb-stepper (horizontal,
+  vertical below 36rem of container), nb-command (dialog shell; filtering and arrow keys come with @newbrush/js T075).
+- [x] T070 [P] [US4] Feedback: toast, progress bar/ring, spinner, skeleton, empty state, tooltip
+  — nb-toast-region/nb-toast, nb-progress and nb-progress-ring (@property --nb-progress), nb-spinner, nb-skeleton,
+  nb-empty, nb-tooltip (CSS-only on hover/focus; Esc dismissal via data-dismissed with @newbrush/js).
+- [x] T071 [P] [US4] Overlay: drawer/sheet, popover
+  — nb-drawer (<dialog>; end, --start, --bottom sheet; RTL-aware slide) and nb-popover (native popover + anchor
+  positioning). g-morph glass covers drawer, popover, toast and command; n-morph extrudes toast.
 - [ ] T072 [P] [US4] Data: stat/KPI, timeline, description list, data-table
 - [ ] T073 [P] [US4] Marketing: hero, feature grid, pricing, testimonial, CTA band, footer, logo cloud
 - [ ] T074 [US4] Container-query adaptation audit for all width-dependent components

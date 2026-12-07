@@ -1,0 +1,117 @@
+@layer nb.components {
+  /*
+   * Toasts: short, non-blocking messages stacked in a fixed region at the end corner of the viewport (block-start on
+   * narrow screens). The region is a live region; @newbrush/js adds a timed queue (T075). --static keeps the region
+   * in the page flow.
+   */
+  .nb-toast-region {
+    position: fixed;
+    inset-block-end: var(--nb-space-4);
+    inset-inline-end: var(--nb-space-4);
+    z-index: var(--nb-z-toast);
+    display: flex;
+    flex-direction: column;
+    gap: var(--nb-space-2);
+    inline-size: min(var(--nb-space-96), calc(100vi - var(--nb-space-8)));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+
+    & > * {
+      pointer-events: auto;
+    }
+  }
+
+  .nb-toast-region--static {
+    position: static;
+    inline-size: 100%;
+    max-inline-size: var(--nb-space-96);
+  }
+
+  .nb-toast {
+    --_accent: var(--nb-color-border-strong);
+
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: var(--nb-space-1) var(--nb-space-3);
+    margin: 0;
+    padding: var(--nb-space-3) var(--nb-space-3) var(--nb-space-3) var(--nb-space-4);
+    border: var(--nb-border-width-thin) solid var(--nb-color-border);
+    border-inline-start: var(--nb-border-width-thick) solid var(--_accent);
+    border-radius: var(--nb-radius-lg);
+    background-color: var(--nb-color-surface-overlay);
+    color: var(--nb-color-text);
+    box-shadow: var(--nb-elevation-3);
+    font-size: var(--nb-font-size-sm);
+  }
+
+  .nb-toast__title {
+    margin: 0;
+    font-weight: var(--nb-font-weight-semibold);
+  }
+
+  .nb-toast__body {
+    grid-column: 1;
+    margin: 0;
+    color: var(--nb-color-text-muted);
+  }
+
+  .nb-toast__actions {
+    grid-column: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--nb-space-2);
+    margin-block-start: var(--nb-space-1);
+  }
+
+  .nb-toast__close {
+    grid-row: 1;
+    grid-column: 2;
+    margin: calc(var(--nb-space-1) * -1);
+  }
+
+  .nb-toast--success {
+    --_accent: var(--nb-color-success);
+  }
+
+  .nb-toast--warning {
+    --_accent: var(--nb-color-warning);
+  }
+
+  .nb-toast--danger {
+    --_accent: var(--nb-color-danger);
+  }
+
+  .nb-toast--info {
+    --_accent: var(--nb-color-info);
+  }
+
+  @media (width < 40rem) {
+    .nb-toast-region:not(.nb-toast-region--static) {
+      inset-block: var(--nb-space-4) auto;
+      inset-inline: var(--nb-space-4);
+      inline-size: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nb-toast {
+      transition:
+        opacity var(--nb-motion-duration-base) var(--nb-motion-easing-decelerate),
+        translate var(--nb-motion-duration-base) var(--nb-motion-easing-decelerate);
+
+      @starting-style {
+        opacity: 0;
+        translate: 0 var(--nb-space-2);
+      }
+    }
+  }
+
+  @media print {
+    .nb-toast-region {
+      display: none;
+    }
+  }
+}

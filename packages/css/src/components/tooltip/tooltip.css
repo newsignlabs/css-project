@@ -1,0 +1,93 @@
+@layer nb.components {
+  /*
+   * A short description shown on hover and keyboard focus. CSS only: the wrapper reveals the tip while the trigger is
+   * hovered or focused, and the tip stays while the pointer is over it (WCAG 1.4.13 hoverable). Esc to dismiss needs
+   * @newbrush/js. Placement: above by default, --below, or --start / --end.
+   */
+  .nb-tooltip-wrap {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .nb-tooltip {
+    position: absolute;
+    inset-block-end: calc(100% + var(--nb-space-1-5));
+    inset-inline-start: 50%;
+    z-index: var(--nb-z-tooltip);
+    inline-size: max-content;
+    max-inline-size: min(16em, 80vi);
+    padding: var(--nb-space-1) var(--nb-space-2);
+    border-radius: var(--nb-radius-md);
+    background-color: var(--nb-color-surface-inverse);
+    color: var(--nb-color-text-inverse);
+    font-size: var(--nb-font-size-xs);
+    font-weight: var(--nb-font-weight-medium);
+    line-height: var(--nb-font-leading-snug);
+    text-align: center;
+    translate: -50% 0;
+    visibility: hidden;
+    opacity: 0;
+
+    /* Bridges the gap to the trigger so moving the pointer onto the tip keeps it open. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: calc(var(--nb-space-2) * -1);
+    }
+
+    &:dir(rtl) {
+      translate: 50% 0;
+    }
+
+    .nb-tooltip-wrap:is(:hover, :focus-within) > & {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    /* Dismissed with Esc by @newbrush/js; stays hidden until the pointer or focus leaves. */
+    .nb-tooltip-wrap[data-dismissed] > & {
+      visibility: hidden;
+    }
+  }
+
+  .nb-tooltip--below {
+    inset-block: calc(100% + var(--nb-space-1-5)) auto;
+  }
+
+  .nb-tooltip--end,
+  .nb-tooltip--start {
+    inset-block: 50% auto;
+    translate: 0 -50%;
+
+    &:dir(rtl) {
+      translate: 0 -50%;
+    }
+  }
+
+  .nb-tooltip--end {
+    inset-inline-start: calc(100% + var(--nb-space-1-5));
+  }
+
+  .nb-tooltip--start {
+    inset-inline: auto calc(100% + var(--nb-space-1-5));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nb-tooltip {
+      transition:
+        opacity var(--nb-motion-duration-fast) var(--nb-motion-easing-standard),
+        visibility var(--nb-motion-duration-fast) allow-discrete;
+    }
+
+    /* A short delay before showing on hover, none on focus. */
+    .nb-tooltip-wrap:hover:not(:focus-within) > .nb-tooltip {
+      transition-delay: var(--nb-motion-duration-slow);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nb-tooltip {
+      border: 1px solid CanvasText;
+    }
+  }
+}

@@ -75,6 +75,22 @@
     {
       "target": "page",
       "description": "Ambient brand/accent background when the style is on <html> or <body>"
+    },
+    {
+      "target": "nb-drawer",
+      "description": "Frosted side panel"
+    },
+    {
+      "target": "nb-popover",
+      "description": "Frosted floating panel"
+    },
+    {
+      "target": "nb-toast",
+      "description": "Frosted notification"
+    },
+    {
+      "target": "nb-command",
+      "description": "Frosted command palette"
     }
   ],
   "a11y": [

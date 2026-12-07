@@ -1,0 +1,55 @@
+@layer nb.components {
+  /* What to show when there is nothing yet: an icon, a title, a sentence and the action that fills the space. */
+  .nb-empty {
+    display: grid;
+    justify-items: center;
+    gap: var(--nb-space-3);
+    max-inline-size: var(--nb-size-container-sm);
+    margin-inline: auto;
+    padding: var(--nb-space-10) var(--nb-space-6);
+    text-align: center;
+  }
+
+  .nb-empty__icon {
+    display: grid;
+    place-items: center;
+    inline-size: var(--nb-space-12);
+    block-size: var(--nb-space-12);
+    margin-block-end: var(--nb-space-1);
+    border-radius: var(--nb-radius-full);
+    background-color: var(--nb-color-surface-subtle);
+    color: var(--nb-color-text-muted);
+
+    & > svg {
+      inline-size: 50%;
+      block-size: 50%;
+    }
+  }
+
+  .nb-empty__title {
+    margin: 0;
+    font-size: var(--nb-font-size-lg);
+    font-weight: var(--nb-font-weight-semibold);
+  }
+
+  .nb-empty__body {
+    margin: 0;
+    color: var(--nb-color-text-muted);
+    text-wrap: pretty;
+  }
+
+  .nb-empty__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--nb-space-2);
+    margin-block-start: var(--nb-space-2);
+  }
+
+  /* Dashed frame, for empty drop areas and table bodies. */
+  .nb-empty--bordered {
+    max-inline-size: none;
+    border: var(--nb-border-width-medium) dashed var(--nb-color-border);
+    border-radius: var(--nb-radius-lg);
+  }
+}
