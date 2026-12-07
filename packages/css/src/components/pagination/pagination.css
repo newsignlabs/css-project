@@ -1,0 +1,76 @@
+@layer nb.components {
+  /* Page links with previous and next. In a narrow container only previous, the current page and next remain. */
+  .nb-pagination {
+    container: nb-pagination / inline-size;
+  }
+
+  .nb-pagination__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nb-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    & > li {
+      margin: 0;
+    }
+  }
+
+  .nb-pagination__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--nb-space-1);
+    min-inline-size: var(--nb-control-height-md);
+    min-block-size: var(--nb-control-height-md);
+    padding-inline: var(--nb-space-2);
+    border: var(--nb-control-border-width) solid transparent;
+    border-radius: var(--nb-control-radius);
+    color: var(--nb-color-text);
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--nb-color-surface-subtle);
+      }
+    }
+
+    &[aria-current]:not([aria-current="false"]) {
+      border-color: var(--nb-color-accent);
+      background-color: var(--nb-color-accent-subtle);
+      color: var(--nb-color-accent-text);
+      font-weight: var(--nb-font-weight-semibold);
+    }
+
+    &[aria-disabled="true"] {
+      color: var(--nb-color-text-subtle);
+      pointer-events: none;
+    }
+  }
+
+  .nb-pagination__ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--nb-control-height-md);
+    color: var(--nb-color-text-muted);
+  }
+
+  @container nb-pagination (width < 30rem) {
+    .nb-pagination__list > li:not(:first-child, :last-child, :has([aria-current="page"])) {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nb-pagination__link[aria-current]:not([aria-current="false"]) {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
+}

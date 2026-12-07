@@ -1,0 +1,150 @@
+@layer nb.components {
+  /* Determinate and indeterminate progress: a native <progress> bar, and a ring driven by --nb-progress (0–100). */
+  @property --nb-progress {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+  }
+
+  .nb-progress {
+    --_height: var(--nb-space-2);
+
+    display: block;
+    inline-size: 100%;
+    block-size: var(--_height);
+    border: 0;
+    border-radius: var(--nb-radius-full);
+    background-color: var(--nb-color-surface-sunken);
+    color: var(--nb-color-accent);
+    overflow: hidden;
+    appearance: none;
+
+    &::-webkit-progress-bar {
+      border-radius: inherit;
+      background-color: var(--nb-color-surface-sunken);
+    }
+
+    &::-webkit-progress-value {
+      border-radius: inherit;
+      background-color: currentcolor;
+      transition: inline-size var(--nb-motion-duration-slow) var(--nb-motion-easing-standard);
+    }
+
+    &::-moz-progress-bar {
+      border-radius: inherit;
+      background-color: currentcolor;
+    }
+
+    /* Indeterminate: a segment sliding across (static under reduced motion). */
+    &:indeterminate {
+      background-image: linear-gradient(90deg, transparent 0 35%, currentcolor 35% 65%, transparent 65%);
+      background-size: 200% 100%;
+    }
+
+    &:indeterminate::-webkit-progress-bar {
+      background: transparent;
+    }
+
+    &:indeterminate::-moz-progress-bar {
+      background: transparent;
+    }
+  }
+
+  .nb-progress--sm {
+    --_height: var(--nb-space-1);
+  }
+
+  .nb-progress--lg {
+    --_height: var(--nb-space-3);
+  }
+
+  .nb-progress--success {
+    color: var(--nb-color-success);
+  }
+
+  .nb-progress--warning {
+    color: var(--nb-color-warning);
+  }
+
+  .nb-progress--danger {
+    color: var(--nb-color-danger);
+  }
+
+  .nb-progress-ring {
+    --_size: var(--nb-space-12);
+    --_thickness: var(--nb-space-1);
+
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    border-radius: var(--nb-radius-full);
+    background: conic-gradient(
+      var(--nb-color-accent) calc(var(--nb-progress) * 1%),
+      var(--nb-color-surface-sunken) 0
+    );
+    mask: radial-gradient(farthest-side, transparent calc(100% - var(--_thickness)), var(--nb-color-black) 0);
+    transition: --nb-progress var(--nb-motion-duration-slow) var(--nb-motion-easing-standard);
+  }
+
+  /* A value inside the ring: wrap ring and text in nb-progress-ring-wrap. */
+  .nb-progress-ring-wrap {
+    display: inline-grid;
+    place-items: center;
+
+    & > * {
+      grid-area: 1 / 1;
+    }
+
+    & > :not(.nb-progress-ring) {
+      font-size: var(--nb-font-size-sm);
+      font-weight: var(--nb-font-weight-semibold);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .nb-progress-ring--lg {
+    --_size: var(--nb-space-20);
+    --_thickness: var(--nb-space-2);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nb-progress:indeterminate {
+      animation: nb-progress-slide 1.4s var(--nb-motion-easing-standard) infinite;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nb-progress::-webkit-progress-value {
+      transition: none;
+    }
+
+    .nb-progress-ring {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nb-progress,
+    .nb-progress-ring {
+      forced-color-adjust: none;
+      border: 1px solid CanvasText;
+      background-color: Canvas;
+      color: Highlight;
+    }
+
+    .nb-progress-ring {
+      background: conic-gradient(Highlight calc(var(--nb-progress) * 1%), Canvas 0);
+    }
+  }
+}
+
+@keyframes nb-progress-slide {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}

@@ -1,0 +1,150 @@
+@layer nb.components {
+  /*
+   * Progress through a multi-step task. Steps are numbered by a CSS counter; done steps show a check and the current
+   * step is marked aria-current="step". Horizontal when there is room (a connector line follows each label), vertical
+   * in a narrow container or with --vertical (the connector runs down from each number).
+   */
+  .nb-stepper {
+    container: nb-stepper / inline-size;
+  }
+
+  .nb-stepper__list {
+    --_dot: var(--nb-control-height-sm);
+    --_line: var(--nb-border-width-medium);
+
+    display: flex;
+    gap: var(--nb-space-2);
+    margin: 0;
+    padding: 0;
+    counter-reset: nb-step;
+    list-style: none;
+  }
+
+  .nb-stepper__step {
+    --_connector: var(--nb-color-border);
+
+    position: relative;
+    display: grid;
+    flex: 1;
+    grid-template-columns: var(--_dot) 1fr;
+    column-gap: var(--nb-space-2);
+    align-content: start;
+    margin: 0;
+    color: var(--nb-color-text-muted);
+    counter-increment: nb-step;
+
+    /* The number (or check) in a circle. */
+    &::before {
+      content: counter(nb-step);
+      grid-row: span 2;
+      display: inline-grid;
+      place-items: center;
+      inline-size: var(--_dot);
+      block-size: var(--_dot);
+      box-sizing: border-box;
+      border: var(--_line) solid var(--nb-color-border-strong);
+      border-radius: var(--nb-radius-full);
+      font-size: var(--nb-font-size-sm);
+      font-weight: var(--nb-font-weight-semibold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    &:last-child {
+      flex: 0 1 auto;
+    }
+  }
+
+  .nb-stepper__label {
+    display: flex;
+    align-items: center;
+    gap: var(--nb-space-2);
+    min-block-size: var(--_dot);
+    color: var(--nb-color-text);
+    font-weight: var(--nb-font-weight-medium);
+    white-space: nowrap;
+
+    /* Horizontal connector: fills the rest of the step, up to the next number. */
+    .nb-stepper__step:not(:last-child) > &::after {
+      content: "";
+      flex: 1;
+      min-inline-size: var(--nb-space-4);
+      border-block-start: var(--_line) solid var(--_connector);
+    }
+  }
+
+  .nb-stepper__hint {
+    font-size: var(--nb-font-size-sm);
+  }
+
+  .nb-stepper__step--done {
+    --_connector: var(--nb-color-accent);
+
+    &::before {
+      content: "✓";
+      content: "✓" / "";
+      border-color: var(--nb-color-accent);
+      background-color: var(--nb-color-accent);
+      color: var(--nb-color-on-accent);
+    }
+  }
+
+  .nb-stepper__step[aria-current="step"] {
+    &::before {
+      border-color: var(--nb-color-accent);
+      color: var(--nb-color-accent-text);
+    }
+
+    & > .nb-stepper__label {
+      color: var(--nb-color-accent-text);
+    }
+  }
+
+  /* Vertical: steps stacked, the connector runs down from each number to the next. */
+  .nb-stepper--vertical {
+    & .nb-stepper__list {
+      flex-direction: column;
+      gap: var(--nb-space-4);
+    }
+
+    & .nb-stepper__step:not(:last-child) > .nb-stepper__label::after {
+      display: none;
+    }
+
+    & .nb-stepper__step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      inset-block: calc(var(--_dot) + var(--nb-space-1)) calc(var(--nb-space-3) * -1);
+      inset-inline-start: calc(var(--_dot) / 2 - var(--_line) / 2);
+      border-inline-start: var(--_line) solid var(--_connector);
+    }
+  }
+
+  @container nb-stepper (width < 36rem) {
+    .nb-stepper__list {
+      flex-direction: column;
+      gap: var(--nb-space-4);
+    }
+
+    .nb-stepper__step:not(:last-child) > .nb-stepper__label::after {
+      display: none;
+    }
+
+    .nb-stepper__step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      inset-block: calc(var(--_dot) + var(--nb-space-1)) calc(var(--nb-space-3) * -1);
+      inset-inline-start: calc(var(--_dot) / 2 - var(--_line) / 2);
+      border-inline-start: var(--_line) solid var(--_connector);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nb-stepper__step--done::before,
+    .nb-stepper__step[aria-current="step"]::before {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
+}

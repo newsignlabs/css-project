@@ -43,7 +43,7 @@
   <main class="nb-container nb-stack nb-stack--xl" id="top" style="padding-block: var(--nb-space-fluid-xl)">
     <div class="nb-stack nb-stack--sm">
       <h1>newBrush</h1>
-      <p>Platform-native CSS framework — v0.0.0. 41 components and layout primitives, 252 design tokens, light/dark/contrast themes, zero JavaScript required.</p>
+      <p>Platform-native CSS framework — v0.0.0. 54 components and layout primitives, 252 design tokens, light/dark/contrast themes, zero JavaScript required.</p>
     </div>
     
     <section class="nb-stack" aria-labelledby="cat-layout">
@@ -435,10 +435,124 @@
     <button class="nb-alert__close" type="button" aria-label="Dismiss">×</button></div>
 </div></div>
       </article>
+      <article class="nb-stack nb-stack--sm" id="empty-state">
+        <h3>Empty state <code>.nb-empty</code></h3>
+        <p>What to show when there is nothing yet: an icon, a title, a short explanation and the action that fills the space.</p>
+        <div class="demo"><section class="nb-empty nb-empty--bordered" aria-labelledby="empty-title">
+  <div class="nb-empty__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
+  <h2 class="nb-empty__title" id="empty-title">No projects yet</h2>
+  <p class="nb-empty__body">Projects hold your pages and themes. Create one to get started, or import an existing site.</p>
+  <div class="nb-empty__actions">
+    <button type="button" class="nb-btn nb-btn--primary">New project</button>
+    <button type="button" class="nb-btn">Import</button>
+  </div>
+</section></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="progress">
+        <h3>Progress <code>.nb-progress</code></h3>
+        <p>Shows how far a task has got: a native progress bar (determinate or indeterminate) in sizes and status colours, and a ring driven by --nb-progress.</p>
+        <div class="demo"><div class="nb-stack">
+  <div class="nb-field"><label class="nb-field__label" for="pg-upload">Uploading report.pdf (60%)</label><progress class="nb-progress" id="pg-upload" max="100" value="60">60%</progress></div>
+  <div class="nb-field"><label class="nb-field__label" for="pg-storage">Storage used (92%)</label><progress class="nb-progress nb-progress--lg nb-progress--danger" id="pg-storage" max="100" value="92">92%</progress></div>
+  <div class="nb-field"><label class="nb-field__label" for="pg-sync">Syncing</label><progress class="nb-progress nb-progress--sm" id="pg-sync" max="100"></progress></div>
+</div></div>
+        <div class="demo"><div class="nb-progress-ring-wrap">
+  <div class="nb-progress-ring nb-progress-ring--lg" role="progressbar" aria-label="Course completed" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" style="--nb-progress: 72"></div>
+  <span aria-hidden="true">72%</span>
+</div></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="skeleton">
+        <h3>Skeleton <code>.nb-skeleton</code></h3>
+        <p>Placeholder shapes (text lines, headings, circles, media) shown while content loads, with a soft shimmer when motion is allowed.</p>
+        <div class="demo"><article class="nb-card" aria-busy="true" aria-label="Loading profile">
+  <div class="nb-card__body">
+    <div aria-hidden="true" style="display: flex; gap: 0.75rem; align-items: center; margin-block-end: 1rem">
+      <span class="nb-skeleton nb-skeleton--circle"></span>
+      <span class="nb-skeleton nb-skeleton--heading" style="margin: 0"></span>
+    </div>
+    <div aria-hidden="true">
+      <span class="nb-skeleton nb-skeleton--text"></span>
+      <span class="nb-skeleton nb-skeleton--text"></span>
+      <span class="nb-skeleton nb-skeleton--text"></span>
+    </div>
+  </div>
+</article></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="spinner">
+        <h3>Spinner <code>.nb-spinner</code></h3>
+        <p>A loading indicator in three sizes, in the accent or the surrounding text colour. It pulses instead of turning under reduced motion.</p>
+        <div class="demo"><div style="display: flex; gap: 1.5rem; align-items: center">
+  <span class="nb-spinner nb-spinner--sm" role="status"><span class="nb-spinner__label">Loading</span></span>
+  <span class="nb-spinner" role="status"><span class="nb-spinner__label">Loading</span></span>
+  <span class="nb-spinner nb-spinner--lg" role="status"><span class="nb-spinner__label">Loading comments</span></span>
+</div></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="toast">
+        <h3>Toast <code>.nb-toast</code></h3>
+        <p>Short, non-blocking messages stacked in a fixed corner region, with a title, body, actions and a close button, in neutral and status variants.</p>
+        <div class="demo"><section class="nb-toast-region nb-toast-region--static" aria-label="Notifications">
+  <div class="nb-toast nb-toast--success" role="status">
+    <p class="nb-toast__title">Changes saved</p>
+    <p class="nb-toast__body">Your theme is live on all projects.</p>
+    <button type="button" class="nb-btn nb-btn--ghost nb-btn--sm nb-btn--icon nb-toast__close" aria-label="Dismiss">×</button>
+  </div>
+  <div class="nb-toast" role="status">
+    <p class="nb-toast__title">File moved to trash</p>
+    <div class="nb-toast__actions"><button type="button" class="nb-btn nb-btn--sm">Undo</button></div>
+    <button type="button" class="nb-btn nb-btn--ghost nb-btn--sm nb-btn--icon nb-toast__close" aria-label="Dismiss">×</button>
+  </div>
+</section></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="tooltip">
+        <h3>Tooltip <code>.nb-tooltip</code></h3>
+        <p>A short description shown when its trigger is hovered or focused, above, below or beside it. CSS only; Esc to dismiss comes with @newbrush/js.</p>
+        <div class="demo"><p style="padding-block: 2.5rem; display: flex; gap: 2rem; justify-content: center">
+  <span class="nb-tooltip-wrap">
+    <button type="button" class="nb-btn nb-btn--icon nb-btn--ghost" aria-label="Billing help" aria-describedby="tip-billing"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <span class="nb-tooltip" role="tooltip" id="tip-billing">Charged on the first of each month</span>
+  </span>
+  <span class="nb-tooltip-wrap">
+    <button type="button" class="nb-btn" aria-describedby="tip-export">Export</button>
+    <span class="nb-tooltip nb-tooltip--below" role="tooltip" id="tip-export">Downloads a CSV of this view</span>
+  </span>
+</p></div>
+      </article>
     </section>
 
     <section class="nb-stack" aria-labelledby="cat-navigation">
       <h2 id="cat-navigation">Navigation</h2>
+      <article class="nb-stack nb-stack--sm" id="breadcrumb">
+        <h3>Breadcrumb <code>.nb-breadcrumb</code></h3>
+        <p>Shows where the page sits in the site as a trail of links ending in the current page.</p>
+        <div class="demo"><nav class="nb-breadcrumb" aria-label="Breadcrumb">
+  <ol class="nb-breadcrumb__list">
+    <li class="nb-breadcrumb__item"><a href="#home">Home</a></li>
+    <li class="nb-breadcrumb__item"><a href="#docs">Docs</a></li>
+    <li class="nb-breadcrumb__item"><a href="#components">Components</a></li>
+    <li class="nb-breadcrumb__item"><span aria-current="page">Breadcrumb</span></li>
+  </ol>
+</nav></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="command">
+        <h3>Command palette <code>.nb-command</code></h3>
+        <p>The shell of a command palette: a dialog with a search field, grouped results with shortcuts, an empty state and a footer of key hints. Filtering and arrow-key selection come from a script.</p>
+        <div class="demo"><div class="nb-command nb-command--inline" role="group" aria-label="Command palette">
+  <div class="nb-command__search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" aria-label="Search commands" placeholder="Type a command or search…"></div>
+  <div class="nb-command__list">
+    <div class="nb-command__group" role="group" aria-labelledby="cmd-pages">
+      <p class="nb-command__heading" id="cmd-pages">Pages</p>
+      <a class="nb-command__item" href="#dashboard">Dashboard <kbd class="nb-command__shortcut">G D</kbd></a>
+      <a class="nb-command__item" href="#settings">Settings <kbd class="nb-command__shortcut">G S</kbd></a>
+    </div>
+    <div class="nb-command__group" role="group" aria-labelledby="cmd-actions">
+      <p class="nb-command__heading" id="cmd-actions">Actions</p>
+      <button type="button" class="nb-command__item">New project <kbd class="nb-command__shortcut">N</kbd></button>
+      <button type="button" class="nb-command__item">Invite people</button>
+    </div>
+  </div>
+  <div class="nb-command__footer"><span><kbd class="nb-kbd nb-kbd--sm">↑</kbd> <kbd class="nb-kbd nb-kbd--sm">↓</kbd> to move</span><span><kbd class="nb-kbd nb-kbd--sm">Enter</kbd> to open</span><span><kbd class="nb-kbd nb-kbd--sm">Esc</kbd> to close</span></div>
+</div></div>
+      </article>
       <article class="nb-stack nb-stack--sm" id="menu">
         <h3>Menu <code>.nb-menu</code></h3>
         <p>A dropdown list of actions or links in a native popover, placed under its trigger with CSS anchor positioning. Works without JavaScript; @newbrush/js adds arrow-key navigation.</p>
@@ -473,6 +587,75 @@
   <div class="nb-navbar__actions"><a class="nb-btn nb-btn--primary nb-btn--sm" href="#start">Get started</a></div>
 </header></div>
       </article>
+      <article class="nb-stack nb-stack--sm" id="pagination">
+        <h3>Pagination <code>.nb-pagination</code></h3>
+        <p>Links to the pages of a long list, with previous and next. In a narrow container only previous, the current page and next remain.</p>
+        <div class="demo"><nav class="nb-pagination" aria-label="Pagination">
+  <ul class="nb-pagination__list">
+    <li><a class="nb-pagination__link" href="#p2" rel="prev">Previous</a></li>
+    <li><a class="nb-pagination__link" href="#p1" aria-label="Page 1">1</a></li>
+    <li><a class="nb-pagination__link" href="#p2" aria-label="Page 2">2</a></li>
+    <li><a class="nb-pagination__link" href="#p3" aria-label="Page 3" aria-current="page">3</a></li>
+    <li><a class="nb-pagination__link" href="#p4" aria-label="Page 4">4</a></li>
+    <li><span class="nb-pagination__ellipsis" aria-hidden="true">…</span></li>
+    <li><a class="nb-pagination__link" href="#p12" aria-label="Page 12">12</a></li>
+    <li><a class="nb-pagination__link" href="#p4" rel="next">Next</a></li>
+  </ul>
+</nav></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="sidenav">
+        <h3>Side navigation <code>.nb-sidenav</code></h3>
+        <p>Side navigation for app shells: sections of links with icons, counts and a current page, plus an icon-only rail. Place it in the nb-sidebar layout.</p>
+        <div class="demo"><nav class="nb-sidenav" aria-label="Main" style="max-inline-size: 16rem">
+  <div class="nb-sidenav__section">
+    <p class="nb-sidenav__heading" id="sn-ws">Workspace</p>
+    <ul class="nb-sidenav__list" aria-labelledby="sn-ws">
+      <li><a class="nb-sidenav__link" href="#home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nb-sidenav__text">Home</span></a></li>
+      <li><a class="nb-sidenav__link" href="#inbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 14h5l1 2h4l1-2h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nb-sidenav__text">Inbox</span><span class="nb-sidenav__meta">12</span></a></li>
+      <li><a class="nb-sidenav__link" href="#reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nb-sidenav__text">Reports</span></a></li>
+    </ul>
+  </div>
+  <div class="nb-sidenav__section">
+    <ul class="nb-sidenav__list">
+      <li><a class="nb-sidenav__link" href="#settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12h2M3 12h2M12 3v2M12 19v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nb-sidenav__text">Settings</span></a></li>
+    </ul>
+  </div>
+</nav></div>
+        <div class="demo"><nav class="nb-sidenav nb-sidenav--rail" aria-label="Main">
+  <div class="nb-sidenav__section">
+    <p class="nb-sidenav__heading" id="sn-rail-ws">Workspace</p>
+    <ul class="nb-sidenav__list" aria-labelledby="sn-rail-ws">
+      <li><a class="nb-sidenav__link" href="#home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nb-sidenav__text">Home</span></a></li>
+      <li><a class="nb-sidenav__link" href="#inbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 14h5l1 2h4l1-2h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nb-sidenav__text">Inbox</span><span class="nb-sidenav__meta">12</span></a></li>
+      <li><a class="nb-sidenav__link" href="#reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nb-sidenav__text">Reports</span></a></li>
+    </ul>
+  </div>
+  <div class="nb-sidenav__section">
+    <ul class="nb-sidenav__list">
+      <li><a class="nb-sidenav__link" href="#settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12h2M3 12h2M12 3v2M12 19v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nb-sidenav__text">Settings</span></a></li>
+    </ul>
+  </div>
+</nav></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="stepper">
+        <h3>Stepper <code>.nb-stepper</code></h3>
+        <p>Progress through a multi-step task such as checkout or onboarding: numbered steps, done and current states, horizontal or vertical, and vertical automatically in a narrow container.</p>
+        <div class="demo"><nav class="nb-stepper" aria-label="Checkout progress">
+  <ol class="nb-stepper__list">
+    <li class="nb-stepper__step nb-stepper__step--done"><span class="nb-stepper__label">Cart</span><span class="nb-stepper__hint">Completed</span></li>
+    <li class="nb-stepper__step" aria-current="step"><span class="nb-stepper__label">Shipping</span><span class="nb-stepper__hint">In progress</span></li>
+    <li class="nb-stepper__step"><span class="nb-stepper__label">Payment</span></li>
+    <li class="nb-stepper__step"><span class="nb-stepper__label">Review</span></li>
+  </ol>
+</nav></div>
+        <div class="demo"><nav class="nb-stepper nb-stepper--vertical" aria-label="Setup progress">
+  <ol class="nb-stepper__list">
+    <li class="nb-stepper__step nb-stepper__step--done"><span class="nb-stepper__label">Create account</span><span class="nb-stepper__hint">Completed</span></li>
+    <li class="nb-stepper__step" aria-current="step"><span class="nb-stepper__label">Invite your team</span><span class="nb-stepper__hint">Add people by email</span></li>
+    <li class="nb-stepper__step"><span class="nb-stepper__label">Connect a repository</span></li>
+  </ol>
+</nav></div>
+      </article>
       <article class="nb-stack nb-stack--sm" id="tabs">
         <h3>Tabs <code>.nb-tabs</code></h3>
         <p>CSS-only tabs driven by a native radio group (up to 8 tabs); enhanced to ARIA tabs by @newbrush/js.</p>
@@ -505,6 +688,29 @@
   </details>
 </div></div>
       </article>
+      <article class="nb-stack nb-stack--sm" id="drawer">
+        <h3>Drawer <code>.nb-drawer</code></h3>
+        <p>A panel that slides in from the end or start edge, or up from the bottom as a sheet. Built on &lt;dialog&gt;, so focus, Esc and the backdrop come from the browser.</p>
+        <div class="demo"><dialog class="nb-drawer nb-drawer--static" open aria-labelledby="dr-title">
+  <header class="nb-drawer__header">
+    <h2 class="nb-drawer__title" id="dr-title">Filters</h2>
+    <form method="dialog"><button class="nb-btn nb-btn--ghost nb-btn--icon" type="submit" aria-label="Close filters">×</button></form>
+  </header>
+  <div class="nb-drawer__body">
+    <fieldset class="nb-fieldset">
+      <legend class="nb-fieldset__legend">Status</legend>
+      <div class="nb-fieldset__options">
+        <label class="nb-check"><input type="checkbox" checked> Active</label>
+        <label class="nb-check"><input type="checkbox"> Archived</label>
+      </div>
+    </fieldset>
+  </div>
+  <form class="nb-drawer__footer" method="dialog">
+    <button class="nb-btn" type="submit" value="reset">Reset</button>
+    <button class="nb-btn nb-btn--primary" type="submit" value="apply">Apply</button>
+  </form>
+</dialog></div>
+      </article>
       <article class="nb-stack nb-stack--sm" id="modal">
         <h3>Modal <code>.nb-modal</code></h3>
         <p>Dialog built on native &lt;dialog&gt;: focus trapping, Esc to close and inert background come from the platform. Open with dialog.showModal() or the command/commandfor attributes.</p>
@@ -519,6 +725,24 @@
     <button class="nb-btn nb-btn--danger" type="submit" value="delete">Delete</button>
   </form>
 </dialog></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="popover">
+        <h3>Popover <code>.nb-popover</code></h3>
+        <p>A floating panel of rich content, such as a short form or details, in a native popover placed next to its trigger. Light dismiss and Esc come from the browser.</p>
+        <div class="demo"><button type="button" class="nb-btn" popovertarget="pop-share">Share</button>
+<div class="nb-popover" id="pop-share" popover role="dialog" aria-labelledby="pop-share-title">
+  <div class="nb-popover__header"><h2 class="nb-popover__title" id="pop-share-title">Share this page</h2></div>
+  <div class="nb-popover__body">
+    <div class="nb-field"><label class="nb-field__label" for="pop-share-link">Link</label><input class="nb-input" id="pop-share-link" value="https://example.com/p/42" readonly dir="ltr"></div>
+  </div>
+</div></div>
+        <div class="demo"><div class="nb-popover nb-popover--inline" role="group" aria-labelledby="pop-inline-title">
+  <div class="nb-popover__header"><h2 class="nb-popover__title" id="pop-inline-title">Rename file</h2></div>
+  <div class="nb-popover__body">
+    <div class="nb-field"><label class="nb-field__label" for="pop-name">Name</label><input class="nb-input" id="pop-name" value="report-final.pdf"></div>
+  </div>
+  <div class="nb-popover__footer"><button type="button" class="nb-btn nb-btn--sm">Cancel</button><button type="button" class="nb-btn nb-btn--primary nb-btn--sm">Save</button></div>
+</div></div>
       </article>
     </section>
 

@@ -328,6 +328,110 @@
       "n-morph": "tokens",
       "neon": "tokens",
       "pixelate": "tokens"
+    },
+    "breadcrumb": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "pagination": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "stepper": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "sidenav": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "command": {
+      "cyber": "tokens",
+      "g-morph": "recipe",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "toast": {
+      "cyber": "tokens",
+      "g-morph": "recipe",
+      "minimal": "tokens",
+      "n-morph": "recipe",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "progress": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "spinner": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "skeleton": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "empty-state": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "tooltip": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "drawer": {
+      "cyber": "tokens",
+      "g-morph": "recipe",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "popover": {
+      "cyber": "tokens",
+      "g-morph": "recipe",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
     }
   }
 }

@@ -1,0 +1,163 @@
+@layer nb.components {
+  /*
+   * A panel that slides in from an edge: a <dialog> opened with showModal() (or command="show-modal"). Inline end by
+   * default, --start for the other side, --bottom for a sheet. Parts match nb-modal: header, title, body, footer.
+   */
+  .nb-drawer {
+    --_size: var(--nb-drawer-size, var(--nb-space-96));
+
+    position: fixed;
+    inset-block: 0;
+    inset-inline: auto 0;
+    inline-size: min(var(--_size), 100%);
+    max-inline-size: 100%;
+    block-size: 100dvb;
+    max-block-size: 100dvb;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-inline-start: var(--nb-border-width-thin) solid var(--nb-color-border);
+    background-color: var(--nb-color-surface-overlay);
+    color: var(--nb-color-text);
+    box-shadow: var(--nb-elevation-5);
+    overflow: auto;
+    overscroll-behavior: contain;
+
+    &::backdrop {
+      background-color: color-mix(in oklch, var(--nb-color-backdrop) 45%, transparent);
+    }
+
+    &[open] {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  .nb-drawer--start {
+    inset-inline: 0 auto;
+    border-inline-start: 0;
+    border-inline-end: var(--nb-border-width-thin) solid var(--nb-color-border);
+  }
+
+  .nb-drawer--bottom {
+    inset-block: auto 0;
+    inset-inline: 0;
+    inline-size: 100%;
+    block-size: auto;
+    max-block-size: min(var(--_size), 85dvb);
+    border-inline-start: 0;
+    border-block-start: var(--nb-border-width-thin) solid var(--nb-color-border);
+    border-start-start-radius: var(--nb-radius-xl);
+    border-start-end-radius: var(--nb-radius-xl);
+  }
+
+  .nb-drawer--lg {
+    --_size: var(--nb-size-container-sm);
+  }
+
+  .nb-drawer__header {
+    position: sticky;
+    inset-block-start: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nb-space-4);
+    padding: var(--nb-space-4) var(--nb-space-5);
+    border-block-end: var(--nb-border-width-thin) solid var(--nb-color-border);
+    background-color: inherit;
+  }
+
+  .nb-drawer__title {
+    margin: 0;
+    font-size: var(--nb-font-size-lg);
+    font-weight: var(--nb-font-weight-semibold);
+  }
+
+  .nb-drawer__body {
+    flex: 1;
+    padding: var(--nb-space-5);
+  }
+
+  .nb-drawer__footer {
+    position: sticky;
+    inset-block-end: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--nb-space-2);
+    padding: var(--nb-space-4) var(--nb-space-5);
+    border-block-start: var(--nb-border-width-thin) solid var(--nb-color-border);
+    background-color: inherit;
+  }
+
+  /* In the page flow, for previews. */
+  .nb-drawer--static {
+    position: static;
+    block-size: auto;
+    max-block-size: none;
+    border: var(--nb-border-width-thin) solid var(--nb-color-border);
+    border-radius: var(--nb-radius-lg);
+    box-shadow: var(--nb-elevation-2);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nb-drawer:not(.nb-drawer--static),
+    .nb-drawer::backdrop {
+      transition:
+        translate var(--nb-motion-duration-slow) var(--nb-motion-easing-decelerate),
+        opacity var(--nb-motion-duration-slow) var(--nb-motion-easing-decelerate),
+        overlay var(--nb-motion-duration-slow) allow-discrete,
+        display var(--nb-motion-duration-slow) allow-discrete;
+    }
+
+    .nb-drawer:not(.nb-drawer--static, [open]) {
+      translate: 100% 0;
+    }
+
+    .nb-drawer--start:not(.nb-drawer--static, [open]),
+    .nb-drawer:dir(rtl):not(.nb-drawer--static, .nb-drawer--start, .nb-drawer--bottom, [open]) {
+      translate: -100% 0;
+    }
+
+    .nb-drawer--start:dir(rtl):not(.nb-drawer--static, [open]) {
+      translate: 100% 0;
+    }
+
+    .nb-drawer--bottom:not(.nb-drawer--static, [open]) {
+      translate: 0 100%;
+    }
+
+    .nb-drawer:not([open])::backdrop {
+      opacity: 0;
+    }
+
+    @starting-style {
+      .nb-drawer[open]:not(.nb-drawer--static) {
+        translate: 100% 0;
+      }
+
+      .nb-drawer--start[open]:not(.nb-drawer--static),
+      .nb-drawer[open]:dir(rtl):not(.nb-drawer--static, .nb-drawer--start, .nb-drawer--bottom) {
+        translate: -100% 0;
+      }
+
+      .nb-drawer--start[open]:dir(rtl):not(.nb-drawer--static) {
+        translate: 100% 0;
+      }
+
+      .nb-drawer--bottom[open]:not(.nb-drawer--static) {
+        translate: 0 100%;
+      }
+
+      .nb-drawer[open]::backdrop {
+        opacity: 0;
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nb-drawer {
+      border-color: CanvasText;
+    }
+  }
+}

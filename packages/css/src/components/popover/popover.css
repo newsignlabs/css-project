@@ -1,0 +1,95 @@
+@layer nb.components {
+  /*
+   * A floating panel of rich content (a form, details, a share sheet) in a native popover, placed next to its
+   * trigger with CSS anchor positioning where supported (centred by the browser elsewhere). Light dismiss and Esc come
+   * from the browser. --inline shows it in the page flow.
+   */
+  .nb-popover {
+    inline-size: max-content;
+    max-inline-size: min(var(--nb-space-80), calc(100vi - var(--nb-space-4)));
+    margin: 0;
+    padding: 0;
+    border: var(--nb-border-width-thin) solid var(--nb-color-border);
+    border-radius: var(--nb-radius-lg);
+    background-color: var(--nb-color-surface-overlay);
+    color: var(--nb-color-text);
+    box-shadow: var(--nb-elevation-3);
+    font-size: var(--nb-font-size-sm);
+  }
+
+  @supports (position-area: block-end) {
+    .nb-popover[popover] {
+      inset: auto;
+      margin-block: var(--nb-space-2);
+      position-area: block-end;
+      position-try-fallbacks: flip-block, block-end span-inline-end, block-end span-inline-start;
+    }
+
+    .nb-popover--start[popover] {
+      position-area: block-end span-inline-end;
+    }
+  }
+
+  .nb-popover--inline {
+    display: block;
+    box-shadow: var(--nb-elevation-2);
+  }
+
+  .nb-popover__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nb-space-3);
+    padding: var(--nb-space-3) var(--nb-space-4) 0;
+  }
+
+  .nb-popover__title {
+    margin: 0;
+    font-size: var(--nb-font-size-base);
+    font-weight: var(--nb-font-weight-semibold);
+  }
+
+  .nb-popover__body {
+    padding: var(--nb-space-3) var(--nb-space-4) var(--nb-space-4);
+
+    & > :last-child {
+      margin-block-end: 0;
+    }
+  }
+
+  .nb-popover__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--nb-space-2);
+    padding: var(--nb-space-3) var(--nb-space-4);
+    border-block-start: var(--nb-border-width-thin) solid var(--nb-color-border);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nb-popover[popover] {
+      transition:
+        opacity var(--nb-motion-duration-fast) var(--nb-motion-easing-decelerate),
+        scale var(--nb-motion-duration-fast) var(--nb-motion-easing-decelerate),
+        overlay var(--nb-motion-duration-fast) allow-discrete,
+        display var(--nb-motion-duration-fast) allow-discrete;
+    }
+
+    .nb-popover[popover]:not(:popover-open) {
+      opacity: 0;
+      scale: 0.97;
+    }
+
+    @starting-style {
+      .nb-popover[popover]:popover-open {
+        opacity: 0;
+        scale: 0.97;
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nb-popover {
+      border-color: CanvasText;
+    }
+  }
+}

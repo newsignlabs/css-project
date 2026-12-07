@@ -1,0 +1,109 @@
+@layer nb.components {
+  /*
+   * Side navigation for app shells: sections of links with icons, a current page, and an icon-only rail (--rail)
+   * whose labels stay available to assistive technology.
+   */
+  .nb-sidenav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nb-space-4);
+    inline-size: 100%;
+    padding: var(--nb-space-3);
+    font-size: var(--nb-font-size-sm);
+  }
+
+  .nb-sidenav__section {
+    display: grid;
+    gap: var(--nb-space-1);
+  }
+
+  .nb-sidenav__heading {
+    margin: 0;
+    padding-inline: var(--nb-space-3);
+    color: var(--nb-color-text-muted);
+    font-size: var(--nb-font-size-xs);
+    font-weight: var(--nb-font-weight-semibold);
+    letter-spacing: var(--nb-font-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .nb-sidenav__list {
+    display: grid;
+    gap: var(--nb-space-0-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    & > li {
+      margin: 0;
+    }
+  }
+
+  .nb-sidenav__link {
+    display: flex;
+    align-items: center;
+    gap: var(--nb-space-3);
+    min-block-size: var(--nb-control-height-md);
+    padding-inline: var(--nb-space-3);
+    border-radius: var(--nb-radius-md);
+    color: var(--nb-color-text-muted);
+    font-weight: var(--nb-font-weight-medium);
+    text-decoration: none;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--nb-color-surface-subtle);
+        color: var(--nb-color-text);
+      }
+    }
+
+    &[aria-current]:not([aria-current="false"]) {
+      background-color: var(--nb-color-accent-subtle);
+      color: var(--nb-color-accent-text);
+    }
+
+    & > svg {
+      flex-shrink: 0;
+      inline-size: 1.25em;
+      block-size: 1.25em;
+    }
+  }
+
+  /* Trailing count or badge. */
+  .nb-sidenav__meta {
+    margin-inline-start: auto;
+    color: var(--nb-color-text-muted);
+    font-size: var(--nb-font-size-xs);
+  }
+
+  /* Icon-only rail: labels and headings are hidden visually but still name the links. */
+  .nb-sidenav--rail {
+    align-items: center;
+    inline-size: max-content;
+    padding-inline: var(--nb-space-2);
+
+    & .nb-sidenav__link {
+      justify-content: center;
+      inline-size: var(--nb-control-height-lg);
+      min-block-size: var(--nb-control-height-lg);
+      padding: 0;
+    }
+
+    & :is(.nb-sidenav__text, .nb-sidenav__heading, .nb-sidenav__meta) {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nb-sidenav__link[aria-current]:not([aria-current="false"]) {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
+}
