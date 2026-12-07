@@ -1,0 +1,59 @@
+@layer nb.components {
+  /* Features in as many columns as fit: an icon, a title and a sentence each. --cards frames every item. */
+  .nb-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--nb-space-64)), 1fr));
+    gap: var(--nb-space-fluid-lg);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nb-features__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nb-space-2);
+    min-inline-size: 0;
+    margin: 0;
+  }
+
+  .nb-features__icon {
+    display: grid;
+    place-items: center;
+    inline-size: var(--nb-control-height-lg);
+    block-size: var(--nb-control-height-lg);
+    margin-block-end: var(--nb-space-2);
+    border-radius: var(--nb-radius-lg);
+    background-color: var(--nb-color-accent-subtle);
+    color: var(--nb-color-accent-text);
+
+    & > svg {
+      inline-size: 50%;
+      block-size: 50%;
+    }
+  }
+
+  .nb-features__title {
+    margin: 0;
+    font-size: var(--nb-font-size-lg);
+    font-weight: var(--nb-font-weight-semibold);
+  }
+
+  .nb-features__body {
+    margin: 0;
+    color: var(--nb-color-text-muted);
+  }
+
+  .nb-features--cards .nb-features__item {
+    padding: var(--nb-space-6);
+    border: var(--nb-border-width-thin) solid var(--nb-color-border);
+    border-radius: var(--nb-radius-xl);
+    background-color: var(--nb-color-surface-raised);
+  }
+
+  @media (forced-colors: active) {
+    .nb-features__icon {
+      border: var(--nb-border-width-thin) solid CanvasText;
+    }
+  }
+}

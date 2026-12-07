@@ -47,3 +47,16 @@
 @import "./tooltip/tooltip.css";
 @import "./drawer/drawer.css";
 @import "./popover/popover.css";
+
+/* Catalogue v1.0 (T072–T073). */
+@import "./stat/stat.css";
+@import "./timeline/timeline.css";
+@import "./description-list/description-list.css";
+@import "./data-table/data-table.css";
+@import "./hero/hero.css";
+@import "./feature-grid/feature-grid.css";
+@import "./pricing/pricing.css";
+@import "./testimonial/testimonial.css";
+@import "./cta/cta.css";
+@import "./footer/footer.css";
+@import "./logo-cloud/logo-cloud.css";

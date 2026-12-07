@@ -161,9 +161,16 @@ Format: `[ID] [P?] [Story] Description` — `[P]` = parallelisable. Tests preced
 - [x] T071 [P] [US4] Overlay: drawer/sheet, popover
   — nb-drawer (<dialog>; end, --start, --bottom sheet; RTL-aware slide) and nb-popover (native popover + anchor
   positioning). g-morph glass covers drawer, popover, toast and command; n-morph extrudes toast.
-- [ ] T072 [P] [US4] Data: stat/KPI, timeline, description list, data-table
-- [ ] T073 [P] [US4] Marketing: hero, feature grid, pricing, testimonial, CTA band, footer, logo cloud
-- [ ] T074 [US4] Container-query adaptation audit for all width-dependent components
+- [x] T072 [P] [US4] Data: stat/KPI, timeline, description list, data-table
+  — nb-stat (+ nb-stat-group <dl>), nb-timeline, nb-dl (two columns from 30rem of container), nb-data-table
+  (toolbar, aria-sort buttons, checked-row highlight, --sticky header, --stack labelled cards below 36rem).
+- [x] T073 [P] [US4] Marketing: hero, feature grid, pricing, testimonial, CTA band, footer, logo cloud
+  — nb-hero (headline scales with cqi), nb-features, nb-pricing, nb-testimonial, nb-cta, nb-footer, nb-logos; all
+  intrinsic layouts (flex-wrap / auto-fit grids), no breakpoints.
+- [x] T074 [US4] Container-query adaptation audit for all width-dependent components
+  — packages/css/test/container-queries.test.ts: no viewport width queries in components (toast region allowed:
+  fixed to the viewport); navbar, pagination, stepper, stat, description list and data table query their own
+  named containers; everything else adapts intrinsically.
 - [ ] T094 [P] [US4] `@newbrush/js` tests first (`packages/js/test/`, Vitest + Playwright): ARIA tabs keyboard model, dialog focus return, toast queue ordering/live region, roving tabindex, dismissables, idempotent `initAll()`, SSR import safety — must fail before T075
 - [ ] T075 [US4] `@newbrush/js`: tabs (ARIA), dialog focus return, toast queue, roving tabindex, dismissables; IIFE + ESM builds
 

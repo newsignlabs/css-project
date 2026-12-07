@@ -91,6 +91,22 @@
     {
       "target": "nb-command",
       "description": "Frosted command palette"
+    },
+    {
+      "target": "nb-stat",
+      "description": "Frosted figure tile"
+    },
+    {
+      "target": "nb-data-table",
+      "description": "Frosted table frame"
+    },
+    {
+      "target": "nb-pricing__plan",
+      "description": "Frosted pricing plan"
+    },
+    {
+      "target": "nb-testimonial",
+      "description": "Frosted testimonial"
     }
   ],
   "a11y": [

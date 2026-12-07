@@ -432,6 +432,94 @@
       "n-morph": "tokens",
       "neon": "tokens",
       "pixelate": "tokens"
+    },
+    "stat": {
+      "cyber": "tokens",
+      "g-morph": "recipe",
+      "minimal": "tokens",
+      "n-morph": "recipe",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "timeline": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "description-list": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "data-table": {
+      "cyber": "tokens",
+      "g-morph": "recipe",
+      "minimal": "tokens",
+      "n-morph": "recipe",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "hero": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "feature-grid": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "pricing": {
+      "cyber": "tokens",
+      "g-morph": "recipe",
+      "minimal": "tokens",
+      "n-morph": "recipe",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "testimonial": {
+      "cyber": "tokens",
+      "g-morph": "recipe",
+      "minimal": "tokens",
+      "n-morph": "recipe",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "cta": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "footer": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "logo-cloud": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
     }
   }
 }

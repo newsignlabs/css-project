@@ -1,0 +1,48 @@
+@layer nb.components {
+  /* Term and description pairs (record details, settings summaries). Side by side once the list is wide enough. */
+  .nb-dl {
+    container: nb-dl / inline-size;
+    margin: 0;
+  }
+
+  .nb-dl__row {
+    display: grid;
+    gap: var(--nb-space-1);
+    padding-block: var(--nb-space-3);
+    border-block-end: var(--nb-border-width-thin) solid var(--nb-color-border-subtle);
+
+    &:first-child {
+      padding-block-start: 0;
+    }
+
+    &:last-child {
+      padding-block-end: 0;
+      border-block-end: 0;
+    }
+  }
+
+  .nb-dl__term {
+    margin: 0;
+    color: var(--nb-color-text-muted);
+    font-size: var(--nb-font-size-sm);
+    font-weight: var(--nb-font-weight-medium);
+  }
+
+  .nb-dl__desc {
+    margin: 0;
+    color: var(--nb-color-text);
+    overflow-wrap: anywhere;
+  }
+
+  .nb-dl--compact .nb-dl__row {
+    padding-block: var(--nb-space-1-5);
+  }
+
+  @container nb-dl (width >= 30rem) {
+    .nb-dl__row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-items: baseline;
+      gap: var(--nb-space-4);
+    }
+  }
+}

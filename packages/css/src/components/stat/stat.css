@@ -1,0 +1,88 @@
+@layer nb.components {
+  /* Key figures: a label, a big value, an optional change and a hint. Group them in nb-stat-group (a <dl>). */
+  .nb-stat-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--nb-space-48)), 1fr));
+    gap: var(--nb-space-4);
+    margin: 0;
+  }
+
+  .nb-stat {
+    container: nb-stat / inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--nb-space-1);
+    min-inline-size: 0;
+    padding: var(--nb-space-5);
+    border: var(--nb-border-width-thin) solid var(--nb-color-border);
+    border-radius: var(--nb-radius-lg);
+    background-color: var(--nb-color-surface-raised);
+    color: var(--nb-color-text);
+  }
+
+  .nb-stat__label {
+    margin: 0;
+    color: var(--nb-color-text-muted);
+    font-size: var(--nb-font-size-sm);
+    font-weight: var(--nb-font-weight-medium);
+  }
+
+  .nb-stat__value {
+    margin: 0;
+    font-size: var(--nb-font-size-3xl);
+    font-weight: var(--nb-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+  }
+
+  .nb-stat__delta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nb-space-1);
+    inline-size: fit-content;
+    margin: 0;
+    padding-inline: var(--nb-space-2);
+    border-radius: var(--nb-radius-full);
+    background-color: var(--nb-color-surface-subtle);
+    color: var(--nb-color-text-muted);
+    font-size: var(--nb-font-size-sm);
+    font-weight: var(--nb-font-weight-medium);
+    font-variant-numeric: tabular-nums;
+
+    /* The arrow is decoration: the text says up or down ("+12%", "−3%"). */
+    &::before {
+      content: "•" / "";
+    }
+  }
+
+  .nb-stat__delta--up {
+    background-color: var(--nb-color-success-subtle);
+    color: var(--nb-color-success-text);
+
+    &::before {
+      content: "▲" / "";
+    }
+  }
+
+  .nb-stat__delta--down {
+    background-color: var(--nb-color-danger-subtle);
+    color: var(--nb-color-danger-text);
+
+    &::before {
+      content: "▼" / "";
+    }
+  }
+
+  .nb-stat__help {
+    margin: 0;
+    color: var(--nb-color-text-muted);
+    font-size: var(--nb-font-size-xs);
+  }
+
+  /* A narrow tile keeps the value on one line. */
+  @container nb-stat (width < 12rem) {
+    .nb-stat__value {
+      font-size: var(--nb-font-size-2xl);
+    }
+  }
+}

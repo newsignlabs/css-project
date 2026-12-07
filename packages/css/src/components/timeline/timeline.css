@@ -1,0 +1,97 @@
+@layer nb.components {
+  /* A vertical list of dated events joined by a line. Markers can carry a status colour. */
+  .nb-timeline {
+    --_dot: var(--nb-space-3);
+    --_line: var(--nb-border-width-medium);
+    --_top: 0.35em;
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nb-timeline__item {
+    position: relative;
+    display: grid;
+    gap: var(--nb-space-1);
+    margin: 0;
+    padding-block-end: var(--nb-space-6);
+    padding-inline-start: calc(var(--_dot) + var(--nb-space-4));
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block-start: var(--_top);
+      inset-inline-start: 0;
+      inline-size: var(--_dot);
+      block-size: var(--_dot);
+      border: var(--_line) solid var(--nb-color-border-strong);
+      border-radius: var(--nb-radius-full);
+      background-color: var(--nb-color-surface);
+      box-sizing: border-box;
+    }
+
+    &:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      inset-block: calc(var(--_top) + var(--_dot) + var(--nb-space-1)) var(--nb-space-1);
+      inset-inline-start: calc((var(--_dot) - var(--_line)) / 2);
+      inline-size: var(--_line);
+      background-color: var(--nb-color-border);
+    }
+
+    &:last-child {
+      padding-block-end: 0;
+    }
+  }
+
+  .nb-timeline__item--accent::before {
+    border-color: var(--nb-color-accent);
+    background-color: var(--nb-color-accent);
+  }
+
+  .nb-timeline__item--success::before {
+    border-color: var(--nb-color-success);
+    background-color: var(--nb-color-success);
+  }
+
+  .nb-timeline__item--danger::before {
+    border-color: var(--nb-color-danger);
+    background-color: var(--nb-color-danger);
+  }
+
+  .nb-timeline__time {
+    color: var(--nb-color-text-muted);
+    font-size: var(--nb-font-size-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .nb-timeline__title {
+    margin: 0;
+    font-size: var(--nb-font-size-base);
+    font-weight: var(--nb-font-weight-semibold);
+  }
+
+  .nb-timeline__body {
+    margin: 0;
+    color: var(--nb-color-text-muted);
+    font-size: var(--nb-font-size-sm);
+  }
+
+  @media (forced-colors: active) {
+    .nb-timeline__item::before {
+      border-color: CanvasText;
+    }
+
+    .nb-timeline__item:not(:last-child)::after {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+
+    .nb-timeline__item:is(.nb-timeline__item--accent, .nb-timeline__item--success, .nb-timeline__item--danger)::before {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background-color: Highlight;
+    }
+  }
+}
