@@ -20,6 +20,18 @@ const setStyle = (page: Page, style: string) =>
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   }, style);
 
+/**
+ * Lets the first render settle the way setStyle() does: fonts loaded, styles flushed and two frames, so container
+ * queries and container units are resolved before the baseline is measured (Firefox can report the first layout
+ * before an active @container rule has fully applied).
+ */
+const settle = (page: Page) =>
+  page.evaluate(async () => {
+    await document.fonts.ready;
+    getComputedStyle(document.body).color;
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+
 /** Boxes must come back to `expected`; a late layout passes, a real leftover still fails after 2 s. */
 const expectBoxes = (page: Page, expected: string[]) =>
   expect.poll(() => boxes(page), { timeout: 2000 }).toEqual(expected);
@@ -49,6 +61,7 @@ test("default → g-morph → minimal → default: instant, no layout shift from
   page,
 }) => {
   await renderFixture(page, { html, width: 1280 });
+  await settle(page);
   const start = { boxes: await boxes(page), look: await look(page) };
   expect(start.look).toMatchObject({ marker: "", cardBlur: "none", ambient: "none" });
 
