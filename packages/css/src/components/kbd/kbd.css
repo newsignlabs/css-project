@@ -1,0 +1,39 @@
+@layer nb.components {
+  /* Keyboard keys and shortcuts. Plain <kbd> already gets a light key style from the base layer. */
+  .nb-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 1.75em;
+    padding-block: 0.125em;
+    padding-inline: 0.4em;
+    border: var(--nb-border-width-thin) solid var(--nb-color-border-strong);
+    border-block-end-width: var(--nb-border-width-medium);
+    border-radius: var(--nb-radius-sm);
+    background-color: var(--nb-color-surface-raised);
+    color: var(--nb-color-text);
+    font-family: var(--nb-font-family-mono);
+    font-size: 0.8125em;
+    font-weight: var(--nb-font-weight-medium);
+    line-height: var(--nb-font-leading-snug);
+    white-space: nowrap;
+    vertical-align: 0.1em;
+  }
+
+  .nb-kbd--sm {
+    font-size: 0.6875em;
+  }
+
+  /* A shortcut: keys with "+" (or other separators) between them, kept on one line. */
+  .nb-kbd-combo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--nb-color-text-muted);
+    font-size: 1em;
+    white-space: nowrap;
+  }
+}

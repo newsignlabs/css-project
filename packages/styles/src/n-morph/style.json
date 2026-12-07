@@ -56,6 +56,14 @@
     {
       "target": "nb-input",
       "description": "Inset into the page, keeping its border"
+    },
+    {
+      "target": "nb-list-group, nb-fieldset--card",
+      "description": "Extruded from the page like tables: no border, soft shadow"
+    },
+    {
+      "target": "nb-file",
+      "description": "Inset into the page like inputs"
     }
   ],
   "a11y": [

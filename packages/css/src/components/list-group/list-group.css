@@ -1,0 +1,96 @@
+@layer nb.components {
+  /* A bordered list of rows: plain items, or links/buttons (actions) with a current state. */
+  .nb-list-group {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    border: var(--nb-border-width-thin) solid var(--nb-color-border);
+    border-radius: var(--nb-radius-lg);
+    background-color: var(--nb-color-surface-raised);
+    list-style: none;
+    overflow: hidden;
+  }
+
+  .nb-list-group__item {
+    display: flex;
+    align-items: center;
+    gap: var(--nb-space-3);
+    min-block-size: var(--nb-control-height-lg);
+    margin: 0;
+    padding-block: var(--nb-space-2);
+    padding-inline: var(--nb-space-4);
+
+    & + & {
+      border-block-start: var(--nb-border-width-thin) solid var(--nb-color-border-subtle);
+    }
+
+    /* An item holding an action gives it the whole row. */
+    &:has(> .nb-list-group__action) {
+      padding: 0;
+    }
+  }
+
+  .nb-list-group__action {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--nb-space-3);
+    align-self: stretch;
+    min-block-size: var(--nb-control-height-lg);
+    padding-block: var(--nb-space-2);
+    padding-inline: var(--nb-space-4);
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--nb-color-surface-subtle);
+      }
+    }
+
+    &:focus-visible {
+      outline-offset: calc(var(--nb-control-focus-ring-width) * -1);
+    }
+
+    &[aria-current]:not([aria-current="false"]),
+    &[aria-selected="true"] {
+      background-color: var(--nb-color-accent-subtle);
+      color: var(--nb-color-accent-text);
+      font-weight: var(--nb-font-weight-medium);
+    }
+
+    &:disabled,
+    &[aria-disabled="true"] {
+      color: var(--nb-color-text-subtle);
+      cursor: not-allowed;
+    }
+  }
+
+  /* Trailing slot: a count, badge, chevron or secondary action. */
+  .nb-list-group__meta {
+    margin-inline-start: auto;
+    color: var(--nb-color-text-muted);
+    font-size: var(--nb-font-size-sm);
+  }
+
+  .nb-list-group--flush {
+    border-inline: 0;
+    border-radius: 0;
+    background-color: transparent;
+  }
+
+  @media (forced-colors: active) {
+    .nb-list-group__action[aria-current]:not([aria-current="false"]),
+    .nb-list-group__action[aria-selected="true"] {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
+}

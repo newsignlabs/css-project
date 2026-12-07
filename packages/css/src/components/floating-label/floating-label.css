@@ -1,0 +1,65 @@
+@layer nb.components {
+  /*
+   * A label inside the control that moves up when the control has focus or a value. Needs placeholder=" " on the
+   * input so :placeholder-shown tells empty from filled; an nb-select always shows the label raised.
+   */
+  .nb-floating {
+    position: relative;
+
+    & > .nb-input,
+    & > .nb-select > select {
+      min-block-size: var(--nb-control-height-lg);
+      padding-block: calc(var(--nb-space-4) + var(--nb-space-0-5)) var(--nb-space-1);
+    }
+
+    & > textarea.nb-input {
+      padding-block-start: var(--nb-space-6);
+    }
+  }
+
+  .nb-floating__label {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: calc(var(--nb-space-3) + var(--nb-control-border-width));
+    display: flex;
+    align-items: center;
+    block-size: var(--nb-control-height-lg);
+    max-inline-size: calc(100% - var(--nb-space-6));
+    overflow: hidden;
+    color: var(--nb-color-text-muted);
+    font-size: var(--nb-control-font-size-md);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    transform-origin: 0 0;
+    pointer-events: none;
+    transition:
+      translate var(--nb-motion-duration-fast) var(--nb-motion-easing-standard),
+      scale var(--nb-motion-duration-fast) var(--nb-motion-easing-standard);
+
+    &:dir(rtl) {
+      transform-origin: 100% 0;
+    }
+
+    .nb-floating > .nb-select ~ &,
+    .nb-floating > :focus-within ~ &,
+    .nb-floating > :not(:placeholder-shown) ~ & {
+      translate: 0 calc(var(--nb-space-3) * -1);
+      scale: 0.8;
+    }
+
+    .nb-floating > :focus-within ~ & {
+      color: var(--nb-color-accent-text);
+    }
+  }
+
+  /* The placeholder only shows once the label has moved out of its way. */
+  .nb-floating > .nb-input:not(:focus)::placeholder {
+    color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nb-floating__label {
+      transition: none;
+    }
+  }
+}

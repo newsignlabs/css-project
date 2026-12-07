@@ -1,0 +1,58 @@
+@layer nb.components {
+  /* A code block with an optional header (file name, language) and an actions slot (copy button). */
+  .nb-code {
+    margin: 0;
+    border: var(--nb-border-width-thin) solid var(--nb-color-border);
+    border-radius: var(--nb-radius-lg);
+    background-color: var(--nb-color-surface-sunken);
+    overflow: hidden;
+  }
+
+  .nb-code__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nb-space-2);
+    min-block-size: var(--nb-control-height-sm);
+    padding-inline: var(--nb-space-4) var(--nb-space-2);
+    border-block-end: var(--nb-border-width-thin) solid var(--nb-color-border);
+    background-color: var(--nb-color-surface-subtle);
+    color: var(--nb-color-text-muted);
+    font-family: var(--nb-font-family-mono);
+    font-size: var(--nb-font-size-xs);
+  }
+
+  /* Code reads left to right in any document direction. */
+  .nb-code__body {
+    margin: 0;
+    padding: var(--nb-space-4);
+    overflow-x: auto;
+    background: none;
+    font-size: var(--nb-font-size-sm);
+    line-height: var(--nb-font-leading-normal);
+    direction: ltr;
+    text-align: start;
+    tab-size: 2;
+
+    &:focus-visible {
+      outline-offset: calc(var(--nb-control-focus-ring-width) * -1);
+    }
+  }
+
+  .nb-code--wrap .nb-code__body {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .nb-code--inverse {
+    border-color: transparent;
+    background-color: var(--nb-color-surface-inverse);
+    color: var(--nb-color-text-inverse);
+
+    & .nb-code__header {
+      border-color: color-mix(in oklch, var(--nb-color-text-inverse) 20%, transparent);
+      background-color: transparent;
+      color: var(--nb-color-text-inverse);
+    }
+  }
+}

@@ -15,6 +15,7 @@ const order = [
   "navigation",
   "overlay",
   "data",
+  "marketing",
 ];
 const byCategory = Object.groupBy(manifest.components, (c) => c.category);
 // Design styles with a look of their own (token overrides or recipes); the others are still placeholders.

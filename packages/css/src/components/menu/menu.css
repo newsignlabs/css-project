@@ -1,0 +1,150 @@
+@layer nb.components {
+  /*
+   * A dropdown of actions or links in a native popover (popovertarget on the trigger opens and dismisses it, with
+   * light dismiss and Esc for free). Where CSS anchor positioning is supported it sits under its trigger and flips
+   * to stay on screen; elsewhere the browser centres the popover. --inline shows the same list in the page flow.
+   */
+  .nb-menu {
+    min-inline-size: 12em;
+    max-inline-size: min(20em, calc(100vi - var(--nb-space-4)));
+    margin: 0;
+    padding: var(--nb-space-1);
+    border: var(--nb-border-width-thin) solid var(--nb-color-border);
+    border-radius: var(--nb-radius-lg);
+    background-color: var(--nb-color-surface-overlay);
+    color: var(--nb-color-text);
+    box-shadow: var(--nb-elevation-3);
+
+    &:popover-open {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  @supports (position-area: block-end) {
+    .nb-menu[popover] {
+      inset: auto;
+      margin-block: var(--nb-space-1);
+      position-area: block-end span-inline-end;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    }
+  }
+
+  .nb-menu--inline {
+    display: flex;
+    flex-direction: column;
+    box-shadow: none;
+  }
+
+  .nb-menu__item {
+    display: flex;
+    align-items: center;
+    gap: var(--nb-space-2);
+    min-block-size: var(--nb-control-height-sm);
+    padding-block: var(--nb-space-1);
+    padding-inline: var(--nb-space-3);
+    border: 0;
+    border-radius: var(--nb-radius-md);
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: var(--nb-font-size-sm);
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--nb-color-surface-subtle);
+      }
+    }
+
+    &:focus-visible {
+      outline-offset: calc(var(--nb-control-focus-ring-width) * -1);
+    }
+
+    &[aria-checked="true"],
+    &[aria-current]:not([aria-current="false"]) {
+      color: var(--nb-color-accent-text);
+      font-weight: var(--nb-font-weight-medium);
+    }
+
+    &:disabled,
+    &[aria-disabled="true"] {
+      color: var(--nb-color-text-subtle);
+      cursor: not-allowed;
+    }
+
+    & > svg {
+      flex-shrink: 0;
+      inline-size: 1.25em;
+      block-size: 1.25em;
+    }
+  }
+
+  .nb-menu__item--danger {
+    color: var(--nb-color-danger-text);
+  }
+
+  /* Trailing keyboard shortcut or hint. */
+  .nb-menu__shortcut {
+    margin-inline-start: auto;
+    padding-inline-start: var(--nb-space-4);
+    color: var(--nb-color-text-muted);
+    font-size: var(--nb-font-size-xs);
+  }
+
+  .nb-menu__label {
+    margin: 0;
+    padding-block: var(--nb-space-2) var(--nb-space-1);
+    padding-inline: var(--nb-space-3);
+    color: var(--nb-color-text-muted);
+    font-size: var(--nb-font-size-xs);
+    font-weight: var(--nb-font-weight-semibold);
+    letter-spacing: var(--nb-font-tracking-wide);
+    text-transform: uppercase;
+  }
+
+  .nb-menu__separator {
+    margin-block: var(--nb-space-1);
+    margin-inline: calc(var(--nb-space-1) * -1);
+    border: 0;
+    border-block-start: var(--nb-border-width-thin) solid var(--nb-color-border-subtle);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nb-menu[popover] {
+      transition:
+        opacity var(--nb-motion-duration-fast) var(--nb-motion-easing-decelerate),
+        translate var(--nb-motion-duration-fast) var(--nb-motion-easing-decelerate),
+        overlay var(--nb-motion-duration-fast) allow-discrete,
+        display var(--nb-motion-duration-fast) allow-discrete;
+    }
+
+    .nb-menu[popover]:not(:popover-open) {
+      opacity: 0;
+      translate: 0 calc(var(--nb-space-1) * -1);
+    }
+
+    @starting-style {
+      .nb-menu[popover]:popover-open {
+        opacity: 0;
+        translate: 0 calc(var(--nb-space-1) * -1);
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nb-menu {
+      border-color: CanvasText;
+    }
+
+    .nb-menu__item:focus-visible,
+    .nb-menu__item[aria-checked="true"],
+    .nb-menu__item[aria-current]:not([aria-current="false"]) {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
+}

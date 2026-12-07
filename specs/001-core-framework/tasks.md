@@ -135,10 +135,24 @@ Format: `[ID] [P?] [Story] Description` — `[P]` = parallelisable. Tests preced
 
 > Once feature 004 S1 lands, every new component must ship recipes for each built-in design style (004 FR-009).
 
-- [ ] T066 [P] [US4] Content: prose, code, kbd, blockquote, list-group, divider, avatar
-- [ ] T067 [P] [US4] Actions: split button, FAB, link styles
-- [ ] T068 [P] [US4] Forms: range, file, input-group, floating label, fieldset
-- [ ] T069 [P] [US4] Navigation: sidebar/nav rail, breadcrumb, pagination, stepper, menu/dropdown (popover + anchor), command palette shell
+- [x] T066 [P] [US4] Content: prose, code, kbd, blockquote, list-group, divider, avatar
+  — `nb-prose` (measure + rhythm, sm/lg/full), `nb-code` (figure + header + focusable scrolling `<pre>`, wrap/inverse,
+  always LTR), `nb-kbd` + `nb-kbd-combo`, `nb-blockquote` (+ pull), `nb-list-group` (items, full-row actions with
+  `aria-current`, meta slot, flush), `nb-divider` (vertical, labelled, strong), `nb-avatar` (photo/initials, sizes,
+  square, status dot with `role="img"`, overlapping `nb-avatar-group`).
+- [x] T067 [P] [US4] Actions: split button, FAB, link styles
+  — `nb-split-btn` (any nb-btn variant/size + `__toggle` opening an `nb-menu`), `nb-fab` (fixed end corner, extended,
+  sm, start, static; hidden in print), `nb-link` (muted, quiet, standalone with a direction-aware arrow). `nb-menu`
+  (from T069) ships here for the split button: a native popover under its trigger via CSS anchor positioning (centred
+  where unsupported), `--inline` in flow; plain buttons/links without JS, `role="menu"` added by @newbrush/js (T075).
+- [x] T068 [P] [US4] Forms: range, file, input-group, floating label, fieldset
+  — `nb-range` (token track/thumb, native appearance back in forced colors), `nb-file` (styled selector button,
+  dropzone), `nb-input-group` (+ `__addon`, joins inputs, selects and buttons), `nb-floating` (label moves on focus
+  or value; `placeholder=" "`), `nb-fieldset` (legend, description, options; inline, card). Every new component is
+  signed off per design style in `packages/css/src/components/style-coverage.json` (specs/004 FR-009, enforced by
+  `test/style-coverage.test.ts`); g-morph and n-morph got recipes for the menu, list group, boxed fieldset and file
+  input. Visual CI is sharded 4 ways per browser.
+- [ ] T069 [P] [US4] Navigation: sidebar/nav rail, breadcrumb, pagination, stepper, menu/dropdown (popover + anchor) (menu ships with T067), command palette shell
 - [ ] T070 [P] [US4] Feedback: toast, progress bar/ring, spinner, skeleton, empty state, tooltip
 - [ ] T071 [P] [US4] Overlay: drawer/sheet, popover
 - [ ] T072 [P] [US4] Data: stat/KPI, timeline, description list, data-table

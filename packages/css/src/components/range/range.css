@@ -1,0 +1,78 @@
+@layer nb.components {
+  /*
+   * Native <input type="range"> with a token-styled track and thumb. The element keeps its native semantics and
+   * keyboard support; forced-colors mode gets the platform control back.
+   */
+  .nb-range {
+    --_track: var(--nb-space-1-5);
+    --_thumb: var(--nb-space-5);
+
+    display: block;
+    inline-size: 100%;
+    block-size: var(--nb-size-target);
+    margin: 0;
+    background: transparent;
+    accent-color: var(--nb-color-accent);
+    cursor: pointer;
+    appearance: none;
+
+    &::-webkit-slider-runnable-track {
+      block-size: var(--_track);
+      border-radius: var(--nb-radius-full);
+      background-color: var(--nb-color-border);
+    }
+
+    &::-moz-range-track {
+      block-size: var(--_track);
+      border-radius: var(--nb-radius-full);
+      background-color: var(--nb-color-border);
+    }
+
+    &::-moz-range-progress {
+      block-size: var(--_track);
+      border-radius: var(--nb-radius-full);
+      background-color: var(--nb-color-accent);
+    }
+
+    &::-webkit-slider-thumb {
+      inline-size: var(--_thumb);
+      block-size: var(--_thumb);
+      margin-block-start: calc((var(--_track) - var(--_thumb)) / 2);
+      border: var(--nb-border-width-medium) solid var(--nb-color-surface-raised);
+      border-radius: var(--nb-radius-full);
+      background-color: var(--nb-color-accent);
+      box-shadow: var(--nb-elevation-1);
+      appearance: none;
+    }
+
+    &::-moz-range-thumb {
+      inline-size: var(--_thumb);
+      block-size: var(--_thumb);
+      box-sizing: border-box;
+      border: var(--nb-border-width-medium) solid var(--nb-color-surface-raised);
+      border-radius: var(--nb-radius-full);
+      background-color: var(--nb-color-accent);
+      box-shadow: var(--nb-elevation-1);
+    }
+
+    &:focus-visible {
+      outline-offset: var(--nb-control-focus-ring-offset);
+    }
+
+    &:disabled {
+      opacity: var(--nb-opacity-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  .nb-range--sm {
+    --_track: var(--nb-space-1);
+    --_thumb: var(--nb-space-4);
+  }
+
+  @media (forced-colors: active) {
+    .nb-range {
+      appearance: auto;
+    }
+  }
+}

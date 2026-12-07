@@ -43,7 +43,7 @@
   <main class="nb-container nb-stack nb-stack--xl" id="top" style="padding-block: var(--nb-space-fluid-xl)">
     <div class="nb-stack nb-stack--sm">
       <h1>newBrush</h1>
-      <p>Platform-native CSS framework — v0.0.0. 25 components and layout primitives, 252 design tokens, light/dark/contrast themes, zero JavaScript required.</p>
+      <p>Platform-native CSS framework — v0.0.0. 41 components and layout primitives, 252 design tokens, light/dark/contrast themes, zero JavaScript required.</p>
     </div>
     
     <section class="nb-stack" aria-labelledby="cat-layout">
@@ -124,10 +124,62 @@
   <button class="nb-btn" type="button" aria-pressed="false">End</button>
 </div></div>
       </article>
+      <article class="nb-stack nb-stack--sm" id="fab">
+        <h3>Floating action button <code>.nb-fab</code></h3>
+        <p>The page's main action as a round button fixed to the end corner of the viewport, icon-only or extended with a label.</p>
+        <div class="demo"><div style="display: flex; gap: 1rem; align-items: center">
+  <button type="button" class="nb-fab nb-fab--static" aria-label="New message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button type="button" class="nb-fab nb-fab--static nb-fab--extended"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> New message</button>
+  <button type="button" class="nb-fab nb-fab--static nb-fab--sm" aria-label="Add item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</div></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="link">
+        <h3>Link <code>.nb-link</code></h3>
+        <p>Text links with muted and quiet variants, and a standalone link with a direction-aware arrow and a full-size hit area.</p>
+        <div class="demo"><p>Read the <a class="nb-link" href="#guide">getting started guide</a> or the <a class="nb-link nb-link--muted" href="#faq">FAQ</a>.</p>
+<a class="nb-link nb-link--standalone" href="#pricing">See pricing</a></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="split-button">
+        <h3>Split button <code>.nb-split-btn</code></h3>
+        <p>A main action joined to a toggle that opens a menu of related actions, such as Save with Save as and Export.</p>
+        <div class="demo"><div class="nb-split-btn">
+  <button type="button" class="nb-btn nb-btn--primary">Save</button>
+  <button type="button" class="nb-btn nb-btn--primary nb-split-btn__toggle" popovertarget="split-save" aria-label="More save options"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  <div class="nb-menu" id="split-save" popover>
+    <button type="button" class="nb-menu__item">Save as…</button>
+    <button type="button" class="nb-menu__item">Save a copy</button>
+    <button type="button" class="nb-menu__item">Export</button>
+  </div>
+</div></div>
+        <div class="demo"><div class="nb-split-btn">
+  <button type="button" class="nb-btn nb-btn--sm">Merge</button>
+  <button type="button" class="nb-btn nb-btn--sm nb-split-btn__toggle" popovertarget="split-merge" aria-label="More merge options"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  <div class="nb-menu" id="split-merge" popover>
+    <button type="button" class="nb-menu__item">Squash and merge</button>
+    <button type="button" class="nb-menu__item">Rebase and merge</button>
+  </div>
+</div></div>
+      </article>
     </section>
 
     <section class="nb-stack" aria-labelledby="cat-content">
       <h2 id="cat-content">Content</h2>
+      <article class="nb-stack nb-stack--sm" id="avatar">
+        <h3>Avatar <code>.nb-avatar</code></h3>
+        <p>A person or entity shown as a photo or initials, with sizes, a square shape, a status dot and overlapping groups.</p>
+        <div class="demo"><div style="display: flex; gap: 0.75rem; align-items: center">
+  <span class="nb-avatar nb-avatar--lg"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23cbd5e1'/%3E%3Ccircle cx='20' cy='16' r='7' fill='%2364748b'/%3E%3Cpath d='M6 40a14 14 0 0 1 28 0' fill='%2364748b'/%3E%3C/svg%3E" alt="Sam Rivera"></span>
+  <span class="nb-avatar" role="img" aria-label="Jordan Lee">JL</span>
+  <span class="nb-avatar nb-avatar--sm nb-avatar--square" role="img" aria-label="Design team">DT</span>
+  <span class="nb-avatar nb-avatar--xl" role="img" aria-label="Alex Kim, online">AK<span class="nb-avatar__status nb-avatar__status--online"></span></span>
+</div></div>
+        <div class="demo"><ul class="nb-avatar-group" aria-label="Project members">
+  <li><span class="nb-avatar" role="img" aria-label="Jordan Lee">JL</span></li>
+  <li><span class="nb-avatar" role="img" aria-label="Alex Kim">AK</span></li>
+  <li><span class="nb-avatar" role="img" aria-label="Sam Rivera">SR</span></li>
+  <li><span class="nb-avatar" role="img" aria-label="3 more members">+3</span></li>
+</ul></div>
+      </article>
       <article class="nb-stack nb-stack--sm" id="badge">
         <h3>Badge <code>.nb-badge</code></h3>
         <p>Small status or count label.</p>
@@ -140,6 +192,18 @@
   <span class="nb-badge nb-badge--info nb-badge--solid">Beta</span>
 </div></div>
       </article>
+      <article class="nb-stack nb-stack--sm" id="blockquote">
+        <h3>Blockquote <code>.nb-blockquote</code></h3>
+        <p>A quotation with its source, as a side-ruled quote or a large centred pull quote.</p>
+        <div class="demo"><figure class="nb-blockquote">
+  <blockquote class="nb-blockquote__quote"><p>Quoted text goes here, set slightly larger than the body copy around it.</p></blockquote>
+  <figcaption class="nb-blockquote__cite">Author name, <cite>Title of the work</cite></figcaption>
+</figure></div>
+        <div class="demo"><figure class="nb-blockquote nb-blockquote--pull">
+  <blockquote class="nb-blockquote__quote"><p>A short line worth repeating.</p></blockquote>
+  <figcaption class="nb-blockquote__cite">Author name</figcaption>
+</figure></div>
+      </article>
       <article class="nb-stack nb-stack--sm" id="chip">
         <h3>Chip <code>.nb-chip</code></h3>
         <p>Compact interactive token: filters, selections and removable tags.</p>
@@ -150,6 +214,76 @@
   <button class="nb-chip" type="button" aria-pressed="false">Remote</button>
   <span class="nb-chip">CSS <button class="nb-chip__remove" type="button" aria-label="Remove CSS">×</button></span>
 </fieldset></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="code">
+        <h3>Code block <code>.nb-code</code></h3>
+        <p>A block of code with an optional header for the file name and actions such as a copy button. Scrolls sideways instead of wrapping.</p>
+        <div class="demo"><figure class="nb-code">
+  <figcaption class="nb-code__header">
+    <span>newbrush.config.ts</span>
+    <button type="button" class="nb-btn nb-btn--ghost nb-btn--sm">Copy</button>
+  </figcaption>
+  <pre class="nb-code__body" tabindex="0"><code>export default {
+  content: ["src/**/*.html"],
+  theme: { seeds: { brand: "#4f46e5" } },
+};</code></pre>
+</figure></div>
+        <div class="demo"><figure class="nb-code nb-code--inverse" aria-label="Install">
+  <pre class="nb-code__body" tabindex="0"><code>npm install newbrush</code></pre>
+</figure></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="divider">
+        <h3>Divider <code>.nb-divider</code></h3>
+        <p>A separating rule: horizontal, vertical between inline items, or with a centred label.</p>
+        <div class="demo"><p>Sign in with your email.</p>
+<div class="nb-divider nb-divider--label">or</div>
+<p>Continue with a passkey.</p>
+<hr class="nb-divider">
+<p>Need help? Contact support.</p></div>
+        <div class="demo"><div style="display: flex; align-items: center">
+  <span>Docs</span>
+  <hr class="nb-divider nb-divider--vertical" aria-orientation="vertical">
+  <span>Blog</span>
+  <hr class="nb-divider nb-divider--vertical" aria-orientation="vertical">
+  <span>Changelog</span>
+</div></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="kbd">
+        <h3>Keyboard key <code>.nb-kbd</code></h3>
+        <p>Keyboard keys and shortcuts, such as Ctrl + K, styled as key caps.</p>
+        <div class="demo"><p>Open the command palette with <kbd class="nb-kbd-combo"><kbd class="nb-kbd">Ctrl</kbd>+<kbd class="nb-kbd">K</kbd></kbd>, then press <kbd class="nb-kbd">Enter</kbd>.</p></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="list-group">
+        <h3>List group <code>.nb-list-group</code></h3>
+        <p>A bordered list of rows, either plain items or full-row links and buttons with a current state and a trailing slot.</p>
+        <div class="demo"><nav aria-label="Settings">
+  <ul class="nb-list-group">
+    <li class="nb-list-group__item"><a class="nb-list-group__action" href="#profile" aria-current="page">Profile</a></li>
+    <li class="nb-list-group__item"><a class="nb-list-group__action" href="#billing">Billing <span class="nb-list-group__meta">2 due</span></a></li>
+    <li class="nb-list-group__item"><a class="nb-list-group__action" href="#team">Team</a></li>
+  </ul>
+</nav></div>
+        <div class="demo"><ul class="nb-list-group">
+  <li class="nb-list-group__item">Inbox <span class="nb-list-group__meta">12</span></li>
+  <li class="nb-list-group__item">Drafts <span class="nb-list-group__meta">3</span></li>
+  <li class="nb-list-group__item">Archive</li>
+</ul></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="prose">
+        <h3>Prose <code>.nb-prose</code></h3>
+        <p>Readable long-form content: a comfortable line length and vertical rhythm for plain HTML such as articles, docs or CMS output.</p>
+        <div class="demo"><article class="nb-prose">
+  <h2>Getting started</h2>
+  <p>newBrush styles plain HTML. Wrap long-form content in <code>nb-prose</code> and it gets a readable line length and an even rhythm.</p>
+  <ul>
+    <li>Install the package</li>
+    <li>Import the stylesheet</li>
+    <li>Write <a href="#guide">semantic HTML</a></li>
+  </ul>
+  <h3>Next steps</h3>
+  <blockquote><p>Good defaults beat configuration.</p></blockquote>
+  <pre tabindex="0"><code>npm install newbrush</code></pre>
+</article></div>
       </article>
     </section>
 
@@ -177,6 +311,57 @@
   <p class="nb-field__error" id="f-email-error">Enter a valid email address.</p>
 </div></div>
       </article>
+      <article class="nb-stack nb-stack--sm" id="fieldset">
+        <h3>Fieldset <code>.nb-fieldset</code></h3>
+        <p>A group of related controls (radio buttons, checkboxes, an address) with a legend and description, stacked or in a row, optionally boxed.</p>
+        <div class="demo"><fieldset class="nb-fieldset" aria-describedby="fs-plan-desc">
+  <legend class="nb-fieldset__legend">Billing cycle</legend>
+  <p class="nb-fieldset__description" id="fs-plan-desc">You can change this at any time.</p>
+  <div class="nb-fieldset__options">
+    <label class="nb-check"><input type="radio" name="fs-cycle" checked> Monthly</label>
+    <label class="nb-check"><input type="radio" name="fs-cycle"> Yearly (2 months free)</label>
+  </div>
+</fieldset></div>
+        <div class="demo"><fieldset class="nb-fieldset nb-fieldset--card nb-fieldset--inline">
+  <legend class="nb-fieldset__legend">Notify me by</legend>
+  <div class="nb-fieldset__options">
+    <label class="nb-check"><input type="checkbox" checked> Email</label>
+    <label class="nb-check"><input type="checkbox"> SMS</label>
+    <label class="nb-check"><input type="checkbox"> Push</label>
+  </div>
+</fieldset></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="file">
+        <h3>File input <code>.nb-file</code></h3>
+        <p>A native file input with its selector button styled to match, plus a large dashed drop zone variant.</p>
+        <div class="demo"><div class="nb-field">
+  <label class="nb-field__label" for="file-avatar">Profile photo</label>
+  <input class="nb-file" type="file" id="file-avatar" accept="image/*" aria-describedby="file-avatar-hint">
+  <p class="nb-field__hint" id="file-avatar-hint">PNG or JPEG, up to 2 MB.</p>
+</div>
+<div class="nb-field">
+  <label class="nb-field__label" for="file-docs">Attachments</label>
+  <input class="nb-file nb-file--dropzone" type="file" id="file-docs" multiple>
+</div></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="floating-label">
+        <h3>Floating label <code>.nb-floating</code></h3>
+        <p>A label inside the control that moves up when the control has focus or a value, saving vertical space in dense forms.</p>
+        <div class="demo"><div class="nb-stack">
+  <div class="nb-floating">
+    <input class="nb-input" id="fl-email" type="email" placeholder=" " autocomplete="email">
+    <label class="nb-floating__label" for="fl-email">Email address</label>
+  </div>
+  <div class="nb-floating">
+    <div class="nb-select"><select id="fl-plan"><option>Starter</option><option>Team</option></select></div>
+    <label class="nb-floating__label" for="fl-plan">Plan</label>
+  </div>
+  <div class="nb-floating">
+    <textarea class="nb-input" id="fl-notes" placeholder=" "></textarea>
+    <label class="nb-floating__label" for="fl-notes">Notes</label>
+  </div>
+</div></div>
+      </article>
       <article class="nb-stack nb-stack--sm" id="input">
         <h3>Input <code>.nb-input</code></h3>
         <p>Text input and textarea with hover, focus, invalid, disabled and read-only states.</p>
@@ -184,6 +369,33 @@
   <label for="i1">Name</label><input class="nb-input" id="i1" type="text" placeholder="Ada Lovelace" autocomplete="name">
   <label for="i2">Disabled</label><input class="nb-input" id="i2" type="text" value="Locked" disabled>
   <label for="i3">Notes</label><textarea class="nb-input" id="i3">Grows with its content where supported.</textarea>
+</div></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="input-group">
+        <h3>Input group <code>.nb-input-group</code></h3>
+        <p>An input joined with text add-ons and buttons into one control, such as a URL prefix, a unit, or a search button.</p>
+        <div class="demo"><div class="nb-field">
+  <label class="nb-field__label" for="ig-site">Website</label>
+  <div class="nb-input-group">
+    <span class="nb-input-group__addon" id="ig-site-prefix" dir="ltr">https://</span>
+    <input class="nb-input" id="ig-site" dir="ltr" aria-describedby="ig-site-prefix" placeholder="example.com">
+    <button type="button" class="nb-btn">Check</button>
+  </div>
+</div></div>
+        <div class="demo"><div class="nb-field">
+  <label class="nb-field__label" for="ig-weight">Weight (kg)</label>
+  <div class="nb-input-group">
+    <input class="nb-input" id="ig-weight" inputmode="decimal">
+    <span class="nb-input-group__addon">kg</span>
+  </div>
+</div></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="range">
+        <h3>Range slider <code>.nb-range</code></h3>
+        <p>A native range input with a token-styled track and thumb, keeping its built-in keyboard support.</p>
+        <div class="demo"><div class="nb-field">
+  <label class="nb-field__label" for="range-volume">Volume <output for="range-volume">60</output></label>
+  <input class="nb-range" type="range" id="range-volume" min="0" max="100" value="60">
 </div></div>
       </article>
       <article class="nb-stack nb-stack--sm" id="select">
@@ -227,6 +439,24 @@
 
     <section class="nb-stack" aria-labelledby="cat-navigation">
       <h2 id="cat-navigation">Navigation</h2>
+      <article class="nb-stack nb-stack--sm" id="menu">
+        <h3>Menu <code>.nb-menu</code></h3>
+        <p>A dropdown list of actions or links in a native popover, placed under its trigger with CSS anchor positioning. Works without JavaScript; @newbrush/js adds arrow-key navigation.</p>
+        <div class="demo"><button type="button" class="nb-btn" popovertarget="menu-actions">Actions</button>
+<div class="nb-menu" id="menu-actions" popover>
+  <button type="button" class="nb-menu__item">Rename <kbd class="nb-menu__shortcut">F2</kbd></button>
+  <button type="button" class="nb-menu__item">Duplicate</button>
+  <hr class="nb-menu__separator">
+  <button type="button" class="nb-menu__item nb-menu__item--danger">Delete</button>
+</div></div>
+        <div class="demo"><nav class="nb-menu nb-menu--inline" aria-label="Account">
+  <p class="nb-menu__label">Account</p>
+  <a class="nb-menu__item" href="#profile" aria-current="page">Profile</a>
+  <a class="nb-menu__item" href="#security">Security</a>
+  <hr class="nb-menu__separator">
+  <button type="button" class="nb-menu__item">Sign out</button>
+</nav></div>
+      </article>
       <article class="nb-stack nb-stack--sm" id="navbar">
         <h3>Navbar <code>.nb-navbar</code></h3>
         <p>Site header with brand, primary navigation and actions; adapts to its container width without JS.</p>

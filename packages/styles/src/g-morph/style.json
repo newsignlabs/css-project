@@ -65,6 +65,14 @@
       "description": "Frosted table container"
     },
     {
+      "target": "nb-menu",
+      "description": "Frosted dropdown"
+    },
+    {
+      "target": "nb-list-group",
+      "description": "Frosted list container"
+    },
+    {
       "target": "page",
       "description": "Ambient brand/accent background when the style is on <html> or <body>"
     }
