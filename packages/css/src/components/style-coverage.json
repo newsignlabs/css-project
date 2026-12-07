@@ -1,0 +1,333 @@
+{
+  "$comment": "specs/004 FR-009: every component looks intentional in every built-in style. \"recipe\" = the style's recipes.css targets it; \"tokens\" = reviewed, the style's tokens suffice. A new component must be added here (packages/css/test/style-coverage.test.ts).",
+  "components": {
+    "container": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "stack": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "cluster": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "grid": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "sidebar": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "switcher": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "center": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "cover": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "frame": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "accordion": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "alert": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "avatar": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "badge": {
+      "cyber": "recipe",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "blockquote": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "button": {
+      "cyber": "recipe",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "recipe",
+      "neon": "recipe",
+      "pixelate": "recipe"
+    },
+    "button-group": {
+      "cyber": "recipe",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "recipe",
+      "neon": "tokens",
+      "pixelate": "recipe"
+    },
+    "card": {
+      "cyber": "recipe",
+      "g-morph": "recipe",
+      "minimal": "recipe",
+      "n-morph": "recipe",
+      "neon": "recipe",
+      "pixelate": "recipe"
+    },
+    "check": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "chip": {
+      "cyber": "recipe",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "code": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "divider": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "fab": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "field": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "fieldset": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "recipe",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "file": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "recipe",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "floating-label": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "recipe",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "input": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "recipe",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "input-group": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "recipe",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "kbd": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "link": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "list-group": {
+      "cyber": "tokens",
+      "g-morph": "recipe",
+      "minimal": "tokens",
+      "n-morph": "recipe",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "menu": {
+      "cyber": "tokens",
+      "g-morph": "recipe",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "modal": {
+      "cyber": "tokens",
+      "g-morph": "recipe",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "navbar": {
+      "cyber": "tokens",
+      "g-morph": "recipe",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "prose": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "range": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "select": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "split-button": {
+      "cyber": "recipe",
+      "g-morph": "recipe",
+      "minimal": "tokens",
+      "n-morph": "recipe",
+      "neon": "tokens",
+      "pixelate": "recipe"
+    },
+    "switch": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "table": {
+      "cyber": "tokens",
+      "g-morph": "recipe",
+      "minimal": "recipe",
+      "n-morph": "recipe",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    },
+    "tabs": {
+      "cyber": "tokens",
+      "g-morph": "tokens",
+      "minimal": "tokens",
+      "n-morph": "tokens",
+      "neon": "tokens",
+      "pixelate": "tokens"
+    }
+  }
+}

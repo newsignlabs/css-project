@@ -1,0 +1,77 @@
+@layer nb.components {
+  /* Floating action button: the page's main action, fixed to the end corner of the viewport. */
+  .nb-fab {
+    --_size: calc(var(--nb-space-12) + var(--nb-space-2));
+
+    position: fixed;
+    inset-block-end: max(var(--nb-space-6), env(safe-area-inset-bottom));
+    inset-inline-end: var(--nb-space-6);
+    z-index: var(--nb-z-sticky);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--nb-space-2);
+    min-inline-size: var(--_size);
+    block-size: var(--_size);
+    padding-inline: 0;
+    border: 0;
+    border-radius: var(--nb-radius-full);
+    background-color: var(--nb-color-accent);
+    color: var(--nb-color-on-accent);
+    box-shadow: var(--nb-elevation-3);
+    font: inherit;
+    font-weight: var(--nb-font-weight-semibold);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--nb-motion-duration-fast) var(--nb-motion-easing-standard),
+      box-shadow var(--nb-motion-duration-fast) var(--nb-motion-easing-standard);
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--nb-color-accent-hover);
+        box-shadow: var(--nb-elevation-4);
+      }
+    }
+
+    &:active {
+      background-color: var(--nb-color-accent-active);
+    }
+
+    & > svg {
+      inline-size: 1.5em;
+      block-size: 1.5em;
+      flex-shrink: 0;
+    }
+  }
+
+  /* With a text label beside the icon. */
+  .nb-fab--extended {
+    padding-inline: var(--nb-space-5);
+  }
+
+  .nb-fab--sm {
+    --_size: var(--nb-control-height-lg);
+  }
+
+  .nb-fab--start {
+    inset-inline: var(--nb-space-6) auto;
+  }
+
+  /* In the page flow (inside a container, or in docs). */
+  .nb-fab--static {
+    position: static;
+  }
+
+  @media (forced-colors: active) {
+    .nb-fab {
+      border: 1px solid ButtonText;
+    }
+  }
+
+  @media print {
+    .nb-fab {
+      display: none;
+    }
+  }
+}

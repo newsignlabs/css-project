@@ -29,7 +29,7 @@
     background-attachment: fixed;
   }
 
-  :--style :is(.nb-card, .nb-navbar, .nb-modal, .nb-table-wrap) {
+  :--style :is(.nb-card, .nb-navbar, .nb-modal, .nb-table-wrap, .nb-menu, .nb-list-group) {
     border-color: var(--nb-glass-edge);
     backdrop-filter: blur(var(--nb-glass-blur)) saturate(var(--nb-glass-saturate));
   }
@@ -90,7 +90,7 @@
       background-image: none;
     }
 
-    :--style :is(.nb-card, .nb-navbar, .nb-modal, .nb-table-wrap) {
+    :--style :is(.nb-card, .nb-navbar, .nb-modal, .nb-table-wrap, .nb-menu, .nb-list-group) {
       border-color: revert-layer;
       backdrop-filter: none;
     }

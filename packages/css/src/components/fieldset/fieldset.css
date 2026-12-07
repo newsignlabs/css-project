@@ -1,0 +1,58 @@
+@layer nb.components {
+  /* A group of related controls with a legend and description; --card boxes it, --inline lays options in a row. */
+  .nb-fieldset {
+    display: block;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  /* Floated, the legend leaves the border (no "rendered legend") and lays out like a heading inside the box. */
+  .nb-fieldset__legend {
+    float: inline-start;
+    inline-size: 100%;
+    margin: 0 0 var(--nb-space-3);
+    padding: 0;
+    color: var(--nb-color-text);
+    font-size: var(--nb-font-size-base);
+    font-weight: var(--nb-font-weight-semibold);
+
+    & + * {
+      clear: both;
+    }
+  }
+
+  .nb-fieldset__description {
+    margin-block: calc(var(--nb-space-2) * -1) var(--nb-space-3);
+    color: var(--nb-color-text-muted);
+    font-size: var(--nb-font-size-sm);
+  }
+
+  .nb-fieldset__options {
+    display: grid;
+    gap: var(--nb-space-1);
+  }
+
+  .nb-fieldset--inline .nb-fieldset__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--nb-space-2) var(--nb-space-5);
+  }
+
+  .nb-fieldset--card {
+    padding: var(--nb-space-5);
+    border: var(--nb-border-width-thin) solid var(--nb-color-border);
+    border-radius: var(--nb-radius-lg);
+    background-color: var(--nb-color-surface-raised);
+  }
+
+  .nb-fieldset:disabled {
+    color: var(--nb-color-text-subtle);
+  }
+
+  /* Invalid group: an error is shown once a control inside is invalid after interaction. */
+  .nb-fieldset:has(:user-invalid, [aria-invalid="true"]) .nb-fieldset__legend {
+    color: var(--nb-color-danger-text);
+  }
+}

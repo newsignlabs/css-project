@@ -1,0 +1,98 @@
+@layer nb.components {
+  /* A person or entity: a photo, or initials on a tinted circle, with an optional status dot. */
+  .nb-avatar {
+    --_size: var(--nb-control-height-md);
+
+    position: relative;
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    border-radius: var(--nb-radius-full);
+    background-color: var(--nb-color-accent-subtle);
+    color: var(--nb-color-accent-text);
+    font-size: calc(var(--_size) * 0.4);
+    font-weight: var(--nb-font-weight-semibold);
+    line-height: 1;
+    text-transform: uppercase;
+    user-select: none;
+    vertical-align: middle;
+
+    & > img {
+      inline-size: 100%;
+      block-size: 100%;
+      border-radius: inherit;
+      object-fit: cover;
+    }
+  }
+
+  .nb-avatar--sm {
+    --_size: var(--nb-control-height-sm);
+  }
+
+  .nb-avatar--lg {
+    --_size: var(--nb-control-height-lg);
+  }
+
+  .nb-avatar--xl {
+    --_size: var(--nb-space-16);
+  }
+
+  .nb-avatar--square {
+    border-radius: var(--nb-radius-md);
+  }
+
+  .nb-avatar__status {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    inline-size: 28%;
+    block-size: 28%;
+    min-inline-size: var(--nb-space-2);
+    min-block-size: var(--nb-space-2);
+    border: var(--nb-border-width-medium) solid var(--nb-color-surface);
+    border-radius: var(--nb-radius-full);
+    background-color: var(--nb-color-text-subtle);
+  }
+
+  .nb-avatar__status--online {
+    background-color: var(--nb-color-success);
+  }
+
+  .nb-avatar__status--busy {
+    background-color: var(--nb-color-danger);
+  }
+
+  .nb-avatar__status--away {
+    background-color: var(--nb-color-warning);
+  }
+
+  /* Overlapping stack of avatars; the last item can be a "+3" count. */
+  .nb-avatar-group {
+    display: inline-flex;
+    flex-direction: row;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    & > * + * {
+      margin-inline-start: calc(var(--nb-space-2) * -1);
+    }
+
+    & .nb-avatar {
+      box-shadow: 0 0 0 var(--nb-border-width-medium) var(--nb-color-surface);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nb-avatar {
+      border: 1px solid CanvasText;
+    }
+
+    .nb-avatar__status {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
+}

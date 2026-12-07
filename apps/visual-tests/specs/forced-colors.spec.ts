@@ -38,6 +38,9 @@ function audit(page: Page): Promise<string[]> {
       "input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select, textarea, [role=switch], .nb-btn";
     for (const el of document.querySelectorAll(`main :is(${boxed})`)) {
       const s = getComputedStyle(el);
+      // A range slider with native appearance is drawn by the platform in system colours (track and thumb), like a
+      // checkbox: it has no CSS border to check. nb-range restores native appearance in forced colors.
+      if (el.matches("input[type=range]") && s.appearance !== "none") continue;
       if (visible(s) && !bordered(s)) out.push(`no visible boundary: ${name(el)}`);
     }
 

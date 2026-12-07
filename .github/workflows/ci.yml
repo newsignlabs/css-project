@@ -67,13 +67,15 @@ jobs:
         run: docker logs mcp
 
   visual:
-    name: Visual + a11y (${{ matrix.browser }})
+    name: Visual + a11y (${{ matrix.browser }}, ${{ matrix.shard }}/4)
     # Pinned: Playwright 1.56 cannot install browsers on ubuntu-latest (26.04). Move with a Playwright upgrade.
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
         browser: [chromium, firefox, webkit]
+        # Every documented example runs per style x theme x width x direction; shards keep each job short.
+        shard: [1, 2, 3, 4]
     env:
       NB_BROWSERS: ${{ matrix.browser }}
     steps:
@@ -88,17 +90,17 @@ jobs:
       - run: pnpm --filter @newbrush/visual-tests exec playwright install --with-deps ${{ matrix.browser }}
       - name: Run visual tests
         if: ${{ !inputs.update-snapshots }}
-        run: pnpm --filter @newbrush/visual-tests visual
+        run: pnpm --filter @newbrush/visual-tests visual --shard=${{ matrix.shard }}/4
       - name: Lighthouse on the docs (accessibility and best practices = 100)
-        if: ${{ matrix.browser == 'chromium' && !inputs.update-snapshots }}
+        if: ${{ matrix.browser == 'chromium' && matrix.shard == 1 && !inputs.update-snapshots }}
         run: pnpm --filter @newbrush/visual-tests lighthouse
       - name: Update visual baselines
         if: ${{ inputs.update-snapshots }}
-        run: pnpm --filter @newbrush/visual-tests visual:update
+        run: pnpm --filter @newbrush/visual-tests visual:update --shard=${{ matrix.shard }}/4
       - uses: actions/upload-artifact@v4
         if: ${{ failure() || inputs.update-snapshots }}
         with:
-          name: visual-${{ matrix.browser }}
+          name: visual-${{ matrix.browser }}-${{ matrix.shard }}
           path: |
             apps/visual-tests/playwright-report
             apps/visual-tests/test-results

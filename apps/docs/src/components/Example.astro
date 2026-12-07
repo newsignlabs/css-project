@@ -23,7 +23,7 @@ const playground = `${url("/playground/")}#code=${await encode(html)}`;
     <strong>{title}</strong>
     <a href={playground}>Open in playground</a>
   </figcaption>
-  <nb-example class="not-content" data-html={html}>
+  <nb-example class="not-content" data-html={html} data-pagefind-ignore="all">
     <div class="nb-docs-toolbar nb-cluster" role="group" aria-label={`${title}: preview options`} hidden>
       <PreviewControls id={id} />
       <button class="nb-btn nb-btn--sm nb-btn--primary" type="button" data-control="copy">Copy HTML</button>

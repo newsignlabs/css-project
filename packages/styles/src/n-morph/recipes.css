@@ -14,11 +14,11 @@
   }
 
   /* Surfaces are extruded from the page: no border, the soft pair does the work. */
-  :--style :is(.nb-card, .nb-table-wrap) {
+  :--style :is(.nb-card, .nb-table-wrap, .nb-list-group, .nb-fieldset--card) {
     border-color: transparent;
   }
 
-  :--style .nb-table-wrap {
+  :--style :is(.nb-table-wrap, .nb-list-group, .nb-fieldset--card) {
     box-shadow: var(--nb-elevation-1);
   }
 
@@ -36,21 +36,21 @@
   }
 
   /* Inputs are inset into the page and keep their border (it is their boundary). */
-  :--style .nb-input {
+  :--style :is(.nb-input, .nb-file) {
     box-shadow:
       inset calc(var(--nb-extrude) * 0.5) calc(var(--nb-extrude) * 0.5) var(--nb-extrude) var(--nb-soft-shadow),
       inset calc(var(--nb-extrude) * -0.5) calc(var(--nb-extrude) * -0.5) var(--nb-extrude) var(--nb-soft-light);
   }
 
   /* Decoration off where it would hurt: borders come back, soft shadows go. */
-  :--contrast :is(.nb-card, .nb-table-wrap, .nb-btn, .nb-input),
+  :--contrast :is(.nb-card, .nb-table-wrap, .nb-list-group, .nb-fieldset--card, .nb-btn, .nb-input, .nb-file),
   :--contrast .nb-btn:is(:active, [aria-pressed="true"]) {
     border-color: revert-layer;
     box-shadow: none;
   }
 
   @media (forced-colors: active), (prefers-contrast: more) {
-    :--style :is(.nb-card, .nb-table-wrap, .nb-btn, .nb-input),
+    :--style :is(.nb-card, .nb-table-wrap, .nb-list-group, .nb-fieldset--card, .nb-btn, .nb-input, .nb-file),
     :--style .nb-btn:is(:active, [aria-pressed="true"]) {
       border-color: revert-layer;
       box-shadow: none;

@@ -1,0 +1,78 @@
+@layer nb.components {
+  /* Native <input type="file">: the selector button styled like nb-btn, the file name beside it. */
+  .nb-file {
+    display: block;
+    inline-size: 100%;
+    min-block-size: var(--nb-control-height-md);
+    padding: var(--nb-space-1);
+    border: var(--nb-control-border-width) solid var(--nb-color-border-strong);
+    border-radius: var(--nb-control-radius);
+    background-color: var(--nb-color-surface-raised);
+    color: var(--nb-color-text-muted);
+    font: inherit;
+    font-size: var(--nb-control-font-size-md);
+    cursor: pointer;
+
+    &::file-selector-button {
+      min-block-size: calc(var(--nb-control-height-md) - var(--nb-space-2) - var(--nb-control-border-width) * 2);
+      margin-inline-end: var(--nb-space-3);
+      padding-inline: var(--nb-space-3);
+      border: 0;
+      border-radius: calc(var(--nb-control-radius) - var(--nb-space-0-5));
+      background-color: var(--nb-color-surface-subtle);
+      color: var(--nb-color-text);
+      font: inherit;
+      font-weight: var(--nb-font-weight-medium);
+      cursor: pointer;
+    }
+
+    @media (hover: hover) {
+      &:hover::file-selector-button {
+        background-color: var(--nb-color-surface-sunken);
+      }
+    }
+
+    &:user-invalid,
+    &[aria-invalid="true"] {
+      border-color: var(--nb-color-danger);
+    }
+
+    &:disabled {
+      opacity: var(--nb-opacity-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  /* A large drop target: drag files onto the input, or click it. */
+  .nb-file--dropzone {
+    padding: var(--nb-space-8) var(--nb-space-4);
+    border-style: dashed;
+    border-width: var(--nb-border-width-medium);
+    background-color: var(--nb-color-surface-subtle);
+    text-align: center;
+
+    &::file-selector-button {
+      display: block;
+      margin-block-end: var(--nb-space-2);
+      margin-inline: auto;
+      background-color: var(--nb-color-accent);
+      color: var(--nb-color-on-accent);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        border-color: var(--nb-color-accent);
+      }
+
+      &:hover::file-selector-button {
+        background-color: var(--nb-color-accent-hover);
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nb-file::file-selector-button {
+      border: 1px solid ButtonText;
+    }
+  }
+}

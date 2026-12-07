@@ -14,3 +14,21 @@
 @import "./accordion/accordion.css";
 @import "./tabs/tabs.css";
 @import "./table/table.css";
+
+/* Catalogue v1.0 (T066–T068). */
+@import "./prose/prose.css";
+@import "./code/code.css";
+@import "./kbd/kbd.css";
+@import "./blockquote/blockquote.css";
+@import "./list-group/list-group.css";
+@import "./divider/divider.css";
+@import "./avatar/avatar.css";
+@import "./link/link.css";
+@import "./menu/menu.css";
+@import "./split-button/split-button.css";
+@import "./fab/fab.css";
+@import "./range/range.css";
+@import "./file/file.css";
+@import "./input-group/input-group.css";
+@import "./floating-label/floating-label.css";
+@import "./fieldset/fieldset.css";

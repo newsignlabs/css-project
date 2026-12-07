@@ -1,0 +1,54 @@
+@layer nb.components {
+  /* An input joined with text add-ons ("https://", "kg") and buttons into one control. */
+  .nb-input-group {
+    display: flex;
+    align-items: stretch;
+    inline-size: 100%;
+    isolation: isolate;
+
+    & > * {
+      border-radius: 0;
+    }
+
+    & > :first-child {
+      border-start-start-radius: var(--nb-control-radius);
+      border-end-start-radius: var(--nb-control-radius);
+    }
+
+    & > :last-child {
+      border-start-end-radius: var(--nb-control-radius);
+      border-end-end-radius: var(--nb-control-radius);
+    }
+
+    & > * + * {
+      margin-inline-start: calc(var(--nb-control-border-width) * -1);
+    }
+
+    & > .nb-input,
+    & > .nb-select {
+      flex: 1;
+      min-inline-size: 0;
+    }
+
+    & > .nb-select > select {
+      border-radius: inherit;
+    }
+
+    & > :focus-visible,
+    & > :focus-within {
+      z-index: 1;
+    }
+  }
+
+  .nb-input-group__addon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    padding-inline: var(--nb-space-3);
+    border: var(--nb-control-border-width) solid var(--nb-color-border-strong);
+    background-color: var(--nb-color-surface-subtle);
+    color: var(--nb-color-text-muted);
+    font-size: var(--nb-control-font-size-md);
+    white-space: nowrap;
+  }
+}
