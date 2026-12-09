@@ -103,16 +103,46 @@ export async function setStyle(name: string | null, options: SetStyleOptions = {
     }
   }
 
-  const doc = target.ownerDocument as Document & {
-    startViewTransition?: (update: () => void) => { updateCallbackDone: Promise<void> };
+  if (options.transition) await transition(apply, { document: target.ownerDocument });
+  else apply();
+}
+
+export interface TransitionOptions {
+  /** Slide the page as well as fading it (adds `nb-vt-slide` to <html> while the transition runs). */
+  slide?: boolean;
+  /** Document to transition; default the global document. */
+  document?: Document;
+}
+
+type ViewTransitionDocument = Document & {
+  startViewTransition?: (update: () => void | Promise<void>) => {
+    updateCallbackDone: Promise<void>;
+    finished: Promise<void>;
   };
+};
+
+/**
+ * Runs a DOM update inside a View Transition (001 T079), animated by newbrush.css: a cross-fade, or a slide with
+ * `{ slide: true }`; name elements with `.nb-vt` + `--nb-vt-name` to morph them. Without the API, under
+ * prefers-reduced-motion, or on a server, the update simply runs. Resolves once the DOM is updated.
+ */
+export async function transition(
+  update: () => void | Promise<void>,
+  options: TransitionOptions = {},
+): Promise<void> {
+  const doc = (options.document ?? globalThis.document) as ViewTransitionDocument | undefined;
   const reduced =
-    doc.defaultView?.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-  if (options.transition && typeof doc.startViewTransition === "function" && !reduced) {
-    await doc.startViewTransition(apply).updateCallbackDone;
+    doc?.defaultView?.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+  if (!doc || typeof doc.startViewTransition !== "function" || reduced) {
+    await update();
     return;
   }
-  apply();
+  const root = doc.documentElement;
+  if (options.slide) root.classList.add("nb-vt-slide");
+  const vt = doc.startViewTransition(update);
+  if (options.slide)
+    void vt.finished.finally(() => root.classList.remove("nb-vt-slide")).catch(() => {});
+  await vt.updateCallbackDone;
 }
 
 /**

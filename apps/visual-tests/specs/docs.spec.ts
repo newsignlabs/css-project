@@ -39,6 +39,7 @@ const pages = [
   "/guides/cdn/",
   "/guides/bundlers/",
   "/guides/theming/",
+  "/guides/motion-effects/",
   "/guides/from-other-frameworks/",
   "/components/",
   "/playground/",

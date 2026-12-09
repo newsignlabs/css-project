@@ -100,6 +100,10 @@ await mkdir(path("dist/styles"), { recursive: true });
 await bundle("src/core.css", "newbrush-core.css");
 await bundle("src/index.css", "newbrush.css");
 await bundle("src/full.css", "newbrush-full.css");
+// Motion and effects (001 T077–T079) are in newbrush.css and also cherry-pickable; view-transitions.css is opt-in only.
+await bundle("src/motion/index.css", "motion.css");
+await bundle("src/effects/index.css", "effects.css");
+await bundle("src/motion/view-transitions.css", "view-transitions.css");
 
 const names = await componentNames();
 for (const name of names)

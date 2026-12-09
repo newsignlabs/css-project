@@ -1,0 +1,50 @@
+/*
+ * nb-reveal (001 T079, US5): content fades (or slides, or scales) in as it scrolls into view, driven by a CSS view
+ * timeline. No script, and nothing is ever hidden by default: the hidden starting state exists only in the keyframes,
+ * which run only where scroll-driven animations are supported and motion is not reduced. Elsewhere the content is
+ * simply visible.
+ *   .nb-reveal            fade in
+ *   .nb-reveal--slide     fade in while rising
+ *   .nb-reveal--scale     fade in while growing
+ *   --nb-reveal-range     animation-range (default: entry 0% entry 80%, so it completes before fully in view,
+ *                         even for the last element on a page, which may sit a fraction of a pixel short)
+ */
+@layer nb.components {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes nb-reveal-fade {
+        from {
+          opacity: 0;
+        }
+      }
+
+      @keyframes nb-reveal-slide {
+        from {
+          opacity: 0;
+          translate: 0 var(--nb-slide-distance, var(--nb-space-8));
+        }
+      }
+
+      @keyframes nb-reveal-scale {
+        from {
+          opacity: 0;
+          scale: 0.92;
+        }
+      }
+
+      .nb-reveal {
+        animation: nb-reveal-fade linear both;
+        animation-timeline: view();
+        animation-range: var(--nb-reveal-range, entry 0% entry 80%);
+      }
+
+      .nb-reveal--slide {
+        animation-name: nb-reveal-slide;
+      }
+
+      .nb-reveal--scale {
+        animation-name: nb-reveal-scale;
+      }
+    }
+  }
+}

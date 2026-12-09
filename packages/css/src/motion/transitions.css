@@ -1,0 +1,70 @@
+/*
+ * View transitions (001 T079, US5). Pair with document.startViewTransition() (or the `transition()` helper in
+ * @newbrush/js); for cross-document navigations also import newbrush/view-transitions.css, which opts the whole site
+ * in with `@view-transition { navigation: auto; }`.
+ *   .nb-vt                     name an element so it morphs between states: style="--nb-vt-name: hero-image"
+ *   .nb-vt-slide               the root slides as well as fades (e.g. stepping through pages)
+ * Default: the root cross-fades with motion tokens. Reduced motion: no animation at all, the new state just appears.
+ */
+@layer nb.components {
+  .nb-vt {
+    view-transition-name: var(--nb-vt-name, none);
+  }
+
+  @keyframes nb-vt-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes nb-vt-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes nb-vt-slide-out {
+    to {
+      opacity: 0;
+      translate: calc(var(--nb-space-8) * -1) 0;
+    }
+  }
+
+  @keyframes nb-vt-slide-in {
+    from {
+      opacity: 0;
+      translate: var(--nb-space-8) 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    ::view-transition-group(*) {
+      animation-duration: var(--nb-motion-duration-slow);
+      animation-timing-function: var(--nb-motion-easing-standard);
+    }
+
+    ::view-transition-old(root) {
+      animation: nb-vt-fade-out var(--nb-motion-duration-base) var(--nb-motion-easing-accelerate) both;
+    }
+
+    ::view-transition-new(root) {
+      animation: nb-vt-fade-in var(--nb-motion-duration-slow) var(--nb-motion-easing-decelerate) both;
+    }
+
+    :root.nb-vt-slide::view-transition-old(root) {
+      animation-name: nb-vt-slide-out;
+    }
+
+    :root.nb-vt-slide::view-transition-new(root) {
+      animation-name: nb-vt-slide-in;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none;
+    }
+  }
+}

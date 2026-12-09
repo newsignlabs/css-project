@@ -17,6 +17,7 @@ const PAGES = [
   "/index.html",
   "/guides/getting-started/index.html",
   "/guides/theming/index.html",
+  "/guides/motion-effects/index.html",
   "/components/button/index.html",
   "/components/modal/index.html",
   "/reference/tokens/index.html",

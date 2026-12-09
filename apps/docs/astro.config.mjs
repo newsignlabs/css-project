@@ -71,6 +71,7 @@ export default defineConfig({
             { label: "CDN", link: "/guides/cdn/" },
             { label: "Bundlers & frameworks", link: "/guides/bundlers/" },
             { label: "Theming", link: "/guides/theming/" },
+            { label: "Motion & effects", link: "/guides/motion-effects/" },
             { label: "AI agents (MCP)", link: "/guides/ai-agents/" },
             { label: "Coming from another framework", link: "/guides/from-other-frameworks/" },
           ],

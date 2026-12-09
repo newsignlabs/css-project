@@ -1,0 +1,8 @@
+/*
+ * Opt-in cross-document view transitions (001 T079). Not part of newbrush.css because it changes navigation for the
+ * whole site: import it (newbrush/view-transitions.css) on every page that should transition. The animations come
+ * from the view-transition rules in newbrush.css, which also turn them off under reduced motion.
+ */
+@view-transition {
+  navigation: auto;
+}

@@ -12,7 +12,7 @@ keyboard models and ARIA that CSS cannot, and a few conveniences. Under 5 kB bro
 
 ```js
 // Bundlers: enhance the page yourself, and again after adding content.
-import { initAll, toast } from "@newbrush/js";
+import { initAll, toast, transition } from "@newbrush/js";
 initAll();            // the whole document
 initAll(container);   // only new content; elements already enhanced are skipped
 ```
@@ -38,6 +38,16 @@ t.dismiss();
 Toasts go into the page's `.nb-toast-region` (created, labelled "Notifications", when missing). At most `max` (3)
 show at once; the rest wait and appear in order. Each dismisses itself after `duration` ms (5000; `0` keeps it),
 paused while hovered or focused. `variant: "danger"` uses `role="alert"`, the others `role="status"`.
+
+### View transitions
+
+```js
+await transition(() => renderNextStep(), { slide: true });
+```
+
+Runs a DOM update inside a View Transition that newbrush.css animates: a cross-fade, or a slide with `slide: true`.
+Name elements with `class="nb-vt" style="--nb-vt-name: …"` to morph them between states. Without the API, or with
+`prefers-reduced-motion: reduce`, the update just runs. Resolves once the DOM is updated.
 
 Everything is a no-op on a server: importing the package during SSR is safe.
 
