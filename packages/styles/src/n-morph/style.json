@@ -68,6 +68,22 @@
     {
       "target": "nb-toast",
       "description": "Extruded notification without a border"
+    },
+    {
+      "target": "nb-stat",
+      "description": "Extruded figure tile"
+    },
+    {
+      "target": "nb-data-table",
+      "description": "Extruded table frame"
+    },
+    {
+      "target": "nb-pricing__plan",
+      "description": "Extruded pricing plan"
+    },
+    {
+      "target": "nb-testimonial",
+      "description": "Extruded testimonial"
     }
   ],
   "a11y": [

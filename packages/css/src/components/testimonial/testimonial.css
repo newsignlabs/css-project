@@ -1,0 +1,75 @@
+@layer nb.components {
+  /* A customer quote with who said it. --plain drops the frame for use inside other sections. */
+  .nb-testimonial {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nb-space-5);
+    min-inline-size: 0;
+    margin: 0;
+    padding: var(--nb-space-6);
+    border: var(--nb-border-width-thin) solid var(--nb-color-border);
+    border-radius: var(--nb-radius-xl);
+    background-color: var(--nb-color-surface-raised);
+    color: var(--nb-color-text);
+  }
+
+  .nb-testimonial__quote {
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    font-style: normal;
+    font-size: var(--nb-font-size-lg);
+    line-height: 1.5;
+
+    & > p {
+      margin: 0;
+    }
+
+    & > p + p {
+      margin-block-start: var(--nb-space-3);
+    }
+  }
+
+  .nb-testimonial__author {
+    display: flex;
+    align-items: center;
+    gap: var(--nb-space-3);
+  }
+
+  .nb-testimonial__name {
+    display: block;
+    font-weight: var(--nb-font-weight-semibold);
+  }
+
+  .nb-testimonial__role {
+    display: block;
+    color: var(--nb-color-text-muted);
+    font-size: var(--nb-font-size-sm);
+  }
+
+  .nb-testimonial--plain {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  /* A row of testimonials in as many columns as fit. */
+  .nb-testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--nb-space-80)), 1fr));
+    gap: var(--nb-space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    & > li {
+      display: flex;
+    }
+
+    & > li > .nb-testimonial {
+      flex: 1;
+    }
+  }
+}

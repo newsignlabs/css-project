@@ -1,0 +1,71 @@
+@layer nb.components {
+  /* A call-to-action band: a short pitch beside its buttons, wrapping below them when space runs out. */
+  .nb-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nb-space-5) var(--nb-space-fluid-lg);
+    padding: var(--nb-space-fluid-xl);
+    border-radius: var(--nb-radius-2xl);
+    background-color: var(--nb-color-surface-subtle);
+    color: var(--nb-color-text);
+  }
+
+  .nb-cta__content {
+    display: flex;
+    flex: 1 1 var(--nb-space-96);
+    flex-direction: column;
+    gap: var(--nb-space-2);
+    min-inline-size: 0;
+  }
+
+  .nb-cta__title {
+    margin: 0;
+    color: inherit;
+    font-size: var(--nb-font-size-2xl);
+    font-weight: var(--nb-font-weight-bold);
+    text-wrap: balance;
+  }
+
+  .nb-cta__body {
+    max-inline-size: 60ch;
+    margin: 0;
+    color: var(--nb-color-text-muted);
+  }
+
+  .nb-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--nb-space-3);
+  }
+
+  .nb-cta--accent {
+    background-color: var(--nb-color-accent);
+    color: var(--nb-color-on-accent);
+
+    & .nb-cta__body {
+      color: inherit;
+    }
+  }
+
+  .nb-cta--center {
+    flex-direction: column;
+    text-align: center;
+
+    & .nb-cta__content {
+      flex-basis: auto;
+      align-items: center;
+    }
+
+    & .nb-cta__actions {
+      justify-content: center;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nb-cta {
+      border: var(--nb-border-width-thin) solid CanvasText;
+    }
+  }
+}

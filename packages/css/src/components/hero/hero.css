@@ -1,0 +1,99 @@
+@layer nb.components {
+  /*
+   * The opening section of a page: eyebrow, headline, lead, actions and optional media. Content and media sit side by
+   * side when both fit and stack otherwise (no breakpoints). The headline scales with the hero's own width.
+   */
+  .nb-hero {
+    container: nb-hero / inline-size;
+    padding-block: var(--nb-space-fluid-2xl);
+    padding-inline: var(--nb-space-fluid-md);
+    color: var(--nb-color-text);
+  }
+
+  .nb-hero__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nb-space-fluid-xl);
+    max-inline-size: var(--nb-size-container-xl);
+    margin-inline: auto;
+  }
+
+  .nb-hero__content {
+    display: flex;
+    flex: 1 1 var(--nb-space-96);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--nb-space-4);
+    min-inline-size: 0;
+  }
+
+  .nb-hero__eyebrow {
+    margin: 0;
+    color: var(--nb-color-accent-text);
+    font-size: var(--nb-font-size-sm);
+    font-weight: var(--nb-font-weight-semibold);
+    letter-spacing: 0.04em;
+  }
+
+  .nb-hero__title {
+    margin: 0;
+    font-size: clamp(var(--nb-font-size-3xl), calc(var(--nb-font-size-xl) + 3.5cqi), var(--nb-font-size-6xl));
+    font-weight: var(--nb-font-weight-bold);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .nb-hero__lead {
+    max-inline-size: 60ch;
+    margin: 0;
+    color: var(--nb-color-text-muted);
+    font-size: var(--nb-font-size-lg);
+    text-wrap: pretty;
+  }
+
+  .nb-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--nb-space-3);
+    margin-block-start: var(--nb-space-2);
+  }
+
+  .nb-hero__media {
+    flex: 1 1 var(--nb-space-80);
+    min-inline-size: 0;
+    margin: 0;
+
+    & > :is(img, svg, video, picture) {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      border-radius: var(--nb-radius-xl);
+      box-shadow: var(--nb-elevation-3);
+    }
+  }
+
+  .nb-hero--center {
+    text-align: center;
+
+    & .nb-hero__inner {
+      flex-direction: column;
+    }
+
+    & .nb-hero__content {
+      flex-basis: auto;
+      align-items: center;
+      max-inline-size: var(--nb-size-container-md);
+    }
+
+    & .nb-hero__actions {
+      justify-content: center;
+    }
+
+    & .nb-hero__media {
+      flex-basis: auto;
+      inline-size: 100%;
+    }
+  }
+}

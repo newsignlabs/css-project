@@ -14,12 +14,19 @@
   }
 
   /* Surfaces are extruded from the page: no border, the soft pair does the work. */
-  :--style :is(.nb-card, .nb-table-wrap, .nb-list-group, .nb-fieldset--card, .nb-toast) {
+  :--style :is(.nb-card, .nb-table-wrap, .nb-list-group, .nb-fieldset--card, .nb-toast, .nb-stat, .nb-data-table, .nb-pricing__plan, .nb-testimonial) {
     border-color: transparent;
   }
 
-  :--style :is(.nb-table-wrap, .nb-list-group, .nb-fieldset--card, .nb-toast) {
+  :--style :is(.nb-table-wrap, .nb-list-group, .nb-fieldset--card, .nb-toast, .nb-stat, .nb-data-table, .nb-pricing__plan, .nb-testimonial) {
     box-shadow: var(--nb-elevation-1);
+  }
+
+  /* The featured plan keeps its accent ring on top of the extrusion. */
+  :--style .nb-pricing__plan--featured {
+    box-shadow:
+      0 0 0 var(--nb-border-width-medium) var(--nb-color-accent),
+      var(--nb-elevation-1);
   }
 
   :--style .nb-btn:not(:where(.nb-btn--link, .nb-btn--ghost)) {
@@ -43,14 +50,14 @@
   }
 
   /* Decoration off where it would hurt: borders come back, soft shadows go. */
-  :--contrast :is(.nb-card, .nb-table-wrap, .nb-list-group, .nb-fieldset--card, .nb-toast, .nb-btn, .nb-input, .nb-file),
+  :--contrast :is(.nb-card, .nb-table-wrap, .nb-list-group, .nb-fieldset--card, .nb-toast, .nb-stat, .nb-data-table, .nb-pricing__plan, .nb-testimonial, .nb-btn, .nb-input, .nb-file),
   :--contrast .nb-btn:is(:active, [aria-pressed="true"]) {
     border-color: revert-layer;
     box-shadow: none;
   }
 
   @media (forced-colors: active), (prefers-contrast: more) {
-    :--style :is(.nb-card, .nb-table-wrap, .nb-list-group, .nb-fieldset--card, .nb-toast, .nb-btn, .nb-input, .nb-file),
+    :--style :is(.nb-card, .nb-table-wrap, .nb-list-group, .nb-fieldset--card, .nb-toast, .nb-stat, .nb-data-table, .nb-pricing__plan, .nb-testimonial, .nb-btn, .nb-input, .nb-file),
     :--style .nb-btn:is(:active, [aria-pressed="true"]) {
       border-color: revert-layer;
       box-shadow: none;

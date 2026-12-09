@@ -24,6 +24,7 @@
         <li><a class="nb-navbar__link" href="#cat-navigation">Navigation</a></li>
         <li><a class="nb-navbar__link" href="#cat-overlay">Overlay</a></li>
         <li><a class="nb-navbar__link" href="#cat-data">Data</a></li>
+        <li><a class="nb-navbar__link" href="#cat-marketing">Marketing</a></li>
       </ul>
     </nav>
     <div class="nb-navbar__actions">
@@ -43,7 +44,7 @@
   <main class="nb-container nb-stack nb-stack--xl" id="top" style="padding-block: var(--nb-space-fluid-xl)">
     <div class="nb-stack nb-stack--sm">
       <h1>newBrush</h1>
-      <p>Platform-native CSS framework — v0.0.0. 54 components and layout primitives, 252 design tokens, light/dark/contrast themes, zero JavaScript required.</p>
+      <p>Platform-native CSS framework — v0.0.0. 65 components and layout primitives, 252 design tokens, light/dark/contrast themes, zero JavaScript required.</p>
     </div>
     
     <section class="nb-stack" aria-labelledby="cat-layout">
@@ -769,6 +770,92 @@
   </div>
 </article></div>
       </article>
+      <article class="nb-stack nb-stack--sm" id="data-table">
+        <h3>Data table <code>.nb-data-table</code></h3>
+        <p>A framed table with a toolbar, sortable column headers, row selection, a sticky header and a footer for pagination. In a narrow frame, --stack turns rows into labelled cards.</p>
+        <div class="demo"><section class="nb-data-table nb-data-table--stack" aria-labelledby="dt-title">
+  <div class="nb-data-table__toolbar">
+    <h2 class="nb-data-table__title" id="dt-title">Invoices</h2>
+    <div class="nb-data-table__actions">
+      <button type="button" class="nb-btn nb-btn--sm">Export</button>
+      <button type="button" class="nb-btn nb-btn--primary nb-btn--sm">New invoice</button>
+    </div>
+  </div>
+  <div class="nb-data-table__scroll">
+    <table class="nb-table">
+      <thead>
+        <tr>
+          <th class="nb-data-table__select" scope="col"><label class="nb-check"><input type="checkbox" aria-label="Select all invoices"></label></th>
+          <th scope="col" aria-sort="ascending"><button type="button" class="nb-data-table__sort">Invoice</button></th>
+          <th scope="col">Status</th>
+          <th scope="col"><button type="button" class="nb-data-table__sort">Due</button></th>
+          <th scope="col" class="nb-table__num"><button type="button" class="nb-data-table__sort">Amount</button></th>
+        </tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td class="nb-data-table__select"><label class="nb-check"><input type="checkbox" aria-label="Select Invoice 1042" checked></label></td>
+        <th scope="row" data-label="Invoice">Invoice 1042</th>
+        <td data-label="Status"><span class="nb-badge nb-badge--success">Paid</span></td>
+        <td data-label="Due">12 Feb 2026</td>
+        <td class="nb-table__num" data-label="Amount">$1,200.00</td>
+      </tr>
+      <tr>
+        <td class="nb-data-table__select"><label class="nb-check"><input type="checkbox" aria-label="Select Invoice 1043"></label></td>
+        <th scope="row" data-label="Invoice">Invoice 1043</th>
+        <td data-label="Status"><span class="nb-badge nb-badge--warning">Pending</span></td>
+        <td data-label="Due">18 Feb 2026</td>
+        <td class="nb-table__num" data-label="Amount">$860.50</td>
+      </tr>
+      <tr>
+        <td class="nb-data-table__select"><label class="nb-check"><input type="checkbox" aria-label="Select Invoice 1044"></label></td>
+        <th scope="row" data-label="Invoice">Invoice 1044</th>
+        <td data-label="Status"><span class="nb-badge nb-badge--danger">Overdue</span></td>
+        <td data-label="Due">2 Mar 2026</td>
+        <td class="nb-table__num" data-label="Amount">$2,310.00</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="nb-data-table__footer">
+    <p>1 of 3 selected</p>
+    <p>Showing 1–3 of 3</p>
+  </div>
+</section></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="description-list">
+        <h3>Description list <code>.nb-dl</code></h3>
+        <p>Term and description pairs for record details and summaries. Stacked in narrow spaces, two columns once the list is wide enough.</p>
+        <div class="demo"><dl class="nb-dl">
+  <div class="nb-dl__row"><dt class="nb-dl__term">Full name</dt><dd class="nb-dl__desc">Sam Example</dd></div>
+  <div class="nb-dl__row"><dt class="nb-dl__term">Email</dt><dd class="nb-dl__desc">sam@example.com</dd></div>
+  <div class="nb-dl__row"><dt class="nb-dl__term">Plan</dt><dd class="nb-dl__desc"><span class="nb-badge">Team</span></dd></div>
+  <div class="nb-dl__row"><dt class="nb-dl__term">About</dt><dd class="nb-dl__desc">Placeholder text for a longer description that wraps onto more than one line when space runs out.</dd></div>
+</dl></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="stat">
+        <h3>Stat <code>.nb-stat</code></h3>
+        <p>A key figure for dashboards: label, value, change and a hint. Tiles in an nb-stat-group flow into as many columns as fit.</p>
+        <div class="demo"><dl class="nb-stat-group">
+  <div class="nb-stat">
+    <dt class="nb-stat__label">Monthly revenue</dt>
+    <dd class="nb-stat__value">$48,210</dd>
+    <dd class="nb-stat__delta nb-stat__delta--up">+12.4%</dd>
+    <dd class="nb-stat__help">Compared with last month</dd>
+  </div>
+  <div class="nb-stat">
+    <dt class="nb-stat__label">Active users</dt>
+    <dd class="nb-stat__value">3,902</dd>
+    <dd class="nb-stat__delta nb-stat__delta--down">−2.1%</dd>
+    <dd class="nb-stat__help">Compared with last month</dd>
+  </div>
+  <div class="nb-stat">
+    <dt class="nb-stat__label">Open tickets</dt>
+    <dd class="nb-stat__value">17</dd>
+    <dd class="nb-stat__delta">No change</dd>
+  </div>
+</dl></div>
+      </article>
       <article class="nb-stack nb-stack--sm" id="table">
         <h3>Table <code>.nb-table</code></h3>
         <p>Data table with tabular numbers, optional stripes, hover rows and a scrollable wrapper.</p>
@@ -783,6 +870,245 @@
     </tbody>
   </table>
 </div></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="timeline">
+        <h3>Timeline <code>.nb-timeline</code></h3>
+        <p>A vertical list of dated events joined by a line, for activity feeds, histories and release notes. Markers can show a status.</p>
+        <div class="demo"><ol class="nb-timeline">
+  <li class="nb-timeline__item nb-timeline__item--success">
+    <time class="nb-timeline__time" datetime="2026-03-02T09:30">2 March, 09:30</time>
+    <h3 class="nb-timeline__title">Release 2.4 deployed</h3>
+    <p class="nb-timeline__body">All regions are on the new version.</p>
+  </li>
+  <li class="nb-timeline__item nb-timeline__item--accent">
+    <time class="nb-timeline__time" datetime="2026-03-01T16:05">1 March, 16:05</time>
+    <h3 class="nb-timeline__title">Review approved</h3>
+    <p class="nb-timeline__body">Two reviewers signed off on the change.</p>
+  </li>
+  <li class="nb-timeline__item">
+    <time class="nb-timeline__time" datetime="2026-02-28T11:00">28 February, 11:00</time>
+    <h3 class="nb-timeline__title">Change proposed</h3>
+  </li>
+</ol></div>
+      </article>
+    </section>
+
+    <section class="nb-stack" aria-labelledby="cat-marketing">
+      <h2 id="cat-marketing">Marketing</h2>
+      <article class="nb-stack nb-stack--sm" id="cta">
+        <h3>Call to action <code>.nb-cta</code></h3>
+        <p>A band that asks for one action: a short pitch beside its buttons, wrapping below them when space runs out. --accent fills it with the accent colour.</p>
+        <div class="demo"><section class="nb-cta" aria-labelledby="cta-title">
+  <div class="nb-cta__content">
+    <h2 class="nb-cta__title" id="cta-title">Ready to start?</h2>
+    <p class="nb-cta__body">Placeholder text: one sentence that removes the last doubt.</p>
+  </div>
+  <div class="nb-cta__actions">
+    <a class="nb-btn" href="#sales">Talk to us</a>
+    <a class="nb-btn nb-btn--primary" href="#start">Get started</a>
+  </div>
+</section></div>
+        <div class="demo"><section class="nb-cta nb-cta--accent nb-cta--center" aria-labelledby="cta-a-title">
+  <div class="nb-cta__content">
+    <h2 class="nb-cta__title" id="cta-a-title">Try it free for 14 days</h2>
+    <p class="nb-cta__body">No card needed. Cancel any time.</p>
+  </div>
+  <div class="nb-cta__actions">
+    <a class="nb-btn" href="#start">Start your trial</a>
+  </div>
+</section></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="feature-grid">
+        <h3>Feature grid <code>.nb-features</code></h3>
+        <p>Product features in as many columns as fit, each with an icon, a title and a sentence. --cards frames each feature.</p>
+        <div class="demo"><ul class="nb-features">
+  <li class="nb-features__item">
+    <div class="nb-features__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h3 class="nb-features__title">Fast by default</h3>
+    <p class="nb-features__body">Placeholder text: one sentence on why this matters to the reader.</p>
+  </li>
+  <li class="nb-features__item">
+    <div class="nb-features__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v6c0 4 3.5 7 8 8 4.5-1 8-4 8-8V7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h3 class="nb-features__title">Accessible</h3>
+    <p class="nb-features__body">Placeholder text: one sentence on why this matters to the reader.</p>
+  </li>
+  <li class="nb-features__item">
+    <div class="nb-features__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h3 class="nb-features__title">Themeable</h3>
+    <p class="nb-features__body">Placeholder text: one sentence on why this matters to the reader.</p>
+  </li>
+</ul></div>
+        <div class="demo"><ul class="nb-features nb-features--cards">
+  <li class="nb-features__item">
+    <div class="nb-features__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h3 class="nb-features__title">Fast by default</h3>
+    <p class="nb-features__body">Placeholder text: one sentence on why this matters to the reader.</p>
+  </li>
+  <li class="nb-features__item">
+    <div class="nb-features__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v6c0 4 3.5 7 8 8 4.5-1 8-4 8-8V7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h3 class="nb-features__title">Accessible</h3>
+    <p class="nb-features__body">Placeholder text: one sentence on why this matters to the reader.</p>
+  </li>
+  <li class="nb-features__item">
+    <div class="nb-features__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h3 class="nb-features__title">Themeable</h3>
+    <p class="nb-features__body">Placeholder text: one sentence on why this matters to the reader.</p>
+  </li>
+</ul></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="footer">
+        <h3>Footer <code>.nb-footer</code></h3>
+        <p>A site footer: a brand blurb, columns of links that reflow to fit the width, and a bottom row for copyright and legal links.</p>
+        <div class="demo"><footer class="nb-footer">
+  <div class="nb-footer__inner">
+    <div class="nb-footer__top">
+      <div class="nb-footer__brand">
+        <a class="nb-footer__logo" href="#home">Product</a>
+        <p>Placeholder text: one line about the company.</p>
+      </div>
+      <nav class="nb-footer__nav" aria-label="Footer">
+      <div>
+        <h2 class="nb-footer__heading">Product</h2>
+        <ul class="nb-footer__links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#changelog">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="nb-footer__heading">Company</h2>
+        <ul class="nb-footer__links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#careers">Careers</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="nb-footer__heading">Resources</h2>
+        <ul class="nb-footer__links">
+          <li><a href="#docs">Docs</a></li>
+          <li><a href="#guides">Guides</a></li>
+          <li><a href="#status">Status</a></li>
+        </ul>
+      </div>
+      </nav>
+    </div>
+    <div class="nb-footer__bottom">
+      <p>© 2026 Company name. All rights reserved.</p>
+      <ul class="nb-footer__links nb-footer__links--inline" aria-label="Legal">
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#terms">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+</footer></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="hero">
+        <h3>Hero <code>.nb-hero</code></h3>
+        <p>The opening section of a landing page: eyebrow, headline, lead, calls to action and optional media. Content and media sit side by side when they fit; the headline scales with the hero's width.</p>
+        <div class="demo"><section class="nb-hero" aria-labelledby="hero-title">
+  <div class="nb-hero__inner">
+    <div class="nb-hero__content">
+      <p class="nb-hero__eyebrow">New in version 2</p>
+      <h2 class="nb-hero__title" id="hero-title">Ship polished pages without the busywork</h2>
+      <p class="nb-hero__lead">Placeholder lead text: one or two sentences on what the product does and who it is for.</p>
+      <div class="nb-hero__actions">
+        <a class="nb-btn nb-btn--primary nb-btn--lg" href="#start">Get started</a>
+        <a class="nb-btn nb-btn--lg" href="#demo">See a demo</a>
+      </div>
+    </div>
+    <figure class="nb-hero__media"><svg viewBox="0 0 640 400" role="img" aria-label="Product dashboard preview"><rect width="640" height="400" rx="16" fill="currentColor" opacity="0.08"/><rect x="24" y="24" width="592" height="40" rx="8" fill="currentColor" opacity="0.12"/><rect x="24" y="88" width="180" height="288" rx="8" fill="currentColor" opacity="0.1"/><rect x="228" y="88" width="388" height="132" rx="8" fill="currentColor" opacity="0.14"/><rect x="228" y="244" width="182" height="132" rx="8" fill="currentColor" opacity="0.1"/><rect x="434" y="244" width="182" height="132" rx="8" fill="currentColor" opacity="0.1"/></svg></figure>
+  </div>
+</section></div>
+        <div class="demo"><section class="nb-hero nb-hero--center" aria-labelledby="hero-c-title">
+  <div class="nb-hero__inner">
+    <div class="nb-hero__content">
+      <p class="nb-hero__eyebrow">Open source</p>
+      <h2 class="nb-hero__title" id="hero-c-title">Build faster with a calm toolkit</h2>
+      <p class="nb-hero__lead">Placeholder lead text for a centred hero without media.</p>
+      <div class="nb-hero__actions">
+        <a class="nb-btn nb-btn--primary nb-btn--lg" href="#start">Start free</a>
+        <a class="nb-btn nb-btn--ghost nb-btn--lg" href="#docs">Read the docs</a>
+      </div>
+    </div>
+  </div>
+</section></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="logo-cloud">
+        <h3>Logo cloud <code>.nb-logos</code></h3>
+        <p>A row of customer or partner logos that wraps and centres. Image logos are muted to grey until hovered; inline SVG logos take the text colour.</p>
+        <div class="demo"><section class="nb-logos" aria-labelledby="logos-title">
+  <h2 class="nb-logos__title" id="logos-title">Trusted by teams at</h2>
+  <ul class="nb-logos__list">
+    <li class="nb-logos__item"><svg viewBox="0 0 140 32" role="img" aria-label="Company 1"><g fill="currentColor"><circle cx="16" cy="16" r="12"/><rect x="40" y="10" width="68" height="12" rx="3"/></g></svg></li>
+    <li class="nb-logos__item"><svg viewBox="0 0 140 32" role="img" aria-label="Company 2"><g fill="currentColor"><rect x="4" y="4" width="24" height="24" rx="6"/><rect x="40" y="10" width="76" height="12" rx="3"/></g></svg></li>
+    <li class="nb-logos__item"><svg viewBox="0 0 140 32" role="img" aria-label="Company 3"><g fill="currentColor"><path d="M16 3 29 28H3z"/><rect x="40" y="10" width="84" height="12" rx="3"/></g></svg></li>
+    <li class="nb-logos__item"><svg viewBox="0 0 140 32" role="img" aria-label="Company 4"><g fill="currentColor"><path d="M4 16a12 12 0 0 1 24 0z"/><rect x="4" y="18" width="24" height="10" rx="2"/><rect x="40" y="10" width="92" height="12" rx="3"/></g></svg></li>
+  </ul>
+</section></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="pricing">
+        <h3>Pricing <code>.nb-pricing</code></h3>
+        <p>Pricing plans side by side with equal heights: name, price, description, included features and a call to action. --featured highlights one plan with a badge.</p>
+        <div class="demo"><ul class="nb-pricing">
+  <li class="nb-pricing__plan">
+    <h3 class="nb-pricing__name">Starter</h3>
+    <p class="nb-pricing__price"><span class="nb-pricing__amount">$0</span> <span class="nb-pricing__period">per user / month</span></p>
+    <p class="nb-pricing__desc">For trying things out.</p>
+    <ul class="nb-pricing__features">
+      <li>1 project</li>
+      <li>Community support</li>
+    </ul>
+    <a class="nb-btn nb-pricing__cta" href="#starter">Start free</a>
+  </li>
+  <li class="nb-pricing__plan nb-pricing__plan--featured">
+    <p class="nb-pricing__badge">Most popular</p>
+    <h3 class="nb-pricing__name">Team</h3>
+    <p class="nb-pricing__price"><span class="nb-pricing__amount">$24</span> <span class="nb-pricing__period">per user / month</span></p>
+    <p class="nb-pricing__desc">For small teams shipping often.</p>
+    <ul class="nb-pricing__features">
+      <li>Unlimited projects</li>
+      <li>Shared themes</li>
+      <li>Email support</li>
+    </ul>
+    <a class="nb-btn nb-btn--primary nb-pricing__cta" href="#team">Start trial</a>
+  </li>
+  <li class="nb-pricing__plan">
+    <h3 class="nb-pricing__name">Business</h3>
+    <p class="nb-pricing__price"><span class="nb-pricing__amount">$64</span> <span class="nb-pricing__period">per user / month</span></p>
+    <p class="nb-pricing__desc">For larger organisations.</p>
+    <ul class="nb-pricing__features">
+      <li>Everything in Team</li>
+      <li>Single sign-on</li>
+      <li>Priority support</li>
+    </ul>
+    <a class="nb-btn nb-pricing__cta" href="#business">Contact sales</a>
+  </li>
+</ul></div>
+      </article>
+      <article class="nb-stack nb-stack--sm" id="testimonial">
+        <h3>Testimonial <code>.nb-testimonial</code></h3>
+        <p>A customer quote with the person's name, role and avatar. Line several up in an nb-testimonial-grid; --plain drops the frame.</p>
+        <div class="demo"><ul class="nb-testimonial-grid">
+  <li>
+    <figure class="nb-testimonial">
+      <blockquote class="nb-testimonial__quote"><p>Placeholder testimonial. Describe the result a customer got, in their own words, in two or three sentences.</p></blockquote>
+      <figcaption class="nb-testimonial__author">
+        <span class="nb-avatar" aria-hidden="true">CN</span>
+        <span><span class="nb-testimonial__name">Customer name</span><span class="nb-testimonial__role">Role, Company</span></span>
+      </figcaption>
+    </figure>
+  </li>
+  <li>
+    <figure class="nb-testimonial">
+      <blockquote class="nb-testimonial__quote"><p>Another placeholder testimonial, shorter this time.</p></blockquote>
+      <figcaption class="nb-testimonial__author">
+        <span class="nb-avatar" aria-hidden="true">AB</span>
+        <span><span class="nb-testimonial__name">Another customer</span><span class="nb-testimonial__role">Role, Company</span></span>
+      </figcaption>
+    </figure>
+  </li>
+</ul></div>
       </article>
     </section>
   </main>

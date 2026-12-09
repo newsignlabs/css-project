@@ -1,0 +1,53 @@
+@layer nb.components {
+  /* A row of customer or partner logos that wraps and centres, muted until hovered. */
+  .nb-logos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--nb-space-6);
+    margin: 0;
+    text-align: center;
+  }
+
+  .nb-logos__title {
+    margin: 0;
+    color: var(--nb-color-text-muted);
+    font-size: var(--nb-font-size-sm);
+    font-weight: var(--nb-font-weight-medium);
+  }
+
+  .nb-logos__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--nb-space-6) var(--nb-space-10);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nb-logos__item {
+    display: flex;
+    margin: 0;
+    color: var(--nb-color-text-muted);
+
+    & > :is(img, svg) {
+      block-size: var(--nb-logo-height, var(--nb-space-8));
+      inline-size: auto;
+      max-inline-size: var(--nb-space-40);
+    }
+
+    & > img {
+      filter: grayscale(1);
+      opacity: 0.75;
+    }
+
+    @media (hover: hover) {
+      &:hover > img {
+        filter: none;
+        opacity: 1;
+      }
+    }
+  }
+}
