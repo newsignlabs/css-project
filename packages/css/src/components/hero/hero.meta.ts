@@ -45,7 +45,7 @@ export default defineComponent({
   html: { element: "section" },
   a11y: {
     requirements: [
-      "Use the page's <h1> for the headline (one per page)",
+      "Use the page's <h1> for the headline when the hero opens the page; a hero further down (or a preview) uses <h2>",
       'Give informative media a text alternative; decorative media gets alt="" or aria-hidden',
       'Make the primary call to action a link (<a class="nb-btn">) when it navigates',
     ],
@@ -58,7 +58,7 @@ export default defineComponent({
   <div class="nb-hero__inner">
     <div class="nb-hero__content">
       <p class="nb-hero__eyebrow">New in version 2</p>
-      <h1 class="nb-hero__title" id="hero-title">Ship polished pages without the busywork</h1>
+      <h2 class="nb-hero__title" id="hero-title">Ship polished pages without the busywork</h2>
       <p class="nb-hero__lead">Placeholder lead text: one or two sentences on what the product does and who it is for.</p>
       <div class="nb-hero__actions">
         <a class="nb-btn nb-btn--primary nb-btn--lg" href="#start">Get started</a>
@@ -75,7 +75,7 @@ export default defineComponent({
   <div class="nb-hero__inner">
     <div class="nb-hero__content">
       <p class="nb-hero__eyebrow">Open source</p>
-      <h1 class="nb-hero__title" id="hero-c-title">Build faster with a calm toolkit</h1>
+      <h2 class="nb-hero__title" id="hero-c-title">Build faster with a calm toolkit</h2>
       <p class="nb-hero__lead">Placeholder lead text for a centred hero without media.</p>
       <div class="nb-hero__actions">
         <a class="nb-btn nb-btn--primary nb-btn--lg" href="#start">Start free</a>
