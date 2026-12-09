@@ -18,6 +18,9 @@ By default newBrush follows the operating system: `prefers-color-scheme` picks l
 
 The values are `light`, `dark` and `contrast`. Themes nest, and the nearest one wins.
 
+Printed pages always use the light palette, even under a dark theme: printers leave out backgrounds, so light
+text would disappear on white paper. Custom themes based on dark behave the same way.
+
 ## Your brand colour
 
 Give newBrush one brand colour, and it derives the full palette and checks contrast:
