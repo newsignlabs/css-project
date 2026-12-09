@@ -6,8 +6,8 @@
  *   .nb-reveal            fade in
  *   .nb-reveal--slide     fade in while rising
  *   .nb-reveal--scale     fade in while growing
- *   --nb-reveal-range     animation-range (default: entry 0% entry 100%, so it completes once fully in view,
- *                         even for the last element on a page)
+ *   --nb-reveal-range     animation-range (default: entry 0% entry 80%, so it completes before fully in view,
+ *                         even for the last element on a page, which may sit a fraction of a pixel short)
  */
 @layer nb.components {
   @supports (animation-timeline: view()) {
@@ -35,7 +35,7 @@
       .nb-reveal {
         animation: nb-reveal-fade linear both;
         animation-timeline: view();
-        animation-range: var(--nb-reveal-range, entry 0% entry 100%);
+        animation-range: var(--nb-reveal-range, entry 0% entry 80%);
       }
 
       .nb-reveal--slide {

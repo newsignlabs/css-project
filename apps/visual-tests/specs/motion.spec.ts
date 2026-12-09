@@ -74,7 +74,7 @@ test("nb-reveal content is visible without scroll-driven animations, and reveale
   await page.locator("#reveal-slide").scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await expect.poll(() => opacity(page, "#reveal")).toBe(1);
-  // The last element on the page still completes: the default range ends once it has fully entered the viewport.
+  // The last element on the page still completes: the default range ends before it has fully entered the viewport.
   await expect.poll(() => opacity(page, "#reveal-slide")).toBe(1);
 });
 
