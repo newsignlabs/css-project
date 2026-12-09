@@ -32,6 +32,21 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec biome ci .
       - run: pnpm build
+      # specs/001 T086: the committed API surface matches the build, and nothing public was removed or renamed since
+      # the base branch unless a pending changeset announces it (major, or minor while 0.x).
+      - name: API surface (manifest diff)
+        env:
+          BASE_REF: ${{ github.base_ref || 'main' }}
+        run: |
+          pnpm --filter newbrush api:check
+          git fetch --depth=1 origin "$BASE_REF"
+          if git show FETCH_HEAD:packages/css/api-surface.json > "$RUNNER_TEMP/base-surface.json" 2>/dev/null; then
+            # Only changesets this change adds can announce a breaking change.
+            NB_CHANGESETS="$(git diff --name-only --diff-filter=A FETCH_HEAD -- .changeset)" \
+              pnpm --filter newbrush api:diff "$RUNNER_TEMP/base-surface.json"
+          else
+            echo "No api-surface.json on $BASE_REF yet: nothing to compare."
+          fi
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm turbo run lint

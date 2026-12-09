@@ -31,6 +31,8 @@ describe("validateArbitrary()", () => {
     ["@import 'x'", "length"],
     ["10px\\3b", "length"],
     ["</style>", "length"],
+    ["calc(1px */ 2px)", "length"],
+    ["calc(100%*/ - 2rem)", "length"],
     ["12parsecs", "length"],
     ["banana", "length"],
     ["image-set(url(a.png) 1x)", "image-safe"],

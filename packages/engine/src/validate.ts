@@ -11,7 +11,8 @@ export type Grammar =
 export type Validation = { ok: true } | { ok: false; reason: string };
 
 const MAX_LENGTH = 200;
-const FORBIDDEN = /[;{}<>@\\!"'`]|\/\*|javascript:|expression\(|url\(|image-set\(|@import/i;
+// "*/" too: it is never valid in a value, and would end a comment early if output were ever wrapped in one (T089).
+const FORBIDDEN = /[;{}<>@\\!"'`]|\/\*|\*\/|javascript:|expression\(|url\(|image-set\(|@import/i;
 const UNIT =
   "(?:px|rem|em|ex|ch|lh|rlh|vw|vh|vi|vb|vmin|vmax|dvh|dvw|dvi|dvb|svh|svw|lvh|lvw|cqw|cqh|cqi|cqb|cqmin|cqmax|%|cm|mm|in|pt|pc|q)";
 const NUMBER = "-?(?:\\d+\\.?\\d*|\\.\\d+)";
