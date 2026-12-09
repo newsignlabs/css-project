@@ -1,4 +1,6 @@
-/* newbrush.css — core + all components + design styles (specs/004). */
+/* newbrush.css — core + all components + motion and effects + design styles (specs/004). */
 @import "./core.css";
 @import "./components/index.css";
+@import "./motion/index.css";
+@import "./effects/index.css";
 @import "@newbrush/styles/styles.css";

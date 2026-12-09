@@ -1,0 +1,111 @@
+---
+title: Motion & effects
+description: Entrance animations, scroll reveal, view transitions, glass, gradient mesh, glow, noise and elevation, all respecting reduced motion.
+---
+
+import Example from "../../../components/Example.astro";
+
+Motion and effects are single classes in `newbrush.css`. They read the theme tokens, so they follow light, dark and
+custom themes, and they degrade gracefully: with `prefers-reduced-motion: reduce` nothing moves (entrances become a
+short cross-fade), and content never depends on an effect being supported.
+
+Load them on their own with `newbrush/motion.css` and `newbrush/effects.css` if you use the core bundle.
+
+## Entrance animations
+
+Add an `nb-animate-*` class to play an entrance once: `fade`, `slide-up`, `slide-down`, `slide-start`, `slide-end`
+(these follow the writing direction), `scale` and `pop` (a spring).
+
+<Example
+  id="animate"
+  title="Entrance animations"
+  html={`<div class="nb-cluster">
+  <div class="nb-card nb-animate-fade"><div class="nb-card__body">Fade</div></div>
+  <div class="nb-card nb-animate-slide-up" style="--nb-animate-delay: 80ms"><div class="nb-card__body">Slide up</div></div>
+  <div class="nb-card nb-animate-slide-start" style="--nb-animate-delay: 160ms"><div class="nb-card__body">Slide from start</div></div>
+  <div class="nb-card nb-animate-pop" style="--nb-animate-delay: 240ms"><div class="nb-card__body">Pop</div></div>
+</div>`}
+/>
+
+Tune any of them per element:
+
+| Property                | Default                                        |
+| ----------------------- | ---------------------------------------------- |
+| `--nb-animate-duration` | `--nb-motion-duration-slow` (pop: `-spring`)   |
+| `--nb-animate-easing`   | `--nb-motion-easing-emphasized` (pop: `-spring`) |
+| `--nb-animate-delay`    | `0s`; stagger lists by setting it per item     |
+| `--nb-slide-distance`   | `--nb-space-6`                                 |
+
+The spring easing is a token too, `--nb-motion-easing-spring`, built with CSS `linear()`: use it in your own
+transitions with `--nb-motion-duration-spring`.
+
+## Reveal on scroll
+
+`nb-reveal` fades content in as it scrolls into view, with a CSS scroll-driven animation and no script. Add
+`nb-reveal--slide` or `nb-reveal--scale` for movement. In browsers without scroll-driven animations, and with reduced
+motion, the content is simply visible: it is never hidden first.
+
+```html
+<section class="nb-reveal nb-reveal--slide">…</section>
+```
+
+`--nb-reveal-range` sets the `animation-range`. The default, `entry 0% entry 100%`, completes as soon as the element is
+fully in view, so the last section on a page finishes too.
+
+## View transitions
+
+Wrap a DOM update in a view transition, and newBrush animates it: the page cross-fades, or slides with `{ slide: true }`.
+Under reduced motion, or without the API, the update just happens.
+
+```js
+import { transition } from "@newbrush/js";
+
+await transition(() => renderNextStep(), { slide: true });
+```
+
+To morph one element into another between states, give both the same name:
+
+```html
+<img class="nb-vt" style="--nb-vt-name: product-photo" src="…" alt="…">
+```
+
+For transitions between pages of a multi-page site, also load `newbrush/view-transitions.css` on every page. It opts
+the site in with `@view-transition { navigation: auto; }`, so it is not part of the main bundle.
+
+## Effects
+
+<Example
+  id="effects"
+  title="Glass, mesh, glow and noise"
+  html={`<div class="nb-mesh nb-stack" style="padding: var(--nb-space-8); border-radius: var(--nb-radius-xl)">
+  <div class="nb-glass nb-noise nb-stack" style="padding: var(--nb-space-6); border-radius: var(--nb-radius-lg)">
+    <h3>Glass panel</h3>
+    <p>A translucent surface over a blurred backdrop, with a fine grain.</p>
+  </div>
+  <p class="nb-glow" style="padding: var(--nb-space-4); border-radius: var(--nb-radius-lg)">A glowing callout.</p>
+</div>`}
+/>
+
+| Class                  | What it does                                                 | Tune with                                      |
+| ---------------------- | ------------------------------------------------------------ | ---------------------------------------------- |
+| `nb-glass`             | Translucent raised surface with a backdrop blur              | `--nb-glass-opacity`, `--nb-glass-blur`         |
+| `nb-mesh`              | Soft color fields from the accent and status colors          | `--nb-mesh-1` … `--nb-mesh-4`                  |
+| `nb-glow`              | A thin ring and a soft halo                                  | `--nb-glow-color`, `--nb-glow-size`            |
+| `nb-noise`             | Fine grain over the background, under the content            | `--nb-noise-opacity`                           |
+| `nb-elevation-0` … `5` | The elevation shadow scale                                   |                                                |
+
+Without `backdrop-filter`, glass turns into a solid raised surface. In forced-colors mode the decoration gives way to a
+plain system-colored border, so the boundary stays visible.
+
+<Example
+  id="elevation"
+  title="Elevation layers"
+  html={`<div class="nb-cluster">
+  <div class="nb-card nb-elevation-0"><div class="nb-card__body">0</div></div>
+  <div class="nb-card nb-elevation-1"><div class="nb-card__body">1</div></div>
+  <div class="nb-card nb-elevation-2"><div class="nb-card__body">2</div></div>
+  <div class="nb-card nb-elevation-3"><div class="nb-card__body">3</div></div>
+  <div class="nb-card nb-elevation-4"><div class="nb-card__body">4</div></div>
+  <div class="nb-card nb-elevation-5"><div class="nb-card__body">5</div></div>
+</div>`}
+/>

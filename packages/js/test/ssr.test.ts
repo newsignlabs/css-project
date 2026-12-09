@@ -12,5 +12,10 @@ describe("SSR import safety", () => {
     const handle = nb.toast({ title: "server" });
     expect(handle.element).toBeNull();
     expect(() => handle.dismiss()).not.toThrow();
+    let ran = false;
+    await nb.transition(() => {
+      ran = true;
+    });
+    expect(ran).toBe(true);
   });
 });

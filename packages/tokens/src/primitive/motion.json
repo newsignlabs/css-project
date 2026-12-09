@@ -16,6 +16,10 @@
       },
       "slower": {
         "$value": "500ms"
+      },
+      "spring": {
+        "$value": "600ms",
+        "$description": "Duration that lets the spring easing settle"
       }
     },
     "easing": {
@@ -31,6 +35,11 @@
       },
       "accelerate": {
         "$value": [0.3, 0, 1, 1]
+      },
+      "spring": {
+        "$type": "other",
+        "$value": "linear(0, 0.075, 0.25, 0.464, 0.674, 0.851, 0.984, 1.07, 1.114, 1.126, 1.117, 1.094, 1.067, 1.041, 1.018, 1.002, 0.991, 0.986, 0.984, 0.985, 0.988, 0.992, 0.995, 0.998, 1)",
+        "$description": "Damped spring (about 13% overshoot) sampled with linear(); pair with duration.spring"
       }
     }
   }

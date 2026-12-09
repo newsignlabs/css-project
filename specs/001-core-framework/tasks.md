@@ -180,10 +180,20 @@ Format: `[ID] [P?] [Story] Description` — `[P]` = parallelisable. Tests preced
 
 ## Phase 7: User Story 5 – Effects & motion (P3) (M5)
 
-- [ ] T076 [P] [US5] Tests: reduced-motion removes animation; unsupported scroll-timeline keeps content visible
-- [ ] T077 [US5] Motion tokens & keyframes (fade, slide, scale, spring-ish via `linear()`)
-- [ ] T078 [US5] Effects: glass, gradient mesh, glow, noise texture, elevation layers
-- [ ] T079 [US5] View-transition helpers and `nb-reveal` scroll-driven animations with `@supports` gates
+- [x] T076 [P] [US5] Tests: reduced-motion removes animation; unsupported scroll-timeline keeps content visible
+  — packages/css/test/motion.test.ts (7 failing before T077–T079): movement only under no-preference, a cross-fade
+  under reduce, the nb-reveal hidden state only inside @supports (animation-timeline: view()); apps/visual-tests
+  specs/motion.spec.ts checks computed styles in all three engines, plus packages/js/test/transition.test.ts.
+- [x] T077 [US5] Motion tokens & keyframes (fade, slide, scale, spring-ish via `linear()`)
+  — motion.easing.spring (a sampled damped spring in `linear()`) and motion.duration.spring; src/motion/motion.css:
+  nb-fade, nb-slide-up/down/start/end (follow the writing direction), nb-scale, nb-pop and the nb-animate-* classes.
+- [x] T078 [US5] Effects: glass, gradient mesh, glow, noise texture, elevation layers
+  — src/effects/effects.css: nb-glass (solid without backdrop-filter), nb-mesh, nb-glow, nb-noise, nb-elevation-0…5;
+  forced colors keep a system-colored border.
+- [x] T079 [US5] View-transition helpers and `nb-reveal` scroll-driven animations with `@supports` gates
+  — src/motion/transitions.css (.nb-vt, root fade or .nb-vt-slide, none under reduced motion), opt-in
+  view-transitions.css (cross-document), src/motion/reveal.css, and `transition()` in @newbrush/js. Docs:
+  /guides/motion-effects/.
 
 ## Phase 8: User Story 6 – Docs & playground (P2) (M6)
 

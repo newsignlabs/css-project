@@ -1,0 +1,116 @@
+/*
+ * Effects (001 T078, US5): glass, gradient mesh, glow, noise texture and elevation layers. Each is a single class that
+ * composes with any component (e.g. <div class="nb-card nb-glass">), reads theme tokens so it follows light, dark and
+ * custom themes, and degrades: glass turns solid without backdrop-filter, and in forced-colors mode decoration gives
+ * way to a plain system-colored boundary.
+ */
+@layer nb.components {
+  /* Glass: a translucent raised surface over a blurred, slightly saturated backdrop. --nb-glass-opacity tunes it. */
+  .nb-glass {
+    background-color: color-mix(
+      in oklch,
+      var(--nb-color-surface-raised) var(--nb-glass-opacity, 70%),
+      transparent
+    );
+    border: var(--nb-border-width-thin) solid
+      color-mix(in oklch, var(--nb-color-border) 60%, transparent);
+    backdrop-filter: blur(var(--nb-glass-blur, var(--nb-blur-md))) saturate(1.5);
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    .nb-glass {
+      background-color: var(--nb-color-surface-raised);
+    }
+  }
+
+  /* Gradient mesh: soft color fields over the surface; text keeps the normal text color and contrast. */
+  .nb-mesh {
+    background-color: var(--nb-color-surface);
+    background-image:
+      radial-gradient(
+        at 0% 0%,
+        var(--nb-mesh-1, color-mix(in oklch, var(--nb-color-accent) 22%, transparent)) 0,
+        transparent 55%
+      ),
+      radial-gradient(
+        at 100% 0%,
+        var(--nb-mesh-2, color-mix(in oklch, var(--nb-color-info) 18%, transparent)) 0,
+        transparent 50%
+      ),
+      radial-gradient(
+        at 100% 100%,
+        var(--nb-mesh-3, color-mix(in oklch, var(--nb-color-success) 16%, transparent)) 0,
+        transparent 55%
+      ),
+      radial-gradient(
+        at 0% 100%,
+        var(--nb-mesh-4, color-mix(in oklch, var(--nb-color-warning) 14%, transparent)) 0,
+        transparent 50%
+      );
+    color: var(--nb-color-text);
+  }
+
+  /* Glow: a thin ring and a soft halo in the accent color, or --nb-glow-color. */
+  .nb-glow {
+    box-shadow:
+      0 0 0 var(--nb-border-width-thin)
+        color-mix(in oklch, var(--nb-glow-color, var(--nb-color-accent)) 55%, transparent),
+      0 0 var(--nb-glow-size, var(--nb-space-6))
+        color-mix(in oklch, var(--nb-glow-color, var(--nb-color-accent)) 40%, transparent);
+  }
+
+  /* Noise: fine grain over the element's background, under its content. --nb-noise-opacity tunes it. */
+  .nb-noise {
+    position: relative;
+    isolation: isolate;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: var(--nb-noise-opacity, 0.08);
+      pointer-events: none;
+    }
+  }
+
+  /* Elevation layers: the semantic elevation scale as classes (0 is flat). */
+  .nb-elevation-0 {
+    box-shadow: var(--nb-elevation-0);
+  }
+
+  .nb-elevation-1 {
+    box-shadow: var(--nb-elevation-1);
+  }
+
+  .nb-elevation-2 {
+    box-shadow: var(--nb-elevation-2);
+  }
+
+  .nb-elevation-3 {
+    box-shadow: var(--nb-elevation-3);
+  }
+
+  .nb-elevation-4 {
+    box-shadow: var(--nb-elevation-4);
+  }
+
+  .nb-elevation-5 {
+    box-shadow: var(--nb-elevation-5);
+  }
+
+  @media (forced-colors: active) {
+    .nb-glass,
+    .nb-glow,
+    :is(.nb-elevation-1, .nb-elevation-2, .nb-elevation-3, .nb-elevation-4, .nb-elevation-5) {
+      border: var(--nb-border-width-thin) solid CanvasText;
+      backdrop-filter: none;
+    }
+
+    .nb-noise::after {
+      display: none;
+    }
+  }
+}

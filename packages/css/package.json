@@ -30,6 +30,9 @@
     "./css": "./dist/newbrush.css",
     "./core.css": "./dist/newbrush-core.css",
     "./full.css": "./dist/newbrush-full.css",
+    "./motion.css": "./dist/motion.css",
+    "./effects.css": "./dist/effects.css",
+    "./view-transitions.css": "./dist/view-transitions.css",
     "./config": {
       "types": "./config/index.d.ts",
       "default": "./config/index.js"
