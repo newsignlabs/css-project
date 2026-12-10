@@ -90,8 +90,13 @@ describe("tokens.css", () => {
     expect(css).toContain("--nb-scheme: light;");
     expect(css.match(/--nb-scheme: dark;/g)).toHaveLength(2); // attribute + prefers-color-scheme
     expect(css).toMatch(/\[data-nb-theme="dark"\]/);
-    expect(css).toMatch(/@media \(prefers-color-scheme: dark\)/);
+    expect(css).toMatch(/@media screen and \(prefers-color-scheme: dark\)/);
     expect(css).toMatch(/@media \(prefers-contrast: more\)/);
+  });
+
+  it("applies dark on screen only, so pages print in the light palette (T088)", () => {
+    expect(css).toMatch(/@media screen \{\n\s+\[data-nb-theme="dark"\] \{\n\s+color-scheme: dark;/);
+    expect(css).not.toMatch(/^ {2}\[data-nb-theme="dark"\] \{/m);
   });
 
   it("re-declares semantic tokens on light and contrast islands", () => {

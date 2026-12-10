@@ -208,11 +208,29 @@ Format: `[ID] [P?] [Story] Description` — `[P]` = parallelisable. Tests preced
 
 ## Phase 9: Polish & cross-cutting
 
-- [ ] T086 Manifest diff tool (`scripts/manifest-diff.ts`) failing CI on unannounced breaking changes
-- [ ] T087 [P] Performance pass vs. budgets; prune selectors
-- [ ] T088 [P] RTL + print + forced-colors full visual sweep
-- [ ] T089 Security review of arbitrary-value validator (fuzz 1M cases)
+- [x] T086 Manifest diff tool (`scripts/manifest-diff.ts`) failing CI on unannounced breaking changes
+  — packages/css/scripts/manifest-diff.ts: the public surface (classes, tokens, utilities, variants, styles, themes,
+  layers) is committed as packages/css/api-surface.json; CI checks it matches the build and diffs it against the base
+  branch. Removals, renames, newly required parts, element changes and layer reorders fail unless a changeset added in
+  the PR bumps the package major (minor while 0.x). Tests: packages/css/test/manifest-diff.test.ts.
+- [x] T087 [P] Performance pass vs. budgets; prune selectors
+  — brotli: core 5.6/8 kB, newbrush.css 19.9/35 kB, full 56.7/70 kB, @newbrush/js 4.7/6 kB; a landing page from the
+  components' own examples 8.3/15 kB (packages/css/test/performance.test.ts). Engine bench: cold 1k files 134 ms,
+  10k files 1.19 s, rebuild p95 0.4 ms (SC-004). No duplicate selector blocks in the bundle to prune.
+- [x] T088 [P] RTL + print + forced-colors full visual sweep
+  — apps/visual-tests/specs/print.spec.ts prints every example (A4 width, both directions, light and dark). It found
+  that dark-themed pages printed light text on white paper: the dark theme (built-in and custom dark-based themes) is
+  now screen-only, so print uses the light palette. RTL and forced colors are swept per example by styles.spec and
+  forced-colors.spec.
+- [x] T089 Security review of arbitrary-value validator (fuzz 1M cases)
+  — packages/engine/test/validate.fuzz.test.ts: 1,000,000 seeded cases × 8 grammars (~8 s); accepted values are
+  checked for charset, balance and danger sequences and re-parsed by Lightning CSS. Found and fixed: `*/` was accepted
+  (values and arbitrary variants).
 - [ ] T090 Run `/speckit.analyze`; resolve inconsistencies; tag `1.0.0-rc.1` → hand to feature 002
+  — Analysis done: every task above is ticked; the User Story 4 catalogue is complete in the manifest (65 entries);
+  FR-018 is covered by motion/effects; SC-003 and SC-004 measured above; SC-006 Lighthouse 100/100 on 11 docs pages.
+  T086 lives in packages/css/scripts (the package that owns the manifest) rather than a root scripts/ folder.
+  Remaining: the `1.0.0-rc.1` tag, which waits for the maintainer's go-ahead.
 
 ## Dependencies & Execution Order
 

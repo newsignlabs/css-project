@@ -10,6 +10,7 @@
       "**",
       "!**/dist",
       "!**/schemas",
+      "!packages/css/api-surface.json",
       "!site",
       "!**/.turbo",
       "!**/*.css",

@@ -17,9 +17,11 @@ export const THEME_RULES: Record<ThemeName, ThemeRule[]> = {
   light: [
     { selectors: [":root", "::backdrop", '[data-nb-theme="light"]', '[data-nb-theme="contrast"]'] },
   ],
+  // Dark applies on screen only: printers drop backgrounds, so dark-scheme text (light on dark) would print white on
+  // white paper. In print every page falls back to the light palette (specs/001 T088).
   dark: [
-    { selectors: ['[data-nb-theme="dark"]'] },
-    { media: "(prefers-color-scheme: dark)", selectors: [":root:not([data-nb-theme])"] },
+    { media: "screen", selectors: ['[data-nb-theme="dark"]'] },
+    { media: "screen and (prefers-color-scheme: dark)", selectors: [":root:not([data-nb-theme])"] },
   ],
   contrast: [
     { selectors: ['[data-nb-theme="contrast"]'] },

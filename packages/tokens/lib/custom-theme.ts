@@ -34,9 +34,10 @@ export function checkThemeName(name: string): string | null {
 /** Top-level rules of the nb.tokens layer in tokens.css, keyed by their (whitespace-normalised) selector. */
 function rules(tokensCss: string): Map<string, string[]> {
   const out = new Map<string, string[]>();
-  for (const m of tokensCss.matchAll(/^ {2}(?! )([^@}\s][^{}]*?) \{\n([\s\S]*?)\n {2}\}/gm)) {
-    const selector = (m[1] ?? "").replace(/\s+/g, " ").trim();
-    const decls = (m[2] ?? "")
+  // Top-level rules of the tokens layer, and rules one @media deep (the dark theme is screen-only).
+  for (const m of tokensCss.matchAll(/^( {2}| {4})(?! )([^@}\s][^{}]*?) \{\n([\s\S]*?)\n\1\}/gm)) {
+    const selector = (m[2] ?? "").replace(/\s+/g, " ").trim();
+    const decls = (m[3] ?? "")
       .split("\n")
       .map((l) => l.trim())
       .filter(Boolean);
@@ -104,9 +105,10 @@ export function customThemeCss({
     " * Regenerate with the command rather than editing by hand. */",
     "@layer nb.tokens {",
     ...(palette ? [palette, ""] : []),
-    `  ${selector} {`,
-    ...decls,
-    "  }",
+    // Dark-based themes apply on screen only, like the built-in dark theme, so pages print in the light palette.
+    ...(from === "dark"
+      ? ["  @media screen {", `    ${selector} {`, ...decls.map((d) => `  ${d}`), "    }", "  }"]
+      : [`  ${selector} {`, ...decls, "  }"]),
     "}",
     "",
   ].join("\n");

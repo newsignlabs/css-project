@@ -96,7 +96,8 @@ const ARIA_BOOLEANS = [
 /** Arbitrary selector/condition text inside variants: underscores are spaces; nothing that could break out of a selector. */
 export function safeArbitrary(raw: string): string | null {
   const text = raw.replace(/_/g, " ").trim();
-  if (!text || text.length > 120 || /[{};@\\<]|\/\*|url\(|expression\(/i.test(text)) return null;
+  if (!text || text.length > 120 || /[{};@\\<]|\/\*|\*\/|url\(|expression\(/i.test(text))
+    return null;
   return text;
 }
 

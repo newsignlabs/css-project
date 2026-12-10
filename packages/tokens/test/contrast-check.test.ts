@@ -124,7 +124,7 @@ describe("fix", () => {
     expect(css).toMatch(/^\/\* newBrush contrast fixes[^\n]*\n@layer nb\.tokens \{/);
     const light = css.indexOf('[data-nb-theme="light"][data-nb-theme="light"]');
     const dark = css.indexOf('[data-nb-theme="dark"][data-nb-theme="dark"]');
-    const darkMedia = css.indexOf("@media (prefers-color-scheme: dark)");
+    const darkMedia = css.indexOf("@media screen and (prefers-color-scheme: dark)");
     const contrast = css.indexOf(
       '\n  [data-nb-theme="contrast"][data-nb-theme="contrast"] {',
       darkMedia,
